@@ -1,0 +1,16 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[lint.isort]
+known-first-party = ["odoo"]
+section-order = ["future", "standard-library", "third-party", "first-party", "odoo-addons", "local-folder"]
+
+[lint.isort.sections]
+"odoo-addons" = ["odoo.addons"]
+
+[lint.per-file-ignores]
+"__manifest__.py" = ["B018"]   # Odoo manifests are a bare dict literal
+"__init__.py" = ["F401"]       # Odoo loads submodules through package imports

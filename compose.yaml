@@ -1,0 +1,30 @@
+# Local development and tests only (profile "local"). Production runs deploy/odoo-shared/
+# against the platform PostgreSQL; no per-project database there (athera-infra DECISIONS C).
+name: athera-odoo-local
+
+services:
+  db:
+    image: postgres:17.12-trixie@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    profiles: [local]
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo   # throwaway local container, data on tmpfs
+    tmpfs: [/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "odoo"]
+      interval: 2s
+      retries: 30
+
+  odoo:
+    image: ${IMAGE:-ghcr.io/athera-digital/athera-odoo}:${TAG:-dev}
+    profiles: [local]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./addons/shared:/mnt/athera-addons:ro
+    ports: ["127.0.0.1:8069:8069"]

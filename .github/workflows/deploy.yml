@@ -2,7 +2,8 @@ name: Deploy
 
 # staging branch -> environment "staging" (app <APP>-stg) ; tag v* -> environment "production" (app <APP>,
 # required reviewer). The VPS side is the forced command `athera-deploy <app> <tag>` (athera-infra):
-# the app must be listed in /srv/athera/deploy-allowlist. Set the repo variable APP to enable this workflow.
+# the app must be listed in /srv/athera/deploy-allowlist. Set the repo variable APP to enable the deploy step.
+# Image: ghcr.io/athera-digital/athera-odoo:20.0-<version> (tag v1.2.3 -> 20.0-1.2.3; staging -> 20.0-staging).
 on:
   push:
     branches: [staging]
@@ -18,18 +19,20 @@ concurrency:
 
 jobs:
   deploy:
-    if: vars.APP != ''
     runs-on: ubuntu-24.04
     environment: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
     env:
-      IMAGE: ghcr.io/${{ github.repository }}
-      TAG: ${{ github.ref_name }}
+      IMAGE: ghcr.io/athera-digital/athera-odoo
       APP: ${{ startsWith(github.ref, 'refs/tags/v') && vars.APP || format('{0}-stg', vars.APP) }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Image tag
+        run: |
+          if [[ $GITHUB_REF == refs/tags/v* ]]; then echo "TAG=20.0-${GITHUB_REF_NAME#v}"; else echo "TAG=20.0-staging"; fi >> "$GITHUB_ENV"
 
       - name: Build & push
         run: |
@@ -40,6 +43,7 @@ jobs:
       # Host key is pinned (secret VPS_KNOWN_HOSTS); no ssh-keyscan trust-on-first-use.
       # The job token goes over stdin so the VPS can pull this run's image, then logs out.
       - name: Deploy over SSH (forced command)
+        if: vars.APP != ''
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}

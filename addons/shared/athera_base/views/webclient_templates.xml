@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Never link to the database manager or selector (also blocked at Traefik and by list_db = False). -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Athera login layout">
+        <xpath expr="//a[@href='/web/database/manager']/.." position="replace"/>
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+            <a href="https://athera-digital.com" target="_blank">Powered by <span>Athera Digital Solution</span></a>
+        </xpath>
+    </template>
+
+    <template id="login" inherit_id="web.login" name="Athera login">
+        <xpath expr="//a[@href='/web/database/selector']" position="replace"/>
+    </template>
+</odoo>

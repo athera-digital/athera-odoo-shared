@@ -1,26 +1,35 @@
 # Standard contract — CI and Claude only ever call these targets.
-# Replace the commands per stack (see ~/.claude/templates/stacks.md).
-# A target that doesn't apply must print n/a and exit 0.
-
 .PHONY: setup dev lint test build up down logs
 
-COMPOSE ?= docker compose
+IMAGE ?= ghcr.io/athera-digital/athera-odoo
+TAG ?= dev
+MODULES := athera_base,athera_dbfilter
+RUFF := docker run --rm -v "$(CURDIR)":/src -w /src ghcr.io/astral-sh/ruff:0.17.6
+COMPOSE := IMAGE=$(IMAGE) TAG=$(TAG) docker compose --profile local
 
-setup:   ## install deps, copy .env
-	@test -f .env || cp .env.example .env
-	@echo "n/a (stack lands in Phase 4-6)"
-
-dev:     ## run app locally with hot reload
+setup:   ## nothing to install on the host: everything runs in containers
 	@echo "n/a"
 
-lint:    ## lint + format check
-	@echo "n/a"
+dev: build   ## local Odoo on http://127.0.0.1:8069 (db "dev")
+	$(COMPOSE) run --rm --service-ports odoo -d dev -i $(MODULES) --dev=reload,xml
 
-test:    ## unit/integration tests
-	@echo "n/a"
+lint:    ## ruff lint + format check
+	$(RUFF) check .
+	$(RUFF) format --check .
 
-build:   ## build docker images
-	@echo "n/a (stack lands in Phase 4-6)"
+test: build   ## install the shared addons in a throwaway DB and run their tests
+	$(COMPOSE) run --rm odoo -d test -i $(MODULES) --test-enable --test-tags /athera_base,/athera_dbfilter \
+		--load base,rpc,web,athera_dbfilter --log-level=test; \
+		rc=$$?; $(COMPOSE) down -v; exit $$rc
 
-up down logs:
-	@echo "n/a (stack lands in Phase 4-6)"
+build:   ## build the athera-odoo image
+	docker build -t $(IMAGE):$(TAG) .
+
+up:
+	$(COMPOSE) up -d
+
+down:
+	$(COMPOSE) down -v
+
+logs:
+	$(COMPOSE) logs -f
