@@ -1,0 +1,53 @@
+name: Deploy
+
+# staging branch -> environment "staging" (app <APP>-stg) ; tag v* -> environment "production" (app <APP>,
+# required reviewer). The VPS side is the forced command `athera-deploy <app> <tag>` (athera-infra):
+# the app must be listed in /srv/athera/deploy-allowlist. Set the repo variable APP to enable this workflow.
+on:
+  push:
+    branches: [staging]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.APP != ''
+    runs-on: ubuntu-24.04
+    environment: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging' }}
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      APP: ${{ startsWith(github.ref, 'refs/tags/v') && vars.APP || format('{0}-stg', vars.APP) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build & push
+        run: |
+          docker build -t "$IMAGE:$TAG" -t "$IMAGE:${{ github.sha }}" .
+          docker push "$IMAGE:$TAG"
+          docker push "$IMAGE:${{ github.sha }}"
+
+      # Host key is pinned (secret VPS_KNOWN_HOSTS); no ssh-keyscan trust-on-first-use.
+      # The job token goes over stdin so the VPS can pull this run's image, then logs out.
+      - name: Deploy over SSH (forced command)
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$SSH_KEY" > key
+          printf '%s\n' "$KNOWN_HOSTS" > known_hosts
+          echo "$GHCR_TOKEN" | ssh -i key -o IdentitiesOnly=yes -o UserKnownHostsFile=known_hosts \
+            -o StrictHostKeyChecking=yes "deploy@$VPS_HOST" "$APP $TAG"
+          rm -f key
