@@ -1,7 +1,14 @@
 # Decisions
 
 One line per decision. Claude reads this before asking questions and must not re-open these unless asked.
+Platform-wide decisions live in athera-infra `docs/DECISIONS.md`.
 
 | Date | Decision | Reason |
 |---|---|---|
-| YYYY-MM-DD | Stack: {{STACK}} | |
+| 2026-12-07 | Stack: Odoo CE 20.0, base `odoo:20.0-20261203@sha256:d6055b1c…` (Docker Hub official image) | athera-infra DECISIONS B |
+| 2026-12-07 | Hostname → DB: own server-wide module `athera_dbfilter` reading `X-Odoo-Dbfilter` (set per Traefik router), fullmatch, only with `proxy_mode`; instance `dbfilter = ^$` as fallback | OCA `dbfilter_from_header` has no 20.0 port (OCA/server-tools 20.0 tree, 2026-12-07); Odoo 20's native `X-Odoo-Database` header is stateless (`session.can_save = False` in `odoo/http/router.py`), so browsers can't log in with it; `%d`/`%h` can't map client-owned domains |
+| 2026-12-07 | `athera_base`: login page without "Manage Databases"/database selector links, "Powered by Athera Digital Solution"; on install: main company country Indonesia, currency IDR (only if no journal items), admin tz Asia/Jakarta | Brief Phase 4 |
+| 2026-12-07 | Image `ghcr.io/athera-digital/athera-odoo:20.0-<version>` (+ commit sha tag); addons at `/mnt/athera-addons`; dedicated images add `/mnt/extra-addons` | Brief Phase 4 |
+| 2026-12-07 | Lint = ruff 0.17.6 (official `ghcr.io/astral-sh/ruff` image); tests = Odoo `--test-enable` in a throwaway `postgres:17.12` container (compose profile `local`) | Nothing installed on the host/CI runner |
+| 2026-12-07 | odoo-shared sizing: workers 2, cron 1, `db_maxconn` 32, `limit_memory_soft/hard` 640/768 MiB, `limit_time_cpu/real` 600/1200 s, `mem_limit` 3g | athera-infra DECISIONS C |
+| 2026-12-07 | odoo-shared has no Traefik labels (avoids Traefik's default router); routers are file-provider files in the proxy, services `odoo-shared` / `odoo-shared-ws` in athera-infra | One router per client host, each with its own DB header |

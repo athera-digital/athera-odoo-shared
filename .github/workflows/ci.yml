@@ -15,7 +15,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      # Add the stack's setup action here (setup-node / setup-python / flutter-action) — see stacks.md
       - name: Setup
         run: make setup
       - name: Lint

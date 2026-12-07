@@ -1,0 +1,38 @@
+# odoo-shared: one Odoo instance serving every shared-addons client (one DB per client).
+# Runtime dir /srv/athera/odoo-saas/shared (install.sh). Deployed by `athera-deploy odoo-shared <tag>`.
+# No Traefik labels: routers live in the proxy's file provider, one file per client, each setting
+# X-Odoo-Dbfilter (see athera-infra platform/proxy/dynamic/odoo-shared.yml).
+name: odoo-shared
+
+services:
+  odoo:
+    image: ghcr.io/athera-digital/athera-odoo:${IMAGE_TAG:?set IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      HOST: postgres
+      USER: odoo_shared
+      PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./data:/var/lib/odoo
+    networks:
+      db: {}
+      proxy:
+        aliases: [odoo-shared]
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8069/web/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+
+networks:
+  db:
+    external: true
+  proxy:
+    external: true
