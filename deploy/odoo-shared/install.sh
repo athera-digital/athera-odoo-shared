@@ -32,7 +32,9 @@ fi
 
 grep -q '^odoo-shared ' /srv/athera/deploy-allowlist || echo "odoo-shared $dir" >>/srv/athera/deploy-allowlist
 
+# No secrets here; must be readable by `deploy` (athera-deploy runs compose as that user).
 printf 'IMAGE_TAG=%s\n' "$tag" >"$dir/.env"   # so plain `docker compose ps|logs` work in $dir
+chmod 644 "$dir/.env"
 
 cd "$dir"
 docker compose up -d
