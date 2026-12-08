@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_insight" model="ir.actions.act_url">
+        <field name="name">Athera Insight</field>
+        <field name="url">/athera_insight/open</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_insight_root"
+        name="Insight"
+        action="action_open_insight"
+        groups="athera_insight.group_insight_user"
+        sequence="90"
+    />
+</odoo>

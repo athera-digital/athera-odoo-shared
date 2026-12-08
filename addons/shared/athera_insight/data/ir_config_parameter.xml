@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- athera_insight.tenant and athera_insight.sso_key are set per database at deploy (no default). -->
+    <record id="param_insight_url" model="ir.config_parameter">
+        <field name="key">athera_insight.url</field>
+        <field name="value">https://insight.athera-digital.com</field>
+    </record>
+</odoo>
