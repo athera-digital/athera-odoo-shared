@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_insight_user" model="res.groups">
+        <field name="name">Athera Insight User</field>
+        <field name="comment">Can open Athera Insight dashboards for the companies the user may access.</field>
+    </record>
+</odoo>
