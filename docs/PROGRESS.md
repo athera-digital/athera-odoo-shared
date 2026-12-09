@@ -10,11 +10,12 @@
 - 
 
 **Next:**
-1. Roll `athera_insight` out per DB: install it, set `athera_insight.tenant` + `athera_insight.sso_key` (same key as Insight `INSIGHT_SSO_KEY_<SLUG>`), add users to the group.
+1. — (no open step; next client DB on odoo-shared: run insight `odoo-sso.sh` for it)
 
 **Blockers / questions:**
 - 
 
 ## History (last 3 sessions)
+- 2026-12-09 `athera_insight` rollout verified in production: installed 20.0.1.0.0 + configured in `athera_erp` (tenant `athera`) and `demo_prod` (tenant `demo`) since 2026-12-08 (insight `odoo-sso.sh`); SSO key hash = Insight `INSIGHT_SSO_KEY_<SLUG>` for both; 1 user in the group per DB. E2E: token built in `odoo shell` per DB → `POST https://insight.athera-digital.com/sso` → 303 `/sales` + `insight_session` cookie, `/sales` `/receivables` `/pnl` render dashboards, replay → `/login?error=sso`.
 - 2026-12-09 athera-erp `v0.2.2` (base `20.0-0.3.0`) deployed, `-u athera_base` on `athera_erp` → 20.0.1.1.0, erp login shows Athera title/logo/favicon. Brand thread done.
 - 2026-12-09 `v0.3.0` released: deploy run 48198428154 success, `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.3.0` (`sha256:5f66c773…40f6b` = pushed digest). `-u athera_base` on `demo_prod` (the only DB on odoo-shared) → `latest_version` 20.0.1.1.0; `https://demo.athera-digital.com/web/login` → `<title>Athera</title>`, Athera logo + favicon served (200). (`v0.2.0` had already been deployed 2026-12-08.)
