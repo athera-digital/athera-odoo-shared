@@ -8,11 +8,13 @@
 
 - 2026-12-09 `athera_gl_tb` 20.0.1.0.0 (bct demo Phase 2): menu Accounting → Reporting → *Buku Besar & Neraca Saldo* (wizard: period, company) → XLSX downloads; API = public methods `athera.gl.tb.report.trial_balance` / `general_ledger` over JSON-2 (`POST /json/2/athera.gl.tb.report/<method>`, API-key bearer). Posted entries only; income/expense reset per fiscal year, earlier-year result shown on the current year earnings account. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 16, DB `test_gl_tb` (l10n_id + athera_gl_tb) 0 failed / 0 errors of 9 (TB debit = credit, row values, GL running balance, bad period, access refused, XLSX, JSON-2 call).
 
+- 2026-12-09 `v0.4.0` deployed (run 48222825325; 1st attempt SSH timeout from runner, rerun OK after owner approval): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.4.0` (`sha256:0e8faffb…da875d9` = pushed digest); bct + demo login 200. `-i athera_gl_tb` on `bct_prod` → installed 20.0.1.0.0; odoo shell as admin: menu present, TB 2026 IDR balanced (0 rows, 0 posted lines yet), XLSX starts with `PK`.
+
 **In progress:**
 - 
 
 **Next:**
-1. Merge `feat/athera-gl-tb`, release `v0.4.0`, then install `athera_gl_tb` in `bct_prod` (bct Phase 2 done when TB in bct shows debit = credit).
+1. — (no open step; new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting)
 
 **Blockers / questions:**
 - 
