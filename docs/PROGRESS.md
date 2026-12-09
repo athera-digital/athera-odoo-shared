@@ -10,6 +10,8 @@
 
 - 2026-12-09 `v0.4.0` deployed (run 48222825325; 1st attempt SSH timeout from runner, rerun OK after owner approval): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.4.0` (`sha256:0e8faffb…da875d9` = pushed digest); bct + demo login 200. `-i athera_gl_tb` on `bct_prod` → installed 20.0.1.0.0; odoo shell as admin: menu present, TB 2026 IDR balanced (0 rows, 0 posted lines yet), XLSX starts with `PK`.
 
+- 2026-12-09 `athera_account` 20.0.1.0.0 (bct Phase 5, code): menu *Akun Athera* (group Settings / `base.group_system` only) → `/athera_account` page: profile, subscriptions + app links (https only), instance, invoices, read server-side from Athera ERP `POST <athera_account.erp_url>/athera/account/v1` with header `X-Athera-Account-Key` (system parameter `athera_account.key`, set per DB; default URL https://erp.athera-digital.com). ERP refusal/outage → message on the page; unconfigured → 503. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 20 (+4 athera_account: rendered data + escaping + bad link dropped, refusal/outage message, non-admin 403, unconfigured 503), DB `test_gl_tb` 0 failed / 0 errors of 9. Not released yet.
+
 **In progress:**
 - 
 

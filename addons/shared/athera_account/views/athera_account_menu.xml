@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_account" model="ir.actions.act_url">
+        <field name="name">Akun Athera</field>
+        <field name="url">/athera_account</field>
+        <field name="target">self</field>
+    </record>
+    <menuitem
+        id="menu_account_root"
+        name="Akun Athera"
+        action="action_open_account"
+        groups="base.group_system"
+        sequence="95"
+    />
+</odoo>

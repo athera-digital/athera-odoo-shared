@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="account_page" name="Akun Athera">
+        &lt;!DOCTYPE html&gt;
+        <html lang="id">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="referrer" content="no-referrer"/>
+                <title>Akun Athera</title>
+                <link rel="icon" href="/athera_base/static/img/favicon.ico"/>
+                <style>
+                    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f9; color: #1f2333; }
+                    main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+                    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+                    h1 { font-size: 1.5rem; margin: 0; }
+                    h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+                    section { background: #fff; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+                              box-shadow: 0 4px 14px rgba(31, 35, 51, .06); }
+                    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+                    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #eceef4; vertical-align: top; }
+                    th { color: #6b7088; font-weight: 600; }
+                    td.num, th.num { text-align: right; white-space: nowrap; }
+                    dl { display: grid; grid-template-columns: 9rem 1fr; gap: .35rem 1rem; margin: 0; }
+                    dt { color: #6b7088; }
+                    dd { margin: 0; white-space: pre-line; }
+                    .badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem;
+                             background: #eceef4; }
+                    .ok { background: #dcf5e6; color: #146c3a; }
+                    .warn { background: #fdecd2; color: #8a4b00; }
+                    .error { background: #fde2e2; color: #9b1c1c; padding: 1rem 1.25rem; border-radius: 12px; }
+                    .muted { color: #6b7088; }
+                    a { color: #4f46e5; }
+                </style>
+            </head>
+            <body>
+                <main>
+                    <header>
+                        <h1>Akun Athera</h1>
+                        <a href="/odoo">Kembali ke Odoo</a>
+                    </header>
+                    <div t-if="error" class="error" t-out="error"/>
+                    <t t-if="data">
+                        <section>
+                            <h2>Profil</h2>
+                            <dl>
+                                <dt>Nama</dt><dd t-out="data['client']['name']"/>
+                                <dt>Alamat</dt><dd t-out="data['client']['address'] or '-'"/>
+                                <dt>Email</dt><dd t-out="data['client']['email'] or '-'"/>
+                                <dt>Telepon</dt><dd t-out="data['client']['phone'] or '-'"/>
+                                <dt>NPWP</dt><dd t-out="data['client']['vat'] or '-'"/>
+                            </dl>
+                        </section>
+
+                        <section>
+                            <h2>Langganan &amp; aplikasi</h2>
+                            <p t-if="not data['subscriptions']" class="muted">Belum ada langganan aktif.</p>
+                            <t t-foreach="data['subscriptions']" t-as="sub">
+                                <p>
+                                    <strong t-out="sub['name']"/>
+                                    <span t-att-class="'badge ' + ('ok' if sub['state'] == 'active' else 'warn')"
+                                          t-out="states.get(sub['state'], sub['state'])"/>
+                                    <span class="muted">· mulai <t t-out="sub['start_date']"/>
+                                        <t t-if="sub['next_invoice_date']">· tagihan berikutnya
+                                            <t t-out="sub['next_invoice_date']"/></t></span>
+                                </p>
+                                <table>
+                                    <tr><th>Aplikasi</th><th>Periode</th><th class="num">Harga</th><th></th></tr>
+                                    <tr t-foreach="sub['lines']" t-as="line">
+                                        <td t-out="line['product']"/>
+                                        <td t-out="periods.get(line['period'], line['period'])"/>
+                                        <td class="num" t-out="money(line['subtotal'], sub['currency'])"/>
+                                        <td class="num">
+                                            <a t-if="line['app_url'].startswith('https://')" t-att-href="line['app_url']"
+                                               target="_blank" rel="noopener noreferrer">Buka</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th colspan="2">Total per tagihan</th>
+                                        <th class="num" t-out="money(sub['amount_total'], sub['currency'])"/>
+                                        <th></th>
+                                    </tr>
+                                </table>
+                            </t>
+                        </section>
+
+                        <section>
+                            <h2>Instance</h2>
+                            <dl>
+                                <dt>Kode</dt><dd t-out="data['instance']['slug']"/>
+                                <dt>Mode</dt>
+                                <dd t-out="'Dedicated' if data['instance']['mode'] == 'dedicated' else 'Shared'"/>
+                                <dt>Status</dt>
+                                <dd t-out="states.get(data['instance']['status'], data['instance']['status'])"/>
+                                <dt>Domain</dt>
+                                <dd>
+                                    <t t-foreach="data['instance']['domains']" t-as="domain">
+                                        <a t-att-href="'https://' + domain" t-out="domain"/><br/>
+                                    </t>
+                                </dd>
+                            </dl>
+                        </section>
+
+                        <section>
+                            <h2>Tagihan</h2>
+                            <p t-if="not data['invoices']" class="muted">Belum ada tagihan.</p>
+                            <table t-if="data['invoices']">
+                                <tr>
+                                    <th>Nomor</th><th>Tanggal</th><th>Jatuh tempo</th>
+                                    <th class="num">Jumlah</th><th class="num">Sisa</th><th>Status</th>
+                                </tr>
+                                <tr t-foreach="data['invoices']" t-as="inv">
+                                    <td t-out="inv['name']"/>
+                                    <td t-out="inv['date']"/>
+                                    <td t-out="inv['due_date']"/>
+                                    <td class="num" t-out="money(inv['amount_total'], inv['currency'])"/>
+                                    <td class="num" t-out="money(inv['amount_residual'], inv['currency'])"/>
+                                    <td>
+                                        <span t-att-class="'badge ' + ('ok' if inv['payment_state'] == 'paid' else '')"
+                                              t-out="payment.get(inv['payment_state'], inv['payment_state'])"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </section>
+                    </t>
+                </main>
+            </body>
+        </html>
+    </template>
+</odoo>
