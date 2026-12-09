@@ -1,7 +1,7 @@
 {
     "name": "Athera Base",
-    "summary": "Athera defaults for every instance: branding, no database manager links, Indonesian company defaults",
-    "version": "20.0.1.0.0",
+    "summary": "Athera defaults: logo, favicon and title, no database manager links, Indonesian company defaults",
+    "version": "20.0.1.1.0",
     "category": "Hidden",
     "author": "Athera Digital Solution",
     "website": "https://athera-digital.com",
