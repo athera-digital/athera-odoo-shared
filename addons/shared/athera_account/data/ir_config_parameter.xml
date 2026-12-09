@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- athera_account.key is set per database at deploy (no default). -->
+    <record id="param_account_erp_url" model="ir.config_parameter">
+        <field name="key">athera_account.erp_url</field>
+        <field name="value">https://erp.athera-digital.com</field>
+    </record>
+</odoo>
