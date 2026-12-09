@@ -6,9 +6,31 @@
         <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
             <a href="https://athera-digital.com" target="_blank">Powered by <span>Athera Digital Solution</span></a>
         </xpath>
+        <!-- Athera logo until the company uploads its own (Odoo shows no logo for the default one). -->
+        <xpath expr="//div[@t-if='not res_company.uses_default_logo']" position="after">
+            <div class="text-center pb-3 border-bottom mb-4" t-else="">
+                <img src="/athera_base/static/img/athera-logo.webp" alt="Athera" style="max-height:120px; max-width: 100%; width:auto"/>
+            </div>
+        </xpath>
     </template>
 
     <template id="login" inherit_id="web.login" name="Athera login">
         <xpath expr="//a[@href='/web/database/selector']" position="replace"/>
+    </template>
+
+    <!-- Athera name and icons instead of Odoo's (pages may still pass their own title / x_icon). -->
+    <template id="layout" inherit_id="web.layout" name="Athera layout">
+        <xpath expr="//title" position="attributes">
+            <attribute name="t-out">title or 'Athera'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/athera_base/static/img/favicon.ico'</attribute>
+        </xpath>
+    </template>
+
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap" name="Athera webclient icon">
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute name="href">/athera_base/static/img/apple-icon.png</attribute>
+        </xpath>
     </template>
 </odoo>
