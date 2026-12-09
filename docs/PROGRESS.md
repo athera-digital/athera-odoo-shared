@@ -6,11 +6,13 @@
 
 - 2026-12-09 Brand (Odoo logo only): `athera_base` 20.0.1.1.0 — title "Athera" (was "Odoo"), Athera favicon + apple-touch-icon, Athera logo on the login page while the company still has Odoo's default logo (an uploaded company logo wins); assets copied from athera-digital-website. Checks: `make lint` all passed; `make test` 0 failed / 0 errors of 16 (new `test_login_page_uses_athera_brand`, `test_brand_assets_are_served`).
 
+- 2026-12-09 `athera_gl_tb` 20.0.1.0.0 (bct demo Phase 2): menu Accounting → Reporting → *Buku Besar & Neraca Saldo* (wizard: period, company) → XLSX downloads; API = public methods `athera.gl.tb.report.trial_balance` / `general_ledger` over JSON-2 (`POST /json/2/athera.gl.tb.report/<method>`, API-key bearer). Posted entries only; income/expense reset per fiscal year, earlier-year result shown on the current year earnings account. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 16, DB `test_gl_tb` (l10n_id + athera_gl_tb) 0 failed / 0 errors of 9 (TB debit = credit, row values, GL running balance, bad period, access refused, XLSX, JSON-2 call).
+
 **In progress:**
 - 
 
 **Next:**
-1. — (no open step; next client DB on odoo-shared: run insight `odoo-sso.sh` for it)
+1. Merge `feat/athera-gl-tb`, release `v0.4.0`, then install `athera_gl_tb` in `bct_prod` (bct Phase 2 done when TB in bct shows debit = credit).
 
 **Blockers / questions:**
 - 

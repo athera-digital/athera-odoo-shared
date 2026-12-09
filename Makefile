@@ -3,7 +3,7 @@
 
 IMAGE ?= ghcr.io/athera-digital/athera-odoo
 TAG ?= dev
-MODULES := athera_base,athera_dbfilter,athera_insight
+MODULES := athera_base,athera_dbfilter,athera_insight,athera_gl_tb
 RUFF := docker run --rm -v "$(CURDIR)":/src -w /src ghcr.io/astral-sh/ruff:0.17.6
 COMPOSE := IMAGE=$(IMAGE) TAG=$(TAG) docker compose --profile local
 
@@ -17,8 +17,10 @@ lint:    ## ruff lint + format check
 	$(RUFF) check .
 	$(RUFF) format --check .
 
-test: build   ## install the shared addons in a throwaway DB and run their tests
-	$(COMPOSE) run --rm odoo -d test -i $(MODULES) --test-enable --test-tags /athera_base,/athera_dbfilter,/athera_insight \
+test: build   ## install the shared addons in throwaway DBs and run their tests
+	$(COMPOSE) run --rm odoo -d test -i athera_base,athera_dbfilter,athera_insight --test-enable --test-tags /athera_base,/athera_dbfilter,/athera_insight \
+		--load base,rpc,web,athera_dbfilter --log-level=test && \
+	$(COMPOSE) run --rm odoo -d test_gl_tb -i l10n_id,athera_gl_tb --test-enable --test-tags /athera_gl_tb \
 		--load base,rpc,web,athera_dbfilter --log-level=test; \
 		rc=$$?; $(COMPOSE) down -v; exit $$rc
 

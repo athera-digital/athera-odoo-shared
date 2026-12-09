@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_gl_tb_wizard_form" model="ir.ui.view">
+        <field name="name">athera.gl.tb.wizard.form</field>
+        <field name="model">athera.gl.tb.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Buku Besar &amp; Neraca Saldo">
+                <group>
+                    <field name="date_from" string="Dari tanggal"/>
+                    <field name="date_to" string="Sampai tanggal"/>
+                    <field name="company_id" string="Perusahaan" groups="base.group_multi_company"/>
+                </group>
+                <p class="text-muted">Hanya entri berstatus Posted. Jumlah dalam mata uang perusahaan.</p>
+                <footer>
+                    <button name="action_trial_balance_xlsx" type="object" string="Neraca Saldo (XLSX)" class="btn-primary"/>
+                    <button name="action_general_ledger_xlsx" type="object" string="Buku Besar (XLSX)" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_gl_tb_wizard" model="ir.actions.act_window">
+        <field name="name">Buku Besar &amp; Neraca Saldo</field>
+        <field name="res_model">athera.gl.tb.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_athera_gl_tb"
+        name="Buku Besar &amp; Neraca Saldo"
+        parent="account.menu_finance_reports"
+        action="action_athera_gl_tb_wizard"
+        groups="account.group_account_readonly,account.group_account_manager"
+        sequence="5"/>
+</odoo>
