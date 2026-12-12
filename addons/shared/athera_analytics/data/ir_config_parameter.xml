@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- athera_analytics.tenant and athera_analytics.sso_key are set per database at deploy (no default). -->
+    <record id="param_analytics_url" model="ir.config_parameter">
+        <field name="key">athera_analytics.url</field>
+        <field name="value">https://analytics.athera-digital.com</field>
+    </record>
+</odoo>
