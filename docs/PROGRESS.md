@@ -19,10 +19,11 @@
 - 2026-12-09 `athera_account` 20.0.1.0.0 (bct Phase 5, code): menu *Akun Athera* (group Settings / `base.group_system` only) → `/athera_account` page: profile, subscriptions + app links (https only), instance, invoices, read server-side from Athera ERP `POST <athera_account.erp_url>/athera/account/v1` with header `X-Athera-Account-Key` (system parameter `athera_account.key`, set per DB; default URL https://erp.athera-digital.com). ERP refusal/outage → message on the page; unconfigured → 503. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 20 (+4 athera_account: rendered data + escaping + bad link dropped, refusal/outage message, non-admin 403, unconfigured 503), DB `test_gl_tb` 0 failed / 0 errors of 9. Not released yet.
 
 **In progress:**
-- 
+- 2026-12-13 `athera_gl_tb` 20.0.1.1.0 (branch `feat/gl-tb-analytics-xlsx`): wizard buttons *Neraca Saldo (Analytics)* / *Buku Besar (Analytics)* export XLSX in the Analytics upload template format (sheet `Data`, labels verbatim, hidden `__meta`; TB `trial-balance` v1 signed Dr+, GL `general-ledger` v2 with running balance). Check: `make lint` passed, `make test` 0 failed of 23 (`test_gl_tb`); files read by audit-analytics `v0.2.0` reader → marker matched, sheet `Data`, header row 1. After merge: tag, deploy, `-u athera_gl_tb` on DBs that have it (`bct_prod`). 
 
 **Next:**
-1. — (no open step; new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting)
+1. Merge the PR, tag `v0.7.0`, deploy, `-u athera_gl_tb` on `bct_prod`.
+2. — (new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting)
 
 **Blockers / questions:**
 - 

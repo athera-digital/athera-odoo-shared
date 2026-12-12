@@ -10,10 +10,12 @@
                     <field name="date_to" string="Sampai tanggal"/>
                     <field name="company_id" string="Perusahaan" groups="base.group_multi_company"/>
                 </group>
-                <p class="text-muted">Hanya entri berstatus Posted. Jumlah dalam mata uang perusahaan.</p>
+                <p class="text-muted">Hanya entri berstatus Posted. Jumlah dalam mata uang perusahaan. Tombol "(Analytics)" menghasilkan file siap unggah ke Athera Analytics.</p>
                 <footer>
                     <button name="action_trial_balance_xlsx" type="object" string="Neraca Saldo (XLSX)" class="btn-primary"/>
                     <button name="action_general_ledger_xlsx" type="object" string="Buku Besar (XLSX)" class="btn-primary"/>
+                    <button name="action_trial_balance_analytics" type="object" string="Neraca Saldo (Analytics)" class="btn-secondary"/>
+                    <button name="action_general_ledger_analytics" type="object" string="Buku Besar (Analytics)" class="btn-secondary"/>
                     <button string="Batal" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
