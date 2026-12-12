@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_analytics" model="ir.actions.act_url">
+        <field name="name">Athera Analytics</field>
+        <field name="url">/athera_analytics/open</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_analytics_root"
+        name="Analytics"
+        action="action_open_analytics"
+        groups="athera_analytics.group_analytics_user"
+        sequence="91"
+    />
+</odoo>

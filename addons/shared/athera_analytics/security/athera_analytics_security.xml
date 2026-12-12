@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_analytics_user" model="res.groups">
+        <field name="name">Athera Analytics User</field>
+        <field name="comment">Can open Athera Analytics (role staff) and pull GL/TB from the companies the user may access.</field>
+    </record>
+    <record id="group_analytics_admin" model="res.groups">
+        <field name="name">Athera Analytics Admin</field>
+        <field name="comment">Athera Analytics role admin.</field>
+        <field name="implied_ids" eval="[(4, ref('group_analytics_user'))]"/>
+    </record>
+</odoo>

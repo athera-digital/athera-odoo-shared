@@ -20,7 +20,7 @@ lint:    ## ruff lint + format check
 test: build   ## install the shared addons in throwaway DBs and run their tests
 	$(COMPOSE) run --rm odoo -d test -i athera_base,athera_dbfilter,athera_insight,athera_account --test-enable --test-tags /athera_base,/athera_dbfilter,/athera_insight,/athera_account \
 		--load base,rpc,web,athera_dbfilter --log-level=test && \
-	$(COMPOSE) run --rm odoo -d test_gl_tb -i l10n_id,athera_gl_tb --test-enable --test-tags /athera_gl_tb \
+	$(COMPOSE) run --rm odoo -d test_gl_tb -i l10n_id,athera_gl_tb,athera_analytics --test-enable --test-tags /athera_gl_tb,/athera_analytics \
 		--load base,rpc,web,athera_dbfilter --log-level=test; \
 		rc=$$?; $(COMPOSE) down -v; exit $$rc
 
