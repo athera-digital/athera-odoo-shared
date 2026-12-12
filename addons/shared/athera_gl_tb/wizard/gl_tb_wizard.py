@@ -5,6 +5,25 @@ import xlsxwriter
 from odoo import _, fields, models
 from odoo.tools.binary import BinaryBytes
 
+# Analytics (audit-analytics) upload templates: labels must match its db/seed/templates/*.json
+# verbatim; the hidden "__meta" sheet (A1 code, B1 version) marks the file as that template.
+TB_TEMPLATE = ("trial-balance", 1, ["No Akun", "Nama Akun", "Saldo Awal", "Saldo Akhir"])
+GL_TEMPLATE = (
+    "general-ledger",
+    2,
+    [
+        "No Jurnal",
+        "Tgl Transaksi",
+        "Tgl Posting",
+        "No Akun",
+        "Nama Akun",
+        "Debit",
+        "Kredit",
+        "Saldo Akhir",
+        "Keterangan",
+    ],
+)
+
 
 class AtheraGlTbWizard(models.TransientModel):
     _name = "athera.gl.tb.wizard"
@@ -116,3 +135,56 @@ class AtheraGlTbWizard(models.TransientModel):
         sheet.freeze_panes(4, 0)
         book.close()
         return self._download(f"buku_besar_{data['date_from']}_{data['date_to']}.xlsx", buffer.getvalue())
+
+    def _template_xlsx(self, template, rows):
+        code, version, labels = template
+        buffer = io.BytesIO()
+        book = xlsxwriter.Workbook(buffer, {"in_memory": True})
+        sheet = book.add_worksheet("Data")
+        sheet.write_row(0, 0, labels, book.add_format({"bold": True}))
+        for row, values in enumerate(rows, start=1):
+            sheet.write_row(row, 0, values)
+        sheet.freeze_panes(1, 0)
+        meta = book.add_worksheet("__meta")
+        meta.write_row(0, 0, [code, version])
+        meta.hide()
+        book.close()
+        return buffer.getvalue()
+
+    def action_trial_balance_analytics(self):
+        """trial-balance v1: signed balances, debit positive (as the Analytics Odoo pull)."""
+        self.ensure_one()
+        data = self.env["athera.gl.tb.report"].trial_balance(self.date_from, self.date_to, self.company_id.id)
+        rows = [
+            [
+                line["code"],
+                line["name"],
+                line["opening_debit"] - line["opening_credit"],
+                line["closing_debit"] - line["closing_credit"],
+            ]
+            for line in data["rows"]
+        ]
+        name = f"analytics_neraca_saldo_{data['date_from']}_{data['date_to']}.xlsx"
+        return self._download(name, self._template_xlsx(TB_TEMPLATE, rows))
+
+    def action_general_ledger_analytics(self):
+        """general-ledger v2: one row per posted journal item, running balance per account."""
+        self.ensure_one()
+        data = self.env["athera.gl.tb.report"].general_ledger(self.date_from, self.date_to, self.company_id.id)
+        rows = [
+            [
+                line["move"],
+                line["date"],
+                line["date"],
+                account["code"],
+                account["name"],
+                line["debit"],
+                line["credit"],
+                line["balance"],
+                " ".join(x for x in (line["partner"], line["label"]) if x),
+            ]
+            for account in data["accounts"]
+            for line in account["lines"]
+        ]
+        name = f"analytics_buku_besar_{data['date_from']}_{data['date_to']}.xlsx"
+        return self._download(name, self._template_xlsx(GL_TEMPLATE, rows))

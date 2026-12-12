@@ -1,5 +1,8 @@
+import io
 import json
 from datetime import datetime, timedelta
+
+import openpyxl
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, new_test_user, tagged
@@ -97,6 +100,33 @@ class TestGlTb(AccountTestInvoicingCommon, HttpCase):
             self.assertEqual(action["type"], "ir.actions.act_url")
             self.assertTrue(wizard.xlsx_file.content.startswith(b"PK"))  # zip = xlsx
             self.assertTrue(wizard.xlsx_name.endswith("_2026-03-01_2026-03-31.xlsx"))
+
+    def _analytics_book(self, method):
+        wizard = self.env["athera.gl.tb.wizard"].create({"date_from": "2026-03-01", "date_to": "2026-03-31"})
+        getattr(wizard, method)()
+        self.assertTrue(wizard.xlsx_name.startswith("analytics_"))
+        book = openpyxl.load_workbook(io.BytesIO(wizard.xlsx_file.content))
+        self.assertEqual(book.sheetnames, ["Data", "__meta"])
+        self.assertEqual(book["__meta"].sheet_state, "hidden")
+        meta = next(book["__meta"].iter_rows(values_only=True))
+        return meta, list(book["Data"].iter_rows(values_only=True))
+
+    def test_trial_balance_analytics(self):
+        meta, rows = self._analytics_book("action_trial_balance_analytics")
+        self.assertEqual(meta, ("trial-balance", 1))
+        self.assertEqual(rows[0], ("No Akun", "Nama Akun", "Saldo Awal", "Saldo Akhir"))
+        self.assertAlmostEqual(sum(row[3] for row in rows[1:]), 0)  # signed balances net to zero
+        self.assertTrue(any(row[3] for row in rows[1:]))
+
+    def test_general_ledger_analytics(self):
+        meta, rows = self._analytics_book("action_general_ledger_analytics")
+        self.assertEqual(meta, ("general-ledger", 2))
+        self.assertEqual(rows[0][:3], ("No Jurnal", "Tgl Transaksi", "Tgl Posting"))
+        self.assertEqual(len(rows[0]), 9)
+        lines = rows[1:]
+        self.assertTrue(lines)
+        self.assertEqual(sum(row[5] for row in lines), sum(row[6] for row in lines))
+        self.assertTrue(all(row[1] == row[2] and row[1].startswith("2026-03") for row in lines))
 
     def test_json2_api(self):
         user = self.env.user  # accounting test user from AccountTestInvoicingCommon
