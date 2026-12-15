@@ -3,9 +3,9 @@
     "summary": "Menu that signs the user into Athera Insight (HMAC token, POST form, 60 s, one use)",
     "version": "20.0.1.0.0",
     "category": "Hidden",
-    "author": "Athera Digital Solution",
+    "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
-    "license": "LGPL-3",
+    "license": "Other proprietary",
     "depends": ["web"],
     "data": [
         "security/athera_insight_security.xml",
