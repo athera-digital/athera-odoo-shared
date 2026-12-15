@@ -3,9 +3,9 @@
     "summary": "General ledger and trial balance (screen wizard, XLSX, JSON-2 API) for Odoo Community",
     "version": "20.0.1.1.0",
     "category": "Accounting/Accounting",
-    "author": "Athera Digital Solution",
+    "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
-    "license": "LGPL-3",
+    "license": "Other proprietary",
     "depends": ["account"],
     "data": [
         "security/ir.access.csv",
