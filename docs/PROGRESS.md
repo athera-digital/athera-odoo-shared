@@ -21,10 +21,12 @@
 - 2026-12-09 `athera_account` 20.0.1.0.0 (bct Phase 5, code): menu *Akun Athera* (group Settings / `base.group_system` only) → `/athera_account` page: profile, subscriptions + app links (https only), instance, invoices, read server-side from Athera ERP `POST <athera_account.erp_url>/athera/account/v1` with header `X-Athera-Account-Key` (system parameter `athera_account.key`, set per DB; default URL https://erp.athera-digital.com). ERP refusal/outage → message on the page; unconfigured → 503. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 20 (+4 athera_account: rendered data + escaping + bad link dropped, refusal/outage message, non-admin 403, unconfigured 503), DB `test_gl_tb` 0 failed / 0 errors of 9. Not released yet.
 
 **In progress:**
+- 2026-12-15 erp-product Phase 1: release-1 localisation audit of CE `l10n_id*` written to `docs/PHASE1.md` (gaps: P&L/balance sheet, bank statement import, reconciliation to verify, PPh Final). Step 1 check: CE `l10n_id*` tests on `athera-odoo:20.0-0.7.0`, throwaway local DB → 0 failed / 0 errors of 53.
 - 2026-12-13 `v0.7.0` deployed (run 49003020438, owner approved; PR #15): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.7.0`; `-u athera_gl_tb` on `bct_prod` rc 0 → 20.0.1.1.0, wizard has *Neraca Saldo (Analytics)* / *Buku Besar (Analytics)*. Check (odoo shell, 2026-01-01..2026-11-30): TB `('trial-balance', 1)` 39 accounts, signed closing nets to 0, debit side 14,400,760,000; GL `('general-ledger', 2)` 2,347 lines, debit = credit = 43,657,436,517 (= seed). bct + demo `/web/login` 200.
 
 **Next:**
-1. — (no open step; new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting)
+1. erp-product Phase 1 step 2: `athera_l10n_id_reports` (SPEC + REFERENCES first) — see `docs/PHASE1.md`
+2. (standing) new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting
 
 **Blockers / questions:**
 - 
