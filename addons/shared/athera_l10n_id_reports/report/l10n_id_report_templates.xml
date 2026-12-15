@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_financial_statement" model="ir.actions.report">
+        <field name="name">Laporan Keuangan</field>
+        <field name="model">athera.l10n.id.report.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_l10n_id_reports.report_financial_statement</field>
+    </record>
+
+    <template id="report_financial_statement">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <h2 t-out="statement['title']"/>
+                <p class="text-muted">
+                    <t t-out="statement['company']"/> · <t t-out="statement['currency']"/> · hanya entri berstatus Posted
+                </p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Keterangan</th>
+                            <th t-foreach="statement['columns']" t-as="col" class="text-end" t-out="col['label']"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="statement['lines']" t-as="line"
+                            t-att-class="'fw-bold' if line['type'] != 'account' else ''">
+                            <t t-if="line['type'] == 'section'">
+                                <td colspan="2" class="pt-3" t-out="line['label']"/>
+                                <td t-foreach="statement['columns']" t-as="col"/>
+                            </t>
+                            <t t-else="">
+                                <td t-out="line['code']"/>
+                                <td t-out="line['label']" t-att-class="'ps-4' if line['type'] == 'account' else ''"/>
+                                <td t-foreach="line['amounts']" t-as="amount" class="text-end"
+                                    t-att-style="'border-top: 2px solid' if line['type'] == 'total' else ''">
+                                    <span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                            </t>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>
