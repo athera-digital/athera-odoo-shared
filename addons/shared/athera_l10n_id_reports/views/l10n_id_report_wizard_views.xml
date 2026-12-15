@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_l10n_id_report_wizard_form" model="ir.ui.view">
+        <field name="name">athera.l10n.id.report.wizard.form</field>
+        <field name="model">athera.l10n.id.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Laporan Keuangan">
+                <group>
+                    <field name="report" widget="radio"/>
+                    <field name="date_from" invisible="report == 'balance_sheet'" required="report == 'profit_loss'"/>
+                    <field name="date_to"/>
+                    <field name="compare"/>
+                    <field name="compare_date_from" invisible="not compare or report == 'balance_sheet'"
+                           required="compare and report == 'profit_loss'"/>
+                    <field name="compare_date_to" invisible="not compare" required="compare"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <p class="text-muted">Hanya entri berstatus Posted. Jumlah dalam mata uang perusahaan. Neraca memuat laba (rugi) tahun buku berjalan sampai tanggal neraca sebagai satu baris ekuitas.</p>
+                <footer>
+                    <button name="action_show" type="object" string="Tampilkan" class="btn-primary"/>
+                    <button name="action_xlsx" type="object" string="XLSX" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_l10n_id_report_wizard" model="ir.actions.act_window">
+        <field name="name">Laba Rugi &amp; Neraca</field>
+        <field name="res_model">athera.l10n.id.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_athera_l10n_id_report"
+        name="Laba Rugi &amp; Neraca"
+        parent="account.menu_finance_reports"
+        action="action_athera_l10n_id_report_wizard"
+        groups="account.group_account_readonly,account.group_account_manager"
+        sequence="4"/>
+</odoo>

@@ -27,7 +27,7 @@ Audit of Odoo 20 CE in image `athera-odoo:20.0-0.7.0`, done 2026-12-15 by readin
 | Step | Work | Check |
 |---|---|---|
 | 1 ✅ 2026-12-15 | Run CE `l10n_id*` tests on our image | `--test-tags /l10n_id,/l10n_id_efaktur_coretax,/l10n_id_pos,/l10n_id_pos_self_order_qris` on `20.0-0.7.0`, throwaway DB → 0 failed / 0 errors of 53 |
-| 2 | `athera_l10n_id_reports` (SPEC first per T10, `REFERENCES.md` per T4) | `make test`: P&L net = TB income − expense; balance sheet assets = liabilities + equity + current-year result; XLSX opens |
+| 2 ✅ 2026-12-15 | `athera_l10n_id_reports` (SPEC first per T10, `REFERENCES.md` per T4) | `make test`: P&L net = TB income − expense; balance sheet assets = liabilities + equity + current-year result; XLSX opens |
 | 3 | Bank import (+ reconciliation finding) | `make test`: sample statement per bank → lines created, duplicate import refused |
 | 4 | `athera_l10n_id_pph_final` | `make test`: fixed revenue sample → expected tax; rule source + date in `REFERENCES.md` |
 | 5 | Release-1 demo scenario | Demo DB: sale with PPN → e-Faktur XML, POS QRIS (test mode), bank import, P&L/BS correct |
