@@ -87,6 +87,19 @@ class TestRetail(TestPoSCommon, HttpCase):
         self.assertEqual(values["warnings"], [])
         self.assertEqual(len({r["serial"] for r in values["rows"]}), 4)
 
+    def test_discount_line_follows_goods(self):
+        # promotion / discount lines are negative-price service products in CE (pos_loyalty, pos_discount)
+        ppn = self.env["account.chart.template"].ref("tax_ST4")
+        category = self.env.ref("product.product_category_goods")
+        promo = self.create_product("Diskon Promo Uji", category, -10_000, tax_ids=ppn.ids)
+        promo.write({"type": "service", "is_storable": False})
+        self._create_orders(
+            [{"pos_order_lines_ui_args": [(self.goods, 1), (promo, 1)], "payments": [(self.cash_pm1, 99_900)]}]
+        )
+        rows = {(r["trx_code"], r["good_service"]): r for r in self._recap()["rows"]}
+        self.assertEqual(rows[("Normal", "A")]["base"], 190_000)
+        self.assertEqual(rows[("Normal", "B")]["base"], 50_000)
+
     def test_filters_and_bad_input(self):
         other_month = self.today.replace(day=1) - timedelta(days=1)
         self.assertEqual(self.report.ppn_digunggung(other_month.year, other_month.month)["rows"], [])

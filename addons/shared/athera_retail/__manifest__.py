@@ -1,7 +1,7 @@
 {
     "name": "Athera Retail",
     "summary": "Retail shops: monthly PPN recap of POS receipts (faktur pajak digunggung) with Coretax XML",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
