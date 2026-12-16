@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_statement" model="ir.actions.report">
+        <field name="name">Laporan Stok Pemilik</field>
+        <field name="model">athera.3pl.statement.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_3pl.report_statement</field>
+    </record>
+
+    <template id="report_statement">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <h2 t-out="values['title']"/>
+                <p class="text-muted">
+                    <t t-out="values['company']"/> · pemilik <strong t-out="values['partner']"/> ·
+                    <t t-out="', '.join(values['warehouses'])"/> ·
+                    <t t-out="values['date_from']"/> s/d <t t-out="values['date_to']"/>
+                </p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Kode</th><th>Produk</th><th>Lot</th><th>Satuan</th>
+                            <th class="text-end">Awal</th><th class="text-end">Masuk</th>
+                            <th class="text-end">Keluar</th><th class="text-end">Akhir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="values['rows']" t-as="line">
+                            <td t-out="line['default_code']"/>
+                            <td t-out="line['product']"/>
+                            <td t-out="line['lot']"/>
+                            <td t-out="line['uom']"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(line['opening'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(line['qty_in'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(line['qty_out'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(line['closing'])"/>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td colspan="4">Total</td>
+                            <td class="text-end" t-out="'{:,.2f}'.format(values['totals']['opening'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(values['totals']['qty_in'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(values['totals']['qty_out'])"/>
+                            <td class="text-end" t-out="'{:,.2f}'.format(values['totals']['closing'])"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small">Stok milik pelanggan (pemilik/consignment) di lokasi internal gudang. Masuk/keluar = perpindahan dari/ke luar gudang; perpindahan di dalam gudang tidak dihitung. Total menjumlah satuan yang berbeda.</p>
+            </div>
+        </t>
+    </template>
+</odoo>

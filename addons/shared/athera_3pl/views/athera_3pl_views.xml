@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Contracts -->
+    <record id="athera_3pl_contract_list" model="ir.ui.view">
+        <field name="name">athera.3pl.contract.list</field>
+        <field name="model">athera.3pl.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="warehouse_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="storage_basis"/>
+                <field name="storage_rate"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="athera_3pl_contract_form" model="ir.ui.view">
+        <field name="name">athera.3pl.contract.form</field>
+        <field name="model">athera.3pl.contract</field>
+        <field name="arch" type="xml">
+            <form string="Kontrak 3PL">
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="KTR/2026/001"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group string="Penyimpanan">
+                        <group>
+                            <field name="storage_basis"/>
+                            <field name="storage_rate"/>
+                        </group>
+                        <group>
+                            <field name="storage_product_id"/>
+                            <field name="min_monthly_charge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tarif handling" name="handling">
+                            <field name="handling_rate_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="direction"/>
+                                    <field name="basis"/>
+                                    <field name="rate"/>
+                                    <field name="product_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Snapshot" name="snapshots">
+                            <field name="snapshot_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="pallets"/>
+                                    <field name="volume"/>
+                                    <field name="locations"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tagihan" name="billings">
+                            <field name="billing_ids" readonly="1">
+                                <list>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="move_id"/>
+                                    <field name="amount_untaxed"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <p class="text-muted">Tarif dalam IDR belum termasuk pajak; pajak mengikuti produk jasa. Perubahan tarif = akhiri kontrak ini, lalu buat kontrak baru mulai keesokan harinya.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_3pl_contract" model="ir.actions.act_window">
+        <field name="name">Kontrak 3PL</field>
+        <field name="res_model">athera.3pl.contract</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Snapshots -->
+    <record id="athera_3pl_snapshot_list" model="ir.ui.view">
+        <field name="name">athera.3pl.snapshot.list</field>
+        <field name="model">athera.3pl.snapshot</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <header>
+                    <button name="action_take_today" type="object" string="Ambil snapshot hari ini" display="always"/>
+                </header>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="pallets" sum="Total"/>
+                <field name="volume" sum="Total"/>
+                <field name="locations"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_athera_3pl_snapshot" model="ir.actions.act_window">
+        <field name="name">Snapshot Harian</field>
+        <field name="res_model">athera.3pl.snapshot</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Billings -->
+    <record id="athera_3pl_billing_list" model="ir.ui.view">
+        <field name="name">athera.3pl.billing.list</field>
+        <field name="model">athera.3pl.billing</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <field name="amount_untaxed" sum="Total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_athera_3pl_billing" model="ir.actions.act_window">
+        <field name="name">Tagihan 3PL</field>
+        <field name="res_model">athera.3pl.billing</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Wizards -->
+    <record id="athera_3pl_billing_wizard_form" model="ir.ui.view">
+        <field name="name">athera.3pl.billing.wizard.form</field>
+        <field name="model">athera.3pl.billing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tagihan Bulanan 3PL">
+                <group>
+                    <field name="year" options="{'format': false}"/>
+                    <field name="month"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="contract_ids" widget="many2many_tags"/>
+                </group>
+                <p class="text-muted">Membuat satu invoice draft per kontrak dari snapshot harian (biaya simpan, minimum) dan transfer masuk/keluar yang selesai (handling), dengan rincian XLSX terlampir. Kontrak yang sudah ditagih untuk bulan ini dilewati.</p>
+                <footer>
+                    <button name="action_run" type="object" string="Buat Invoice Draft" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_3pl_billing_wizard" model="ir.actions.act_window">
+        <field name="name">Tagihan Bulanan 3PL</field>
+        <field name="res_model">athera.3pl.billing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="athera_3pl_statement_wizard_form" model="ir.ui.view">
+        <field name="name">athera.3pl.statement.wizard.form</field>
+        <field name="model">athera.3pl.statement.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Laporan Stok Pemilik">
+                <group>
+                    <field name="partner_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="warehouse_id"/>
+                </group>
+                <footer>
+                    <button name="action_show" type="object" string="Tampilkan" class="btn-primary"/>
+                    <button name="action_xlsx" type="object" string="XLSX" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_3pl_statement_wizard" model="ir.actions.act_window">
+        <field name="name">Laporan Stok Pemilik</field>
+        <field name="res_model">athera.3pl.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menus: Inventory → 3PL -->
+    <menuitem id="menu_athera_3pl" name="3PL" parent="stock.menu_stock_root" sequence="18"
+              groups="stock.group_stock_user,account.group_account_invoice"/>
+    <menuitem id="menu_athera_3pl_contract" name="Kontrak" parent="menu_athera_3pl"
+              action="action_athera_3pl_contract" sequence="1"/>
+    <menuitem id="menu_athera_3pl_snapshot" name="Snapshot Harian" parent="menu_athera_3pl"
+              action="action_athera_3pl_snapshot" sequence="2"/>
+    <menuitem id="menu_athera_3pl_billing" name="Tagihan" parent="menu_athera_3pl"
+              action="action_athera_3pl_billing" sequence="3"/>
+    <menuitem id="menu_athera_3pl_billing_wizard" name="Tagihan Bulanan" parent="menu_athera_3pl"
+              action="action_athera_3pl_billing_wizard" sequence="4" groups="account.group_account_invoice"/>
+    <menuitem id="menu_athera_3pl_statement" name="Laporan Stok Pemilik" parent="menu_athera_3pl"
+              action="action_athera_3pl_statement_wizard" sequence="5" groups="stock.group_stock_user"/>
+</odoo>
