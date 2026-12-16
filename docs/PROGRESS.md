@@ -2,6 +2,7 @@
 
 ## Current
 **Done:**
+- 2026-12-16 `athera_bank_statement_import` 20.0.1.0.0 (Phase 1 step 3, branch `feat/bank-statement-import`): menu Accounting → Transactions → *Import Mutasi Bank*; MT940 (one statement per `:20:`, balances from `:60F:`/`:62F:`, account + currency checked) and CSV/XLSX with a column mapping per bank journal (tab *Import Mutasi*; header row found by name, debit/credit or signed amount with CR/DB suffix, `.`/`,` decimals, newest-first reversed); CE mail hook `_import_bank_statement` implemented. Duplicates: same file refused, already-imported lines skipped, all-duplicate file refused (DECISIONS 2026-12-16). Reconciliation finding: CE has no matching UI → step 3b `athera_bank_reconcile`. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 20, DB `test_gl_tb` 0 failed / 0 errors of 42 (9 new). Not released yet.
 - 2026-12-15 `athera_l10n_id_reports` 20.0.1.0.0 (Phase 1 step 2, branch `feat/l10n-id-reports`): laba rugi + neraca from `athera_gl_tb.trial_balance`, grouped by account type (`docs/modules/athera_l10n_id_reports/SPEC.md`, `REFERENCES.md`), one comparison column, screen (QWeb HTML) + XLSX + JSON-2. Checks: `make lint` all passed; `make test` DB `test` 0 failed / 0 errors of 20, DB `test_gl_tb` 0 failed / 0 errors of 33 (new: P&L net 930 = TB income − expense, BS total assets 6,830 = liabilities 300 + equity incl. current-year result 930 + earlier 600, comparison columns, XLSX opens, screen renders, JSON-2 200, no-access refused). Not released yet.
 - 2026-12-13 `deploy/odoo-shared/smtp.sh` (PR, fix/smtp-outgoing): outgoing mail for all odoo-shared DBs. Cause: `bct_prod` + `demo_prod` have 0 `ir_mail_server`, bct `mail_mail` 5× `exception` "Connection refused" (2026-12-09..11), password reset at 18:00 logged as sent but nothing reached `mailserver`. Checks: from `odoo-shared-odoo-1` `smtplib` to `mail.athera-digital.com:587` → EHLO 250, STARTTLS 220; shellcheck v0.10.0 clean; script run twice on a fake odoo.conf → keys replaced once (old `smtp_port` removed), password with `$&/` stored verbatim. **Owner:** after merge `cd /srv/athera/odoo-saas/shared` is runtime only, so from a checkout run `sudo deploy/odoo-shared/smtp.sh` (password = later `noreply@` line in CREDENTIALS.md), then retry the bct password reset.
 
@@ -26,7 +27,7 @@
 - 2026-12-13 `v0.7.0` deployed (run 49003020438, owner approved; PR #15): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.7.0`; `-u athera_gl_tb` on `bct_prod` rc 0 → 20.0.1.1.0, wizard has *Neraca Saldo (Analytics)* / *Buku Besar (Analytics)*. Check (odoo shell, 2026-01-01..2026-11-30): TB `('trial-balance', 1)` 39 accounts, signed closing nets to 0, debit side 14,400,760,000; GL `('general-ledger', 2)` 2,347 lines, debit = credit = 43,657,436,517 (= seed). bct + demo `/web/login` 200.
 
 **Next:**
-1. erp-product Phase 1 step 2: `athera_l10n_id_reports` (SPEC + REFERENCES first) — see `docs/PHASE1.md`
+1. erp-product Phase 1 step 3b: `athera_bank_reconcile` (SPEC + REFERENCES first) — see `docs/PHASE1.md`; bank presets when the owner has real BCA/Mandiri/BRI/BNI exports
 2. (standing) new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting
 
 **Blockers / questions:**

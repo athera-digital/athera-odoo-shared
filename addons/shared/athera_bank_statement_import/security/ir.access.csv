@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_bank_statement_import_readonly,athera.bank.statement.import,athera.bank.statement.import,account.group_account_readonly,r,
+access_athera_bank_statement_import_user,athera.bank.statement.import,athera.bank.statement.import,account.group_account_user,cr,
+access_athera_bank_statement_import_manager,athera.bank.statement.import,athera.bank.statement.import,account.group_account_manager,crud,
+access_athera_bank_statement_import_wizard_user,athera.bank.statement.import.wizard,athera.bank.statement.import.wizard,account.group_account_user,crud,
+access_athera_bank_statement_import_wizard_manager,athera.bank.statement.import.wizard,athera.bank.statement.import.wizard,account.group_account_manager,crud,

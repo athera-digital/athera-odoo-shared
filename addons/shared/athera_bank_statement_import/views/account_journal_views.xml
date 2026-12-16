@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_journal_form_athera_bank_import" model="ir.ui.view">
+        <field name="name">account.journal.form.athera.bank.import</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='advanced_settings']" position="before">
+                <page name="athera_bank_import" string="Import Mutasi" invisible="type != 'bank'">
+                    <p class="text-muted">Nama kolom (judul kolom) di file CSV/XLSX mutasi dari bank. Baris judul dicari otomatis; baris di atasnya diabaikan. File MT940 tidak memakai pemetaan ini.</p>
+                    <group>
+                        <group>
+                            <field name="athera_csv_date_col"/>
+                            <field name="athera_csv_label_col"/>
+                            <field name="athera_csv_amount_col"/>
+                            <field name="athera_csv_debit_col" invisible="athera_csv_amount_col"/>
+                            <field name="athera_csv_credit_col" invisible="athera_csv_amount_col"/>
+                        </group>
+                        <group>
+                            <field name="athera_csv_balance_col"/>
+                            <field name="athera_csv_ref_col"/>
+                            <field name="athera_csv_date_format"/>
+                            <field name="athera_csv_decimal"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
