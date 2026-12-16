@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_bank_reconcile_line_list" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.list.athera.reconcile</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date desc, id desc">
+                <field name="date"/>
+                <field name="journal_id"/>
+                <field name="payment_ref"/>
+                <field name="partner_id"/>
+                <field name="ref" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="is_reconciled"/>
+                <button name="action_athera_open_match" type="object" string="Cocokkan" icon="fa-link" invisible="is_reconciled"/>
+                <button name="action_athera_undo" type="object" string="Batalkan rekonsiliasi" icon="fa-undo"
+                        invisible="not is_reconciled" confirm="Batalkan rekonsiliasi mutasi ini?"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="athera_bank_reconcile_line_search" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.search.athera.reconcile</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="payment_ref"/>
+                <field name="partner_id"/>
+                <field name="journal_id"/>
+                <filter name="not_reconciled" string="Belum direkonsiliasi" domain="[('is_reconciled', '=', False)]"/>
+                <filter name="reconciled" string="Sudah direkonsiliasi" domain="[('is_reconciled', '=', True)]"/>
+                <separator/>
+                <filter name="money_in" string="Masuk" domain="[('amount', '&gt;', 0)]"/>
+                <filter name="money_out" string="Keluar" domain="[('amount', '&lt;', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_athera_bank_reconcile" model="ir.actions.act_window">
+        <field name="name">Rekonsiliasi Bank</field>
+        <field name="res_model">account.bank.statement.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="athera_bank_reconcile_line_list"/>
+        <field name="search_view_id" ref="athera_bank_reconcile_line_search"/>
+        <field name="domain">[('journal_id.type', 'in', ('bank', 'cash'))]</field>
+        <field name="context">{'search_default_not_reconciled': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_athera_bank_auto_match" model="ir.actions.server">
+        <field name="name">Cocokkan otomatis</field>
+        <field name="model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_user')), Command.link(ref('account.group_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_athera_auto_match()</field>
+    </record>
+
+    <menuitem
+        id="menu_athera_bank_reconcile"
+        name="Rekonsiliasi Bank"
+        parent="account.account_transactions_menu"
+        action="action_athera_bank_reconcile"
+        groups="account.group_account_user,account.group_account_manager"
+        sequence="21"/>
+</odoo>
