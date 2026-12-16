@@ -40,10 +40,18 @@ A 3PL warehouse stores goods it does not own. CE already tracks them with the *C
 - One row per product × lot: opening (all in − out before the start), in, out, closing = opening + in − out, unit. Totals per column. Dates in the user time zone.
 - UI: Inventory → 3PL → *Laporan Stok Pemilik*: customer, period, warehouse → *Tampilkan* (QWeb HTML), *XLSX*.
 
+## PPN besaran tertentu (code 05, part 2)
+- Who: freight forwarding (*jasa pengurusan transportasi*) whose bill includes freight charges. PPN = 10 % × 11/12 × 12 % × amount billed = 1.1 % (PMK 71/PMK.03/2022 Pasal 3 huruf c as amended by PMK 11/2025 Pasal 17). Storage and handling stay normal PPN (code 04, CE tax 12 % with DPP 11/12).
+- Setup: company form → tab *3PL* → *Buat pajak PPN Besaran Tertentu* (accounting manager) creates once: tax "PPN Besaran Tertentu 1,1%" (sale, 1.1 % percent, own tax group, posted to the same PPN Keluaran account as CE `tax_ST4`). Staff put it on the freight-forwarding service product and set the customer's *Kode Transaksi* to 05.
+- e-Faktur check (CE `download_efaktur`): an invoice with this tax must have code 05 and no other tax (Coretax: one transaction code per invoice); else refused with the reason. Other invoices: CE checks unchanged.
+- Coretax XML per line with this tax: `TaxBase` = amount billed (after discount), `OtherTaxBase` = TaxBase × 11/12, `VATRate` = 12, `VAT` = OtherTaxBase × 12 % × 10 % (rounded like CE, IDR 0.01). VAT in the XML equals the invoice tax amount. Other lines: CE values.
+- **Not yet verified against Coretax:** the DJP Excel template could not be downloaded (JS page) and DJP's public guidance only says the PPN field is filled with the besaran-tertentu amount. Before the first real code-05 faktur, import one XML into Coretax as a draft and check DPP / DPP nilai lain / PPN; if Coretax wants other `OtherTaxBase`/`VATRate` values, only `models/account_move_line.py` changes.
+
 ## Checks (tests)
 - Storage per pallet-day, m³-day, location-month; minimum charge line; handling per order / line / unit / pallet; contract starting mid-month bills only its days; another owner's stock and the warehouse's own stock are not counted; a second run creates no second invoice; after the invoice is cancelled the run bills again; a missing snapshot day refuses the run; overlapping contracts refused.
 - Statement: opening + in − out = closing, closing = current quants; moves inside the warehouse ignored; other owner left out.
 - XLSX attachment opens; screen renders; JSON-2 200; user without access refused.
+- PPN besaran tertentu: tax created once on the PPN Keluaran account; code-05 invoice 10,000,000 → PPN 110,000, XML `OtherTaxBase` 9,166,666.67 / `VATRate` 12 / `VAT` 110,000; odd amounts: XML VAT sum = invoice tax; code-04 invoice XML unchanged; code 04 with this tax or this tax mixed with PPN 12 % refused.
 
-## Out of scope (part 1)
-PPN besaran tertentu (step 8.3), customer portal, rates in other currencies, peak-stock billing, extra services as automatic lines (add them to the draft invoice by hand).
+## Out of scope
+Customer portal, rates in other currencies, peak-stock billing, extra services as automatic lines (add them to the draft invoice by hand).

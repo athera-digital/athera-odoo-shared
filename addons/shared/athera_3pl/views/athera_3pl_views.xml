@@ -211,4 +211,22 @@
               action="action_athera_3pl_billing_wizard" sequence="4" groups="account.group_account_invoice"/>
     <menuitem id="menu_athera_3pl_statement" name="Laporan Stok Pemilik" parent="menu_athera_3pl"
               action="action_athera_3pl_statement_wizard" sequence="5" groups="stock.group_stock_user"/>
+
+    <record id="view_company_form_3pl" model="ir.ui.view">
+        <field name="name">res.company.form.athera.3pl</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="3PL" name="athera_3pl">
+                    <group>
+                        <field name="athera_ppn_bt_tax_id"/>
+                    </group>
+                    <button name="action_athera_create_ppn_bt_tax" type="object" string="Buat pajak PPN Besaran Tertentu"
+                            class="btn-secondary" groups="account.group_account_manager"/>
+                    <p class="text-muted">Pajak penjualan 1,1% (10% x 11/12 x 12%) untuk jasa pengurusan transportasi yang tagihannya memuat biaya angkut (freight charges), PMK 71/PMK.03/2022 jo. PMK 11/2025. Pasang pada produk jasa tersebut dan isi kode transaksi 05 pada pelanggannya; faktur dengan pajak ini tidak boleh memuat pajak lain. Jasa simpan dan handling tetap PPN biasa (kode 04).</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
 </odoo>
