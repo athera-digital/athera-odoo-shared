@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_label_80mm" model="report.paperformat">
+        <field name="name">Label laundry 80 mm</field>
+        <field name="format">custom</field>
+        <field name="page_width">80</field>
+        <field name="page_height">60</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">3</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_label" model="ir.actions.report">
+        <field name="name">Label laundry</field>
+        <field name="model">athera.laundry.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_laundry.report_label</field>
+        <field name="print_report_name">'Label %s' % object.name.replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_label_80mm"/>
+        <field name="binding_model_id" ref="model_athera_laundry_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_label">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="range(1, o.bag_count + 1)" t-as="bag">
+                    <div class="page" style="page-break-after: always; font-family: sans-serif;">
+                        <div style="font-size: 22px; font-weight: bold;" t-out="o.name"/>
+                        <div style="font-size: 16px;" t-out="o.partner_id.name"/>
+                        <div t-if="o.phone" t-out="o.phone"/>
+                        <div>
+                            <t t-out="o.service_level_id.name"/> ·
+                            <t t-if="o.weight_kg"><t t-out="'{:,.2f}'.format(o.weight_kg)"/> kg</t>
+                            <t t-if="o.item_count"><t t-out="o.item_count"/> pcs</t>
+                        </div>
+                        <div>Selesai: <strong t-field="o.date_promised"/></div>
+                        <div>Kantong <t t-out="bag"/>/<t t-out="o.bag_count"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_cost" model="ir.actions.report">
+        <field name="name">Biaya bahan per kg</field>
+        <field name="model">athera.laundry.cost.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_laundry.report_cost</field>
+    </record>
+
+    <template id="report_cost">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <h2 t-out="values['title']"/>
+                <p class="text-muted">
+                    <t t-out="values['company']"/> · <t t-out="values['date_from']"/> s/d <t t-out="values['date_to']"/>
+                </p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Bahan</th><th>Satuan</th><th class="text-end">Jumlah dipakai</th><th class="text-end">Biaya</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="values['rows']" t-as="line">
+                            <td t-out="line['product']"/>
+                            <td t-out="line['uom']"/>
+                            <td class="text-end" t-out="'{:,.3f}'.format(line['qty'])"/>
+                            <td class="text-end" t-out="'{:,.0f}'.format(line['cost'])"/>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td colspan="3">Total biaya bahan</td>
+                            <td class="text-end" t-out="'{:,.0f}'.format(values['total_cost'])"/>
+                        </tr>
+                        <tr>
+                            <td colspan="3">Kg diterima (<t t-out="values['orders']"/> order)</td>
+                            <td class="text-end" t-out="'{:,.2f}'.format(values['kg'])"/>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td colspan="3">Biaya bahan per kg</td>
+                            <td class="text-end" t-out="'-' if values['cost_per_kg'] is None else '{:,.0f}'.format(values['cost_per_kg'])"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small">Bahan = perpindahan stok ke lokasi pemakaian (dikurangi pengembalian), dinilai dengan nilai persediaan. Kg = berat order laundry yang diterima dalam periode (kecuali batal).</p>
+            </div>
+        </t>
+    </template>
+</odoo>
