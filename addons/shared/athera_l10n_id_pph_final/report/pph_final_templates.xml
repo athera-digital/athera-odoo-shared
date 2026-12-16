@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pph_final" model="ir.actions.report">
+        <field name="name">PPh Final UMKM</field>
+        <field name="model">athera.pph.final.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_l10n_id_pph_final.report_pph_final</field>
+    </record>
+
+    <template id="report_pph_final">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <h2 t-out="statement['title']"/>
+                <p class="text-muted">
+                    <t t-out="statement['company']"/> · <t t-out="statement['taxpayer_type']"/> ·
+                    <t t-out="statement['currency']"/> · hanya entri berstatus Posted · tarif 0,5%
+                </p>
+                <div t-foreach="statement['warnings']" t-as="warning" class="alert alert-warning py-2" t-out="warning"/>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Bulan</th>
+                            <th class="text-end">Omzet</th>
+                            <th class="text-end">Omzet kumulatif</th>
+                            <th class="text-end">Bagian tidak dikenai</th>
+                            <th class="text-end">DPP</th>
+                            <th class="text-end">PPh Final 0,5%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="statement['months']" t-as="line">
+                            <td t-out="line['label']"/>
+                            <td t-foreach="['turnover', 'cumulative', 'exempt', 'tax_base', 'tax']" t-as="key" class="text-end">
+                                <span t-out="line[key]" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td>Total</td>
+                            <td class="text-end"><span t-out="statement['totals']['turnover']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            <td/>
+                            <td class="text-end"><span t-out="statement['totals']['exempt']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            <td class="text-end"><span t-out="statement['totals']['tax_base']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            <td class="text-end"><span t-out="statement['totals']['tax']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small">
+                    Omzet di luar sistem tahun ini: <span t-out="statement['outside_turnover']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    · omzet tahun lalu (termasuk di luar sistem): <span t-out="statement['previous_year_turnover']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>.
+                    Omzet di luar sistem hanya dihitung untuk batas Rp4,8 miliar.
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>
