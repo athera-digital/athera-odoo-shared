@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_bank_reconcile_wizard_user,athera.bank.reconcile.wizard,athera.bank.reconcile.wizard,account.group_account_user,crud,
+access_athera_bank_reconcile_wizard_manager,athera.bank.reconcile.wizard,athera.bank.reconcile.wizard,account.group_account_manager,crud,
+access_athera_bank_reconcile_candidate_user,athera.bank.reconcile.candidate,athera.bank.reconcile.candidate,account.group_account_user,crud,
+access_athera_bank_reconcile_candidate_manager,athera.bank.reconcile.candidate,athera.bank.reconcile.candidate,account.group_account_manager,crud,
+access_athera_bank_reconcile_writeoff_user,athera.bank.reconcile.writeoff,athera.bank.reconcile.writeoff,account.group_account_user,crud,
+access_athera_bank_reconcile_writeoff_manager,athera.bank.reconcile.writeoff,athera.bank.reconcile.writeoff,account.group_account_manager,crud,
