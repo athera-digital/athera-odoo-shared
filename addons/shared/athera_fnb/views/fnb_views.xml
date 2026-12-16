@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_fnb_wizard_form" model="ir.ui.view">
+        <field name="name">athera.fnb.wizard.form</field>
+        <field name="model">athera.fnb.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rekap PBJT &amp; Food Cost">
+                <group>
+                    <field name="year" options="{'format': false}"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <p class="text-muted">Rekap PBJT per bulan dari entri Posted dengan pajak PBJT (termasuk service charge). Food cost per menu = biaya bahan di BoM kit ÷ harga jual; aktual periode = HPP ÷ penjualan.</p>
+                <footer>
+                    <button name="action_show" type="object" string="Tampilkan" class="btn-primary"/>
+                    <button name="action_xlsx" type="object" string="XLSX" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_fnb_wizard" model="ir.actions.act_window">
+        <field name="name">Rekap PBJT &amp; Food Cost</field>
+        <field name="res_model">athera.fnb.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_athera_fnb"
+        name="Rekap PBJT &amp; Food Cost"
+        parent="account.menu_finance_reports"
+        action="action_athera_fnb_wizard"
+        groups="account.group_account_readonly,account.group_account_manager"
+        sequence="6"/>
+
+    <record id="view_company_form_fnb" model="ir.ui.view">
+        <field name="name">res.company.form.athera.fnb</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="FnB" name="athera_fnb">
+                    <group>
+                        <field name="athera_pbjt_rate"/>
+                        <field name="athera_pbjt_tax_id"/>
+                    </group>
+                    <button name="action_athera_create_pbjt_tax" type="object" string="Buat pajak PBJT"
+                            class="btn-secondary" groups="account.group_account_manager"/>
+                    <p class="text-muted">Membuat pajak penjualan PBJT (harga belum termasuk pajak) dan akun Utang PBJT. Pasang pajak ini pada menu dan produk service charge; makanan/minuman restoran tidak dikenai PPN.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

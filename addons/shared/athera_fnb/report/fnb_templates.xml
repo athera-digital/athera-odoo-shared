@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fnb" model="ir.actions.report">
+        <field name="name">Rekap PBJT &amp; Food Cost</field>
+        <field name="model">athera.fnb.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_fnb.report_fnb</field>
+    </record>
+
+    <template id="report_fnb">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
+                <h2 t-out="pbjt['title']"/>
+                <p class="text-muted">
+                    <t t-out="pbjt['company']"/> · <t t-out="pbjt['currency']"/> · hanya entri berstatus Posted ·
+                    <t t-out="', '.join(pbjt['taxes']) or 'belum ada pajak PBJT'"/>
+                </p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Bulan</th><th class="text-end">Dasar pengenaan</th><th class="text-end">PBJT</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="pbjt['months']" t-as="line">
+                            <td t-out="line['label']"/>
+                            <td class="text-end"><span t-out="line['base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="line['tax']" t-options="money"/></td>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td>Total</td>
+                            <td class="text-end"><span t-out="pbjt['totals']['base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="pbjt['totals']['tax']" t-options="money"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small" t-out="pbjt['note']"/>
+
+                <h2 class="mt-4" t-out="food['title']"/>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Menu</th><th class="text-end">Harga jual</th>
+                            <th class="text-end">Biaya resep</th><th class="text-end">Food cost %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="food['items']" t-as="item">
+                            <td t-out="item['product']"/>
+                            <td class="text-end"><span t-out="item['price']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="item['cost']" t-options="money"/></td>
+                            <td class="text-end"><t t-out="item['food_cost_pct']"/> %</td>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td>Aktual periode (HPP ÷ penjualan)</td>
+                            <td class="text-end"><span t-out="food['period']['sales']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="food['period']['cogs']" t-options="money"/></td>
+                            <td class="text-end"><t t-out="food['period']['food_cost_pct']"/> %</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>
