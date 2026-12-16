@@ -34,7 +34,7 @@ Vertical definition (F V3): onboarding questions and Excel templates belong to P
 |---|---|---|
 | 9.1 | Run CE tests of `sale`, `sale_management`, `pos_sale`, `loyalty`, `sale_loyalty`, `pos_loyalty`, `pos_sms` on our image | Throwaway DB `test_svc` (+ `l10n_id`) on `20.0-0.11.0` → 0 failed / 0 errors |
 | 9.2 | `athera_laundry`: laundry order on the sale order, stages, promised date per service level, kanban + due lists, label PDF, `wa.me` message, unclaimed report, consumable cost per kg (SPEC + REFERENCES in `docs/modules/athera_laundry/`) | `make test`: promised date per service level (incl. kilat across closing time), stage flow + no skip back after Diambil, label renders, wa.me link escapes text + normalises 08… → 628…, unclaimed list, cost per kg, multi-company isolation |
-| 9.3 | Demo script `scripts/demo/laundry.py`, company "Laundry Demo Athera" (fictitious, non-PKP UMKM, PPh Final 0.5 %): buy detergent/plastic → drop-off in POS-loaded sale order (kiloan by weight + satuan), one prepaid paket kiloan, one express; stages through to Siap diambil; pick-up paid in POS (cash + QRIS statis); unclaimed order; month-end PPh Final, laba rugi + neraca | `CHECK ok` on a local throwaway DB |
+| 9.3 ✅ 2026-12-16 | Demo script `scripts/demo/laundry.py`, company "Laundry Demo Athera" (fictitious, non-PKP UMKM, PPh Final 0.5 %): buy detergent/plastic → drop-off in POS-loaded sale order (kiloan by weight + satuan), one prepaid paket kiloan, one express; stages through to Siap diambil; pick-up paid in POS (cash + QRIS statis); unclaimed order; month-end PPh Final, laba rugi + neraca | `CHECK ok` on a local throwaway DB → 38 `CHECK ok`: 4 tickets (reguler/express, kg + potong, 2 labels), deposit 200,000 − 35,000 = 165,000 (liability), pick-ups Tunai / QRIS (statis) / deposit, 1 unclaimed 49,000, bahan 42,450 / 12.5 kg = 3,396 per kg, PPh Final 662.50 on omzet 132,500, laba rugi net 89,387.50, stock = GL, neraca balanced |
 | 9.4 | Release + run 9.3 on `demo_prod` | Tag deployed; `demo_prod` → all `CHECK ok`; earlier demos still ok |
 
 ## Build defaults (owner "ok default" 2026-12-16)
@@ -42,3 +42,9 @@ Vertical definition (F V3): onboarding questions and Excel templates belong to P
 2. Drop-off is entered as a **sale order** and paid in POS at pick-up or in advance (default), not as a POS order paid on the spot only.
 3. Demo company is **non-PKP** (PPh Final 0.5 %), the common laundry UMKM case; PKP laundries use the existing PPN + e-Faktur / digunggung recap.
 4. Customer notification = `wa.me` click-to-chat (free, manual send); no WhatsApp API in release 1.
+
+## Findings from the demo (step 9.3)
+- Prepaid paket = CE eWallet (`loyalty` program type `ewallet`) sold in POS; the top-up product and the eWallet spend product book to a liability account *Deposit Pelanggan*, so a deposit is not turnover (PPh Final) until it pays for laundry. A bonus ("pay 25 kg, get 30 kg") is not modelled: it would leave the liability short; use a promotion instead.
+- A POS top-up line needs `gift_card_vals = {"program_id": …}` (what the POS UI sends), else CE creates no card.
+- Consumables are taken with an internal transfer from stock to the usage location; CE 20 books it (Dr expense, Cr inventory) only when that location has a *valuation account* (as the retail stock-count location).
+- Pick-up: the cashier loads the sale order in POS (`pos_sale`); `amount_unpaid` drops to 0; staff then press *Diambil* (not automatic on payment in release 1).
