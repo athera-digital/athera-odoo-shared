@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="athera_retail_wizard_form" model="ir.ui.view">
+        <field name="name">athera.retail.wizard.form</field>
+        <field name="model">athera.retail.wizard</field>
+        <field name="arch" type="xml">
+            <form string="PPN Digunggung (POS)">
+                <group>
+                    <field name="year" options="{'format': false}"/>
+                    <field name="month"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="config_ids" widget="many2many_tags" groups="point_of_sale.group_pos_user"/>
+                </group>
+                <p class="text-muted">Rekap bulanan PPN dari struk POS yang tidak diinvoice (faktur pajak pedagang eceran tanpa identitas pembeli), satu baris per hari, toko, kode transaksi dan barang/jasa. XML Coretax mengikuti template DJP "Retail (Digunggung 1.A5, 1.A9, 1B)"; impor di Coretax lalu periksa sebelum lapor SPT Masa PPN.</p>
+                <footer>
+                    <button name="action_show" type="object" string="Tampilkan" class="btn-primary"/>
+                    <button name="action_xlsx" type="object" string="XLSX" class="btn-primary"/>
+                    <button name="action_xml" type="object" string="XML Coretax" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_retail_wizard" model="ir.actions.act_window">
+        <field name="name">PPN Digunggung (POS)</field>
+        <field name="res_model">athera.retail.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_athera_retail"
+        name="PPN Digunggung (POS)"
+        parent="account.menu_finance_reports"
+        action="action_athera_retail_wizard"
+        groups="account.group_account_readonly,account.group_account_manager"
+        sequence="7"/>
+</odoo>
