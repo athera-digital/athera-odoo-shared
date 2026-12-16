@@ -30,6 +30,6 @@ Audit of Odoo 20 CE in image `athera-odoo:20.0-0.7.0`, done 2026-12-15 by readin
 | 2 ✅ 2026-12-15 | `athera_l10n_id_reports` (SPEC first per T10, `REFERENCES.md` per T4) | `make test`: P&L net = TB income − expense; balance sheet assets = liabilities + equity + current-year result; XLSX opens |
 | 3 ✅ 2026-12-16 | `athera_bank_statement_import`: MT940 + CSV/XLSX with per-journal column mapping (no bank presets until real samples exist). Reconciliation finding: CE 20 has no matching UI, only `account.move.line.reconcile()` + suspense account | `make test`: MT940 / CSV / XLSX samples → lines + balances; same file refused, overlap → only new lines, only-duplicate file refused |
 | 3b ✅ 2026-12-16 | `athera_bank_reconcile`: match statement lines to open invoices/payments (amount, partner, reference) | `make test`: line + open invoice → reconciled, suspense cleared → 0 failed / 0 errors of 50 (10 new) |
-| 4 | `athera_l10n_id_pph_final` | `make test`: fixed revenue sample → expected tax; rule source + date in `REFERENCES.md` |
+| 4 ✅ 2026-12-16 | `athera_l10n_id_pph_final` (PP 55/2022 jo. PP 20/2026, checked against DJP FAQ 2026-12-16) | `make test`: sample 300/250/100 m, individual → tax 0 / 250,000 / 500,000 (year 750,000 = DJP example); 0 failed / 0 errors of 58 |
 | 5 | Release-1 demo scenario | Demo DB: sale with PPN → e-Faktur XML, POS QRIS (test mode), bank import, P&L/BS correct |
 | 6 | FnB vertical (separate plan) | Demo scenario purchase → POS → reports (Phase 1 exit criterion) |

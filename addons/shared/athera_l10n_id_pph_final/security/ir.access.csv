@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_pph_final_wizard_readonly,athera.pph.final.wizard,athera.pph.final.wizard,account.group_account_readonly,crud,
+access_athera_pph_final_wizard_manager,athera.pph.final.wizard,athera.pph.final.wizard,account.group_account_manager,crud,
+access_athera_pph_final_year_readonly,athera.pph.final.year,athera.pph.final.year,account.group_account_readonly,r,
+access_athera_pph_final_year_manager,athera.pph.final.year,athera.pph.final.year,account.group_account_manager,crud,
