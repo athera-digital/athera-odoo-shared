@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_3pl_contract_user,athera.3pl.contract user,athera.3pl.contract,stock.group_stock_user,r,
+access_athera_3pl_contract_invoice,athera.3pl.contract invoicing,athera.3pl.contract,account.group_account_invoice,r,
+access_athera_3pl_contract_manager,athera.3pl.contract manager,athera.3pl.contract,stock.group_stock_manager,crud,
+access_athera_3pl_rate_user,athera.3pl.handling.rate user,athera.3pl.handling.rate,stock.group_stock_user,r,
+access_athera_3pl_rate_invoice,athera.3pl.handling.rate invoicing,athera.3pl.handling.rate,account.group_account_invoice,r,
+access_athera_3pl_rate_manager,athera.3pl.handling.rate manager,athera.3pl.handling.rate,stock.group_stock_manager,crud,
+access_athera_3pl_snapshot_user,athera.3pl.snapshot user,athera.3pl.snapshot,stock.group_stock_user,r,
+access_athera_3pl_snapshot_invoice,athera.3pl.snapshot invoicing,athera.3pl.snapshot,account.group_account_invoice,r,
+access_athera_3pl_snapshot_manager,athera.3pl.snapshot manager,athera.3pl.snapshot,stock.group_stock_manager,crud,
+access_athera_3pl_billing_user,athera.3pl.billing user,athera.3pl.billing,stock.group_stock_user,r,
+access_athera_3pl_billing_invoice,athera.3pl.billing invoicing,athera.3pl.billing,account.group_account_invoice,crud,
+access_athera_3pl_billing_wizard,athera.3pl.billing.wizard,athera.3pl.billing.wizard,account.group_account_invoice,crud,
+access_athera_3pl_statement_wizard,athera.3pl.statement.wizard,athera.3pl.statement.wizard,stock.group_stock_user,crud,
+athera_3pl_contract_comp_rule,3PL contract multi-company,athera.3pl.contract,,crud,"[('company_id', 'in', company_ids)]"
+athera_3pl_snapshot_comp_rule,3PL snapshot multi-company,athera.3pl.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+athera_3pl_billing_comp_rule,3PL billing multi-company,athera.3pl.billing,,crud,"[('company_id', 'in', company_ids)]"
