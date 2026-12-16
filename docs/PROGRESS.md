@@ -34,7 +34,7 @@
 - 2026-12-13 `v0.7.0` deployed (run 49003020438, owner approved; PR #15): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.7.0`; `-u athera_gl_tb` on `bct_prod` rc 0 → 20.0.1.1.0, wizard has *Neraca Saldo (Analytics)* / *Buku Besar (Analytics)*. Check (odoo shell, 2026-01-01..2026-11-30): TB `('trial-balance', 1)` 39 accounts, signed closing nets to 0, debit side 14,400,760,000; GL `('general-ledger', 2)` 2,347 lines, debit = credit = 43,657,436,517 (= seed). bct + demo `/web/login` 200.
 
 **Next:**
-1. erp-product Phase 1 exit criterion met (release 1 + FnB demo on `demo_prod`); next phase per infra DECISIONS F (owner picks); bank presets when the owner has real BCA/Mandiri/BRI/BNI exports; live QRIS when the owner has a qris.online merchant account
+1. erp-product Phase 1: release 1 + FnB done; remaining phase-1 verticals retail, logistics, services (DECISIONS F Phases: demo scenario per vertical) — next: retail audit + plan (`docs/RETAIL.md`, same pattern as `docs/FNB.md`); bank presets when the owner has real BCA/Mandiri/BRI/BNI exports; live QRIS when the owner has a qris.online merchant account
 2. deploy.yml: SSH from GitHub runners times out (3× on 2026-12-16; also insight 2026-12-12, odoo-shared 2026-12-09) — owner checks the hPanel firewall; then decide retry/other path
 3. (standing) new client DB on odoo-shared: run insight `odoo-sso.sh`, `-i athera_gl_tb` if it uses accounting
 
