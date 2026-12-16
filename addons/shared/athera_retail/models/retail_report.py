@@ -113,6 +113,11 @@ class AtheraRetailReport(models.AbstractModel):
         collector_orders = set()
         for order in orders - invoiced:
             day = pytz.utc.localize(order.date_order).astimezone(tz).date()
+            goods_taxes = {
+                frozenset(line.tax_ids_after_fiscal_position.ids)
+                for line in order.lines
+                if line.product_id.type != "service" and line.price_unit >= 0
+            }
             for line in order.lines:
                 taxes = line.tax_ids_after_fiscal_position
                 kind = self._classify(taxes, groups)
@@ -120,7 +125,11 @@ class AtheraRetailReport(models.AbstractModel):
                     collector_orders.add(order.name)
                     continue
                 trx_code, non_luxury, stlg_rate = kind
-                good_service = "B" if line.product_id.type == "service" else "A"
+                if line.price_unit < 0:
+                    # discount / promotion line (a service product in CE): follows the goods it discounts
+                    good_service = "A" if frozenset(taxes.ids) in goods_taxes else "B"
+                else:
+                    good_service = "B" if line.product_id.type == "service" else "A"
                 key = (day, order.config_id, trx_code, good_service, non_luxury, stlg_rate)
                 # signed by qty (refunds negative), whatever the stored subtotals say
                 amounts = taxes.compute_all(

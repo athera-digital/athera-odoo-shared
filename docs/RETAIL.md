@@ -36,5 +36,11 @@ Vertical definition (F V3): onboarding questions, master-data + config templates
 |---|---|---|
 | 7.1 ✅ 2026-12-16 | Run CE tests of `pos_stock`, `pos_loyalty`, `pos_discount`, `product_expiry`, `stock_landed_costs`, `l10n_id_pos`, `barcodes_gs1_nomenclature` on our image | Throwaway DB `test_retail` (+ `l10n_id`) on `20.0-0.9.0` → 0 failed / 0 errors of 305 (150 browser tours skipped: no Chrome in the image) |
 | 7.2 ✅ 2026-12-16 | `athera_retail`: POS PPN recap + Coretax XML `RetailInvoiceBulk` (DJP template *Retail (Digunggung 1.A5, 1.A9, 1B)*; SPEC + REFERENCES in `docs/modules/athera_retail/`) | `make test` 0 failed of 69 (`test_gl_tb`): POS PPN goods/services, exempt, untaxed, refund, invoiced order → rows Normal/A 100,000 · 91,667 · 11,000, Normal/B, 08/A, NoVAT/A; XML element order as the DJP sample; XLSX, screen, JSON-2 |
-| 7.3 | Demo script `scripts/demo/retail.py`, company "Toko Demo Athera" (fictitious, PKP): 2 shops (warehouses + POS configs); variants + barcodes; reordering rule → RFQ → receipt → bill; transfer to shop 2; POS: scan, weighed item, promotion, member points, QRIS (statis), refund; stock count; reports | Local throwaway DB → all `CHECK ok` |
+| 7.3 ✅ 2026-12-16 | Demo script `scripts/demo/retail.py`, company "Toko Demo Athera" (fictitious, PKP): 2 shops (warehouses + POS configs); variants + barcodes; reordering rule → RFQ → receipt → bill; transfer to shop 2; POS: scan, weighed item, promotion, member points, QRIS (statis), refund; stock count; reports | Local throwaway DB → 34 `CHECK ok`: PPN digunggung Pusat I.A.5 DPP 162,000 · PPN 17,820, I.A.9 11,250, Cabang I.A.5 80,000; laba rugi 253,250 − HPP 135,000 − opname 3,000 = 115,250; stock valuation = GL; neraca balanced |
 | 7.4 | Release + run 7.3 on `demo_prod` | Tag deployed; `demo_prod` → all `CHECK ok`, company "Toko Demo Athera" |
+
+## Findings from 7.3 (2026-12-16)
+- Promotion / manual discount lines in CE are negative-price **service** products → `athera_retail` 20.0.1.0.1 puts them in the goods/services row of the lines they discount (same taxes), else a promotion on goods made a negative services row and the XML was refused.
+- CE 20 books a stock count difference only when the *Inventory adjustment* location has a valuation account; without it stock valuation ≠ GL stock account. Client onboarding: set it (l10n_id `66110130` Stock Variation), as the demo does.
+- CE allows one cash payment method (and cash journal) per POS → one per shop.
+- A session closed without the counted cash books the whole cash take as *Cash Difference Loss*.
