@@ -16,7 +16,7 @@ Odoo Community 20.0 (`odoo:20.0-20261203`, digest-pinned in `Dockerfile`) · Pyt
 | Start / stop stack | `make up` / `make down` |
 
 ## Folder map
-- `addons/shared/` — shared addons baked into the image at `/mnt/athera-addons` (`athera_base`, `athera_dbfilter`, `athera_insight`, `athera_gl_tb`, `athera_account`, `athera_analytics`, `athera_l10n_id_reports`, `athera_bank_statement_import`, `athera_bank_reconcile`, `athera_l10n_id_pph_final`, `athera_fnb`, `athera_retail`, `athera_3pl`); module SPEC/REFERENCES in `docs/modules/<module>/`
+- `addons/shared/` — shared addons baked into the image at `/mnt/athera-addons` (`athera_base`, `athera_dbfilter`, `athera_insight`, `athera_gl_tb`, `athera_account`, `athera_analytics`, `athera_l10n_id_reports`, `athera_bank_statement_import`, `athera_bank_reconcile`, `athera_l10n_id_pph_final`, `athera_fnb`, `athera_retail`, `athera_3pl`, `athera_laundry`); module SPEC/REFERENCES in `docs/modules/<module>/`
 - `Dockerfile`, `odoo.conf` — the `ghcr.io/athera-digital/athera-odoo` image and its default config
 - `compose.yaml` — local dev/tests only (profile `local`)
 - `deploy/odoo-shared/` — runtime compose, `odoo.conf.example`, one-time `install.sh` for the VPS

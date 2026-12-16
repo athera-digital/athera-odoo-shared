@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Laundry orders -->
+    <record id="athera_laundry_order_list" model="ir.ui.view">
+        <field name="name">athera.laundry.order.list</field>
+        <field name="model">athera.laundry.order</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state not in ('ready', 'done', 'cancel') and date_promised &lt; now"
+                  decoration-success="state == 'ready'" decoration-muted="state in ('done', 'cancel')">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone" optional="show"/>
+                <field name="service_level_id"/>
+                <field name="weight_kg" sum="Total kg"/>
+                <field name="item_count" sum="Total potong"/>
+                <field name="date_received" optional="hide"/>
+                <field name="date_promised"/>
+                <field name="date_ready" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="amount_due"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="athera_laundry_order_kanban" model="ir.ui.view">
+        <field name="name">athera.laundry.order.kanban</field>
+        <field name="model">athera.laundry.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false" group_delete="false">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="service_level_id"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <div>
+                            <field name="weight_kg"/> kg · <field name="item_count"/> pcs
+                        </div>
+                        <div>Selesai: <field name="date_promised"/></div>
+                        <field name="amount_due" widget="monetary"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="athera_laundry_order_form" model="ir.ui.view">
+        <field name="name">athera.laundry.order.form</field>
+        <field name="model">athera.laundry.order</field>
+        <field name="arch" type="xml">
+            <form string="Order laundry">
+                <header>
+                    <button name="action_next_stage" type="object" string="Mulai cuci" class="btn-primary"
+                            invisible="state != 'received'"/>
+                    <button name="action_next_stage" type="object" string="Setrika" class="btn-primary"
+                            invisible="state != 'washing'"/>
+                    <button name="action_ready" type="object" string="Siap diambil" class="btn-primary"
+                            invisible="state not in ('received', 'washing', 'ironing')"/>
+                    <button name="action_done" type="object" string="Diambil" class="btn-primary"
+                            invisible="state != 'ready'"/>
+                    <button name="action_whatsapp" type="object" string="Kirim WhatsApp" invisible="state != 'ready'"/>
+                    <button name="action_print_label" type="object" string="Cetak label"/>
+                    <button name="action_cancel" type="object" string="Batalkan"
+                            invisible="state in ('done', 'cancel')" confirm="Batalkan order laundry ini?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="received,washing,ironing,ready,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" readonly="id"/>
+                            <field name="partner_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="service_level_id" readonly="state in ('done', 'cancel')"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="date_received" readonly="state in ('done', 'cancel')"/>
+                            <field name="date_promised" readonly="state in ('done', 'cancel')"/>
+                            <field name="date_ready"/>
+                            <field name="date_done"/>
+                        </group>
+                        <group>
+                            <field name="weight_kg"/>
+                            <field name="item_count"/>
+                            <field name="bag_count"/>
+                        </group>
+                        <group>
+                            <field name="amount_due"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Noda, kerusakan, permintaan khusus..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="athera_laundry_order_search" model="ir.ui.view">
+        <field name="name">athera.laundry.order.search</field>
+        <field name="model">athera.laundry.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="sale_order_id"/>
+                <filter name="in_process" string="Sedang diproses"
+                        domain="[('state', 'in', ('received', 'washing', 'ironing'))]"/>
+                <filter name="due_today" string="Jatuh tempo hari ini"
+                        domain="[('state', 'in', ('received', 'washing', 'ironing')),
+                                 ('date_promised', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="late" string="Terlambat"
+                        domain="[('state', 'in', ('received', 'washing', 'ironing')), ('date_promised', '&lt;', now)]"/>
+                <filter name="ready" string="Siap diambil" domain="[('state', '=', 'ready')]"/>
+                <separator/>
+                <filter name="unpaid" string="Belum lunas" domain="[('sale_order_id.amount_unpaid', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_state" string="Tahap" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_level" string="Layanan" context="{'group_by': 'service_level_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_laundry_orders" model="ir.actions.act_window">
+        <field name="name">Order laundry</field>
+        <field name="res_model">athera.laundry.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_in_process': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada order laundry</p>
+            <p>Buat sales order dengan "Layanan laundry" terisi; tiket dibuat saat order dikonfirmasi.</p>
+        </field>
+    </record>
+
+    <record id="action_laundry_unclaimed" model="ir.actions.server">
+        <field name="name">Belum diambil</field>
+        <field name="model_id" ref="model_athera_laundry_order"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_unclaimed()</field>
+    </record>
+
+    <!-- Service levels -->
+    <record id="athera_laundry_level_list" model="ir.ui.view">
+        <field name="name">athera.laundry.service.level.list</field>
+        <field name="model">athera.laundry.service.level</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="duration"/>
+                <field name="unit"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_laundry_levels" model="ir.actions.act_window">
+        <field name="name">Layanan laundry</field>
+        <field name="res_model">athera.laundry.service.level</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Cost per kg -->
+    <record id="athera_laundry_cost_wizard_form" model="ir.ui.view">
+        <field name="name">athera.laundry.cost.wizard.form</field>
+        <field name="model">athera.laundry.cost.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Biaya bahan per kg">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <footer>
+                    <button name="action_show" type="object" string="Tampilkan" class="btn-primary"/>
+                    <button name="action_xlsx" type="object" string="Unduh XLSX"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_laundry_cost_wizard" model="ir.actions.act_window">
+        <field name="name">Biaya bahan per kg</field>
+        <field name="res_model">athera.laundry.cost.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Sale order, product, company -->
+    <record id="view_order_form_laundry" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.laundry</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_athera_laundry_orders" type="object" class="oe_stat_button" icon="fa-tint"
+                        invisible="not athera_laundry_level_id and not athera_laundry_order_count">
+                    <field name="athera_laundry_order_count" widget="statinfo" string="Laundry"/>
+                </button>
+            </div>
+            <xpath expr="//group[@name='order_details']" position="inside">
+                <field name="athera_laundry_level_id" readonly="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_form_laundry" model="ir.ui.view">
+        <field name="name">product.template.form.athera.laundry</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="sale_ok" position="before">
+                <field name="athera_laundry_item" widget="boolean_checkbox" class="w-auto"/>
+                <label for="athera_laundry_item"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_company_form_laundry" model="ir.ui.view">
+        <field name="name">res.company.form.athera.laundry</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Laundry" name="athera_laundry">
+                    <group>
+                        <field name="athera_laundry_open_hour" widget="float_time"/>
+                        <field name="athera_laundry_close_hour" widget="float_time"/>
+                        <field name="athera_laundry_unclaimed_days"/>
+                        <field name="athera_laundry_usage_location_id"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_laundry_root" name="Laundry" parent="sale.sale_menu_root" sequence="5"/>
+    <menuitem id="menu_laundry_orders" name="Order laundry" parent="menu_laundry_root"
+              action="action_laundry_orders" sequence="10"/>
+    <menuitem id="menu_laundry_unclaimed" name="Belum diambil" parent="menu_laundry_root"
+              action="action_laundry_unclaimed" sequence="20"/>
+    <menuitem id="menu_laundry_cost" name="Biaya bahan per kg" parent="menu_laundry_root"
+              action="action_laundry_cost_wizard" sequence="30" groups="stock.group_stock_user"/>
+    <menuitem id="menu_laundry_levels" name="Layanan laundry" parent="menu_laundry_root"
+              action="action_laundry_levels" sequence="90" groups="sales_team.group_sale_manager"/>
+</odoo>
