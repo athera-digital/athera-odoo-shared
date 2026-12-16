@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_retail" model="ir.actions.report">
+        <field name="name">PPN Digunggung (POS)</field>
+        <field name="model">athera.retail.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_retail.report_retail</field>
+    </record>
+
+    <template id="report_retail">
+        <t t-call="web.html_container">
+            <div class="page container py-3">
+                <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
+                <h2 t-out="values['title']"/>
+                <p class="text-muted">
+                    <t t-out="values['company']"/> · NPWP <t t-out="values['npwp'] or '-'"/> ·
+                    struk POS berstatus Paid/Posted yang tidak diinvoice ·
+                    <t t-out="', '.join(values['shops']) or 'tidak ada penjualan'"/>
+                </p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th><th>Toko</th><th>Kode</th><th>Lampiran</th><th>Barang/Jasa</th>
+                            <th class="text-end">DPP/Harga Jual</th><th class="text-end">DPP Nilai Lain</th>
+                            <th class="text-end">PPN</th><th class="text-end">PPnBM</th>
+                            <th class="text-end">Pajak di POS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="values['rows']" t-as="line">
+                            <td t-out="line['date']"/>
+                            <td t-out="line['shop']"/>
+                            <td t-out="line['trx_code']"/>
+                            <td t-out="line['lampiran']"/>
+                            <td t-out="line['good_service']"/>
+                            <td class="text-end"><span t-out="line['base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="line['other_base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="line['vat']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="line['stlg']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="line['booked_tax']" t-options="money"/></td>
+                        </tr>
+                        <tr class="fw-bold" style="border-top: 2px solid">
+                            <td colspan="5">Total</td>
+                            <td class="text-end"><span t-out="values['totals']['base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="values['totals']['other_base']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="values['totals']['vat']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="values['totals']['stlg']" t-options="money"/></td>
+                            <td class="text-end"><span t-out="values['totals']['booked_tax']" t-options="money"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small">
+                    Pesanan POS yang sudah diinvoice (dilaporkan lewat e-Faktur): <t t-out="values['invoiced_left_out']"/>.
+                    Kode Normal = Lampiran I.A.5, 07/08 = I.A.9, NoVAT = I.B (template DJP Retail Digunggung).
+                </p>
+                <div t-foreach="values['warnings']" t-as="warning" class="alert alert-warning" t-out="warning"/>
+            </div>
+        </t>
+    </template>
+</odoo>
