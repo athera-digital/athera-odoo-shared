@@ -20,7 +20,7 @@ lint:    ## ruff lint + format check
 test: build   ## install the shared addons in throwaway DBs and run their tests
 	$(COMPOSE) run --rm odoo -d test -i athera_base,athera_dbfilter,athera_insight,athera_account --test-enable --test-tags /athera_base,/athera_dbfilter,/athera_insight,/athera_account \
 		--load base,rpc,web,athera_dbfilter --log-level=test && \
-	$(COMPOSE) run --rm odoo -d test_gl_tb -i l10n_id,athera_gl_tb,athera_analytics,athera_l10n_id_reports,athera_bank_statement_import,athera_bank_reconcile,athera_l10n_id_pph_final,athera_fnb,athera_retail,athera_3pl,athera_laundry --test-enable --test-tags /athera_gl_tb,/athera_analytics,/athera_l10n_id_reports,/athera_bank_statement_import,/athera_bank_reconcile,/athera_l10n_id_pph_final,/athera_fnb,/athera_retail,/athera_3pl,/athera_laundry \
+	$(COMPOSE) run --rm odoo -d test_gl_tb -i l10n_id,athera_insight,athera_gl_tb,athera_analytics,athera_l10n_id_reports,athera_bank_statement_import,athera_bank_reconcile,athera_l10n_id_pph_final,athera_fnb,athera_retail,athera_3pl,athera_laundry --test-enable --test-tags /athera_insight:TestRoles,/athera_gl_tb,/athera_analytics,/athera_l10n_id_reports,/athera_bank_statement_import,/athera_bank_reconcile,/athera_l10n_id_pph_final,/athera_fnb,/athera_retail,/athera_3pl,/athera_laundry \
 		--load base,rpc,web,athera_dbfilter --log-level=test; \
 		rc=$$?; $(COMPOSE) down -v; exit $$rc
 
