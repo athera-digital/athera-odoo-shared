@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_finance_overview_user,athera.finance.overview,athera.finance.overview,group_user,r,
+access_athera_finance_transfer_wizard_user,athera.finance.transfer.wizard,athera.finance.transfer.wizard,group_user,crud,
+access_athera_finance_import_user,athera.bank.statement.import finance,athera.bank.statement.import,group_user,cr,
+access_athera_finance_import_wizard_user,athera.bank.statement.import.wizard finance,athera.bank.statement.import.wizard,group_user,crud,
+access_athera_finance_reconcile_wizard_user,athera.bank.reconcile.wizard finance,athera.bank.reconcile.wizard,group_user,crud,
+access_athera_finance_reconcile_candidate_user,athera.bank.reconcile.candidate finance,athera.bank.reconcile.candidate,group_user,crud,
+access_athera_finance_reconcile_writeoff_user,athera.bank.reconcile.writeoff finance,athera.bank.reconcile.writeoff,group_user,crud,
+athera_finance_overview_comp_rule,Finance overview multi-company,athera.finance.overview,,crud,"[('company_id', 'in', company_ids)]"

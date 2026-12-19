@@ -1,0 +1,410 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:15+0000\n"
+"PO-Revision-Date: 2026-12-19 11:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_account_payment_form
+msgid "<span>Transfer Pair</span>"
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups,comment:athera_finance.group_manager
+msgid "Also bank and cash journals and payment configuration."
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__amount
+msgid "Amount"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.module.module,shortdesc:base.module_athera_finance
+msgid "Athera Finance"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_bank_dashboard
+msgid "Bank Dashboard"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model,name:athera_finance.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.actions.act_window,name:athera_finance.action_bank_transactions
+#: model:ir.ui.menu,name:athera_finance.menu_bank_transactions
+msgid "Bank Transactions"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__unreconciled_count
+msgid "Bank Transactions to Reconcile"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_bank
+msgid "Bank and Cash"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.actions.act_window,name:athera_finance.action_liquidity_journals
+#: model:ir.ui.menu,name:athera_finance.menu_liquidity_journals
+msgid "Bank and Cash Journals"
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups,comment:athera_finance.group_user
+msgid ""
+"Bank and cash, statement import and reconciliation, payments and transfers."
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid "Both journals must use the same currency."
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_transfer_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__cash_balance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Cash and Bank"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_cashflow
+msgid "Cash-flow Analysis"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid "Choose two different bank or cash journals."
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__company_id
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__create_uid
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__create_date
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__currency_id
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_payments_inbound
+msgid "Customer Payments"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__date
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_statement_line_search
+msgid "Date"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:athera_finance.field_account_payment__display_name
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__display_name
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__draft_payment_count
+msgid "Draft Payments"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_root
+msgid "Finance"
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups.privilege,name:athera_finance.res_groups_privilege_athera_finance
+msgid "Finance App"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/overview.py:0
+#: model:ir.model,name:athera_finance.model_athera_finance_overview
+msgid "Finance Overview"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__journal_from_id
+msgid "From"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:athera_finance.field_account_payment__id
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__id
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Import Statement"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+#: model:ir.actions.act_window,name:athera_finance.action_transfer_wizard
+#: model:ir.model,name:athera_finance.model_athera_finance_transfer_wizard
+#: model:ir.ui.menu,name:athera_finance.menu_transfer
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_transfer_wizard_form
+msgid "Internal Transfer"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.actions.act_window,name:athera_finance.action_payments_transfers
+#: model:ir.ui.menu,name:athera_finance.menu_payments_transfers
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_account_payment_search
+msgid "Internal Transfers"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_statement_line_search
+msgid "Journal"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__write_uid
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__write_date
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups,name:athera_finance.group_manager
+msgid "Manager"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__memo
+msgid "Memo"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_statement_line_search
+msgid "Month"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.module.module,description:base.module_athera_finance
+msgid ""
+"Moves payments, bank statement import and bank reconciliation out of "
+"Invoicing into a Finance app with its own groups, adds internal transfers "
+"between bank and cash journals and a finance overview."
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups.privilege,placeholder:athera_finance.res_groups_privilege_athera_finance
+msgid "No"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.constraint,message:athera_finance.constraint_athera_finance_overview_company_unique
+msgid "One overview per company."
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__payable_open
+msgid "Open Payable"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__receivable_open
+msgid "Open Receivable"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.actions.server,name:athera_finance.action_overview
+#: model:ir.ui.menu,name:athera_finance.menu_overview
+msgid "Overview"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_statement_line_search
+msgid "Partner"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Payable:"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model,name:athera_finance.model_account_payment
+msgid "Payment"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_payments
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_account_payment_pivot
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Payments"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_overview__unmatched_payment_count
+msgid "Payments Not Matched"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_transfer_wizard_form
+msgid "Post both payments now?"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_transfer_wizard_form
+msgid ""
+"Posts an outgoing payment on the first journal and an incoming payment on the second, both through\n"
+"                    the internal transfer account. Match each one with its bank transaction afterwards."
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Receivable and Payable"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "Receivable:"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.module.module,summary:base.module_athera_finance
+msgid ""
+"Separate Finance app for Odoo Community: bank and cash, payments, transfers,"
+" reconciliation, overview"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid ""
+"Set the Internal Transfer account first (Settings → Invoicing → Default "
+"Accounts)."
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid "The amount must be positive."
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.model.fields,field_description:athera_finance.field_athera_finance_transfer_wizard__journal_to_id
+msgid "To"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_transfer_wizard_form
+msgid "Transfer"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid "Transfer %(from)s → %(to)s"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/models/account_payment.py:0
+msgid "Transfer Pair"
+msgstr ""
+
+#. module: athera_finance
+#: model:res.groups,name:athera_finance.group_user
+msgid "User"
+msgstr ""
+
+#. module: athera_finance
+#: model:ir.ui.menu,name:athera_finance.menu_payments_outbound
+msgid "Vendor Payments"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "bank transactions to reconcile"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "draft"
+msgstr ""
+
+#. module: athera_finance
+#. odoo-python
+#: code:addons/athera_finance/wizard/transfer_wizard.py:0
+msgid "id"
+msgstr ""
+
+#. module: athera_finance
+#: model_terms:ir.ui.view,arch_db:athera_finance.view_overview_kanban
+msgid "not matched with the bank"
+msgstr ""
