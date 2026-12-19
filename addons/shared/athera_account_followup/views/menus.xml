@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_followup" name="Collections" parent="athera_finance.menu_root" sequence="25">
+        <menuitem id="menu_followup_partner" name="Payment Follow-up" action="action_followup_partner" sequence="10"/>
+        <menuitem id="menu_followup_log" name="Follow-up Log" action="action_followup_log" sequence="20"/>
+    </menuitem>
+    <menuitem id="menu_followup_level" name="Follow-up Levels" parent="athera_finance.menu_configuration"
+              action="action_followup_level" sequence="30" groups="athera_finance.group_manager"/>
+</odoo>

@@ -1,0 +1,602 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_account_followup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:58+0000\n"
+"PO-Revision-Date: 2026-12-19 11:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/wizard/followup_send.py:0
+msgid "%s follow-up e-mail(s) sent."
+msgstr "%s e-mail penagihan terkirim."
+
+#. module: athera_account_followup
+#: model:mail.template,body_html:athera_account_followup.mail_template_followup
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px;\">\n"
+"    <p>Dear <t t-out=\"object.commercial_partner_id.name or ''\">Customer</t>,</p>\n"
+"    <p>According to our records, the following invoices are past their due date:</p>\n"
+"    <t t-set=\"lines\" t-value=\"object._athera_followup_lines()\"></t>\n"
+"    <table style=\"border-collapse: collapse; width: 100%;\">\n"
+"        <tr style=\"background: #f2f2f2;\">\n"
+"            <th style=\"text-align: left; padding: 4px;\">Invoice</th>\n"
+"            <th style=\"text-align: left; padding: 4px;\">Due Date</th>\n"
+"            <th style=\"text-align: right; padding: 4px;\">Amount Due</th>\n"
+"        </tr>\n"
+"        <tr t-foreach=\"lines\" t-as=\"line\">\n"
+"            <td style=\"padding: 4px;\" t-out=\"line.move_id.name or ''\">INV/2026/00001</td>\n"
+"            <td style=\"padding: 4px;\" t-out=\"format_date(line.date_maturity)\">2026-01-31</td>\n"
+"            <td style=\"padding: 4px; text-align: right;\" t-out=\"format_amount(line.amount_residual, line.company_currency_id)\">1.000.000</td>\n"
+"        </tr>\n"
+"        <tr>\n"
+"            <td colspan=\"2\" style=\"padding: 4px; font-weight: bold;\">Total</td>\n"
+"            <td style=\"padding: 4px; text-align: right; font-weight: bold;\" t-out=\"format_amount(sum(lines.mapped('amount_residual')), object.env.company.currency_id)\">1.000.000</td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p>Please arrange the payment, or let us know if it has already been made.</p>\n"
+"    <p>Thank you,<br><t t-out=\"object.env.company.name or ''\">Company</t></p>\n"
+"</div>\n"
+"        "
+msgstr "<div style=\"font-family: Arial, sans-serif; font-size: 14px;\">\n    <p>Yth. <t t-out=\"object.commercial_partner_id.name or ''\">Pelanggan</t>,</p>\n    <p>Menurut catatan kami, tagihan berikut sudah melewati jatuh tempo:</p>\n    <t t-set=\"lines\" t-value=\"object._athera_followup_lines()\"></t>\n    <table style=\"border-collapse: collapse; width: 100%;\">\n        <tr style=\"background: #f2f2f2;\">\n            <th style=\"text-align: left; padding: 4px;\">Faktur</th>\n            <th style=\"text-align: left; padding: 4px;\">Jatuh Tempo</th>\n            <th style=\"text-align: right; padding: 4px;\">Sisa Tagihan</th>\n        </tr>\n        <tr t-foreach=\"lines\" t-as=\"line\">\n            <td style=\"padding: 4px;\" t-out=\"line.move_id.name or ''\">INV/2026/00001</td>\n            <td style=\"padding: 4px;\" t-out=\"format_date(line.date_maturity)\">2026-01-31</td>\n            <td style=\"padding: 4px; text-align: right;\" t-out=\"format_amount(line.amount_residual, line.company_currency_id)\">1.000.000</td>\n        </tr>\n        <tr>\n            <td colspan=\"2\" style=\"padding: 4px; font-weight: bold;\">Total</td>\n            <td style=\"padding: 4px; text-align: right; font-weight: bold;\" t-out=\"format_amount(sum(lines.mapped('amount_residual')), object.env.company.currency_id)\">1.000.000</td>\n        </tr>\n    </table>\n    <p>Mohon segera melakukan pembayaran, atau beri tahu kami bila sudah dibayar.</p>\n    <p>Terima kasih,<br><t t-out=\"object.env.company.name or ''\">Perusahaan</t></p>\n</div>\n        "
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_partner_form
+msgid "Agreements with the customer about payment"
+msgstr "Kesepakatan pembayaran dengan pelanggan"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_form
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_account_followup
+#: model:ir.module.module,shortdesc:base.module_athera_account_followup
+msgid "Athera Payment Follow-up"
+msgstr "Athera Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_partner__status__blocked
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Blocked"
+msgstr "Diblokir"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_send_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__channel
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "Channel"
+msgstr "Saluran"
+
+#. module: athera_account_followup
+#: model:ir.ui.menu,name:athera_account_followup.menu_followup
+msgid "Collections"
+msgstr "Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__company_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__company_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__company_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__company_id
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_account_followup
+#: model:ir.model,name:athera_account_followup.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__create_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__create_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__create_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__create_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__create_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__create_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__currency_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__currency_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__partner_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__partner_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/models/res_partner.py:0
+msgid "Customer %s has no valid phone number."
+msgstr "Nomor telepon pelanggan %s kosong atau tidak valid."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_finance_overview__followup_count
+msgid "Customers to Remind"
+msgstr "Pelanggan Perlu Ditagih"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__date
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__delay
+msgid "Days After Due Date"
+msgstr "Hari Setelah Jatuh Tempo"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__days_overdue
+msgid "Days Overdue"
+msgstr "Hari Terlambat"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_finance_overview__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__display_name
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_log__channel__email
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "E-mail"
+msgstr "E-mail"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__mail_template_id
+msgid "E-mail Template"
+msgstr "Template E-mail"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_send_form
+msgid ""
+"Each customer receives the e-mail of the level shown; the reminder is logged"
+" and posted on the customer."
+msgstr "Setiap pelanggan menerima e-mail sesuai tingkat yang tampil; penagihan dicatat dan diposting di pelanggan."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__email
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__email
+msgid "Email"
+msgstr "Email"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,help:athera_account_followup.field_athera_followup_level__company_id
+msgid "Empty: used by every company."
+msgstr "Kosong: dipakai semua perusahaan."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_blocked
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_blocked
+msgid "Exclude from Follow-up"
+msgstr "Jangan Ditagih"
+
+#. module: athera_account_followup
+#: model:athera.followup.level,name:athera_account_followup.level_final
+msgid "Final Notice"
+msgstr "Peringatan Terakhir"
+
+#. module: athera_account_followup
+#: model:ir.model,name:athera_account_followup.model_athera_finance_overview
+msgid "Finance Overview"
+msgstr "Ikhtisar Keuangan"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_graph
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_pivot
+msgid "Follow-up"
+msgstr "Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model,name:athera_account_followup.model_athera_followup_level
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_form
+msgid "Follow-up Level"
+msgstr "Tingkat Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.actions.act_window,name:athera_account_followup.action_followup_level
+#: model:ir.ui.menu,name:athera_account_followup.menu_followup_level
+msgid "Follow-up Levels"
+msgstr "Tingkat Penagihan"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/models/res_partner.py:0
+#: model:ir.actions.act_window,name:athera_account_followup.action_followup_log
+#: model:ir.model,name:athera_account_followup.model_athera_followup_log
+#: model:ir.ui.menu,name:athera_account_followup.menu_followup_log
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_graph
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_pivot
+msgid "Follow-up Log"
+msgstr "Riwayat Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_note
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_note
+msgid "Follow-up Note"
+msgstr "Catatan Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model,name:athera_account_followup.model_athera_followup_partner
+msgid "Follow-up Status"
+msgstr "Status Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.module.module,description:base.module_athera_account_followup
+msgid ""
+"Follow-up levels by days overdue, a status list of customers to remind, "
+"reminder e-mails, WhatsApp click-to-chat messages, postpone and exclude, and"
+" a follow-up log."
+msgstr "Tingkat penagihan berdasarkan hari keterlambatan, daftar status pelanggan yang perlu ditagih, e-mail pengingat, pesan WhatsApp click-to-chat, tunda dan kecualikan, serta riwayat penagihan."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_log_count
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_log_count
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_partner_form
+msgid "Follow-ups"
+msgstr "Penagihan"
+
+#. module: athera_account_followup
+#: model:athera.followup.level,whatsapp_text:athera_account_followup.level_final
+#: model:athera.followup.level,whatsapp_text:athera_account_followup.level_reminder_1
+#: model:athera.followup.level,whatsapp_text:athera_account_followup.level_reminder_2
+msgid ""
+"Hello {partner}, this is {company}. A friendly reminder that {amount} is "
+"past due ({invoices}). Please let us know when the payment is made. Thank "
+"you."
+msgstr "Halo {partner}, kami dari {company} mengingatkan tagihan yang sudah jatuh tempo sebesar {amount} ({invoices}). Mohon konfirmasi pembayarannya. Terima kasih."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_finance_overview__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__id
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__last_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_date
+msgid "Last Follow-up"
+msgstr "Penagihan Terakhir"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_level_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_level_id
+msgid "Last Follow-up Level"
+msgstr "Tingkat Penagihan Terakhir"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__last_level_id
+msgid "Last Level"
+msgstr "Tingkat Terakhir"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__write_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__write_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__write_uid
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__write_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__write_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__write_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__level_id
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__level_id
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "Level"
+msgstr "Tingkat"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/wizard/followup_send.py:0
+msgid "Level without e-mail, use WhatsApp: %s."
+msgstr "Tingkat tanpa e-mail, gunakan WhatsApp: %s."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send__line_ids
+msgid "Line"
+msgstr "Baris"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__log_count
+msgid "Log Count"
+msgstr "Jumlah Riwayat"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_partner__athera_followup_next_date
+#: model:ir.model.fields,field_description:athera_account_followup.field_res_users__athera_followup_next_date
+msgid "Next Follow-up Not Before"
+msgstr "Penagihan Berikutnya Tidak Sebelum"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__next_level_id
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Next Level"
+msgstr "Tingkat Berikutnya"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/wizard/followup_send.py:0
+msgid "No e-mail address: %s."
+msgstr "Tanpa alamat e-mail: %s."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__next_date
+msgid "Not Before"
+msgstr "Tidak Sebelum"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__oldest_due_date
+msgid "Oldest Due Date"
+msgstr "Jatuh Tempo Terlama"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Over 30 Days"
+msgstr "> 30 Hari"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__overdue_amount
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__overdue_amount
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__overdue_amount
+msgid "Overdue Amount"
+msgstr "Jumlah Terlambat"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__document_count
+msgid "Overdue Documents"
+msgstr "Dokumen Terlambat"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/models/followup_partner.py:0
+msgid "Overdue Items of %s"
+msgstr "Item Terlambat %s"
+
+#. module: athera_account_followup
+#: model:ir.module.module,summary:base.module_athera_account_followup
+msgid ""
+"Overdue customer invoices: follow-up levels, reminder e-mail, WhatsApp link "
+"and log in the Finance app"
+msgstr "Penagihan faktur pelanggan yang terlambat: tingkat penagihan, e-mail pengingat, tautan WhatsApp dan riwayat di aplikasi Keuangan"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+msgid "Overdue items"
+msgstr "Item terlambat"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/wizard/followup_send.py:0
+#: model:ir.actions.act_window,name:athera_account_followup.action_followup_partner
+#: model:ir.ui.menu,name:athera_account_followup.menu_followup_partner
+#: model:mail.template,name:athera_account_followup.mail_template_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_partner_form
+msgid "Payment Follow-up"
+msgstr "Penagihan Pembayaran"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/models/res_partner.py:0
+msgid "Payment follow-up %(level)s sent by %(channel)s (overdue %(amount)s)."
+msgstr "Penagihan %(level)s dikirim lewat %(channel)s (terlambat %(amount)s)."
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__phone
+msgid "Phone"
+msgstr "Telepon"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,help:athera_account_followup.field_athera_followup_level__whatsapp_text
+msgid "Placeholders: {partner}, {amount}, {invoices}, {company}."
+msgstr "Isian: {partner}, {amount}, {invoices}, {company}."
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+msgid "Postpone 7 days"
+msgstr "Tunda 7 hari"
+
+#. module: athera_account_followup
+#: model:athera.followup.level,name:athera_account_followup.level_reminder_1
+msgid "Reminder 1"
+msgstr "Pengingat 1"
+
+#. module: athera_account_followup
+#: model:athera.followup.level,name:athera_account_followup.level_reminder_2
+msgid "Reminder 2"
+msgstr "Pengingat 2"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_send_form
+msgid "Send"
+msgstr "Kirim"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__send_email
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+msgid "Send E-mail"
+msgstr "Kirim E-mail"
+
+#. module: athera_account_followup
+#. odoo-python
+#: code:addons/athera_account_followup/models/followup_partner.py:0
+#: model:ir.model,name:athera_account_followup.model_athera_followup_send
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_send_form
+msgid "Send Follow-up"
+msgstr "Kirim Penagihan"
+
+#. module: athera_account_followup
+#: model:ir.model,name:athera_account_followup.model_athera_followup_send_line
+msgid "Send Follow-up Line"
+msgstr "Baris Kirim Penagihan"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+msgid "Send e-mail"
+msgstr "Kirim e-mail"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_form
+msgid "Sent"
+msgstr "Terkirim"
+
+#. module: athera_account_followup
+#: model:mail.template,description:athera_account_followup.mail_template_followup
+msgid "Sent by the payment follow-up of the Finance app"
+msgstr "Dikirim oleh penagihan aplikasi Keuangan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__status
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_account_followup
+#: model:ir.model.constraint,message:athera_account_followup.constraint_athera_followup_level_delay_positive
+msgid "The delay cannot be negative."
+msgstr "Jumlah hari tidak boleh negatif."
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_partner__status__action
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "To Do"
+msgstr "Perlu Ditagih"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_list
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_send_form
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_partner__due_amount
+msgid "Total Due"
+msgstr "Total Tagihan"
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_partner__status__done
+msgid "Up to Date"
+msgstr "Beres"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_log__user_id
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_partner__status__waiting
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Waiting"
+msgstr "Menunggu"
+
+#. module: athera_account_followup
+#: model:ir.model.fields.selection,name:athera_account_followup.selection__athera_followup_log__channel__whatsapp
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_log_search
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_list
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__send_whatsapp
+msgid "WhatsApp Message"
+msgstr "Pesan WhatsApp"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_level__whatsapp_text
+msgid "WhatsApp Text"
+msgstr "Teks WhatsApp"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_form
+msgid "WhatsApp text"
+msgstr "Teks WhatsApp"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_partner_search
+msgid "Without E-mail"
+msgstr "Tanpa E-mail"
+
+#. module: athera_account_followup
+#: model:ir.model.fields,field_description:athera_account_followup.field_athera_followup_send_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_overview_kanban
+msgid "customers to remind"
+msgstr "pelanggan perlu ditagih"
+
+#. module: athera_account_followup
+#: model_terms:ir.ui.view,arch_db:athera_account_followup.view_followup_level_form
+msgid "e.g. Reminder 1"
+msgstr "mis. Pengingat 1"
+
+#. module: athera_account_followup
+#: model:mail.template,subject:athera_account_followup.mail_template_followup
+msgid "{{ object.env.company.name }}: overdue invoices"
+msgstr "{{ object.env.company.name }}: tagihan jatuh tempo"

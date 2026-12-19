@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_followup" model="mail.template">
+        <field name="name">Payment Follow-up</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">{{ object.env.company.name }}: overdue invoices</field>
+        <field name="email_from">{{ object.env.company.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="description">Sent by the payment follow-up of the Finance app</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.commercial_partner_id.name or ''">Customer</t>,</p>
+    <p>According to our records, the following invoices are past their due date:</p>
+    <t t-set="lines" t-value="object._athera_followup_lines()"/>
+    <table style="border-collapse: collapse; width: 100%;">
+        <tr style="background: #f2f2f2;">
+            <th style="text-align: left; padding: 4px;">Invoice</th>
+            <th style="text-align: left; padding: 4px;">Due Date</th>
+            <th style="text-align: right; padding: 4px;">Amount Due</th>
+        </tr>
+        <tr t-foreach="lines" t-as="line">
+            <td style="padding: 4px;" t-out="line.move_id.name or ''">INV/2026/00001</td>
+            <td style="padding: 4px;" t-out="format_date(line.date_maturity)">2026-01-31</td>
+            <td style="padding: 4px; text-align: right;" t-out="format_amount(line.amount_residual, line.company_currency_id)">1.000.000</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding: 4px; font-weight: bold;">Total</td>
+            <td style="padding: 4px; text-align: right; font-weight: bold;"
+                t-out="format_amount(sum(lines.mapped('amount_residual')), object.env.company.currency_id)">1.000.000</td>
+        </tr>
+    </table>
+    <p>Please arrange the payment, or let us know if it has already been made.</p>
+    <p>Thank you,<br/><t t-out="object.env.company.name or ''">Company</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

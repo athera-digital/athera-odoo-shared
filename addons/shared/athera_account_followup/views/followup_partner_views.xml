@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_followup_partner_list" model="ir.ui.view">
+        <field name="name">athera.followup.partner.list</field>
+        <field name="model">athera.followup.partner</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="status == 'action'" decoration-muted="status in ('done', 'blocked')">
+                <header>
+                    <button name="action_send" type="object" string="Send E-mail"/>
+                </header>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="partner_id"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="hide"/>
+                <field name="oldest_due_date" optional="hide"/>
+                <field name="days_overdue"/>
+                <field name="document_count" optional="show"/>
+                <field name="overdue_amount" sum="Total"/>
+                <field name="due_amount" sum="Total" optional="show"/>
+                <field name="last_level_id"/>
+                <field name="last_date" optional="hide"/>
+                <field name="next_level_id"/>
+                <field name="next_date" optional="hide"/>
+                <field name="status" widget="badge" decoration-danger="status == 'action'" decoration-warning="status == 'waiting'"
+                       decoration-success="status == 'done'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_send" type="object" icon="fa-envelope" title="Send e-mail" invisible="status not in ('action', 'waiting')"/>
+                <button name="action_whatsapp" type="object" icon="fa-whatsapp" title="WhatsApp" invisible="status == 'blocked'"/>
+                <button name="action_postpone" type="object" icon="fa-clock-o" title="Postpone 7 days" invisible="status != 'action'"/>
+                <button name="action_open_items" type="object" icon="fa-list" title="Overdue items"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_followup_partner_pivot" model="ir.ui.view">
+        <field name="name">athera.followup.partner.pivot</field>
+        <field name="model">athera.followup.partner</field>
+        <field name="arch" type="xml">
+            <pivot string="Follow-up" sample="1">
+                <field name="next_level_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="overdue_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_followup_partner_graph" model="ir.ui.view">
+        <field name="name">athera.followup.partner.graph</field>
+        <field name="model">athera.followup.partner</field>
+        <field name="arch" type="xml">
+            <graph string="Follow-up" type="bar" sample="1">
+                <field name="status"/>
+                <field name="overdue_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_followup_partner_search" model="ir.ui.view">
+        <field name="name">athera.followup.partner.search</field>
+        <field name="model">athera.followup.partner</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="next_level_id"/>
+                <filter name="to_do" string="To Do" domain="[('status', '=', 'action')]"/>
+                <filter name="waiting" string="Waiting" domain="[('status', '=', 'waiting')]"/>
+                <filter name="blocked" string="Blocked" domain="[('status', '=', 'blocked')]"/>
+                <separator/>
+                <filter name="over_30" string="Over 30 Days" domain="[('days_overdue', '&gt;', 30)]"/>
+                <filter name="no_email" string="Without E-mail" domain="[('partner_id.email', '=', False)]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_next_level" string="Next Level" context="{'group_by': 'next_level_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_followup_partner" model="ir.actions.act_window">
+        <field name="name">Payment Follow-up</field>
+        <field name="res_model">athera.followup.partner</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_to_do': 1}</field>
+    </record>
+</odoo>
