@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.athera.deferred</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='accounting_reports']" position="after">
+                <block title="Deferrals" id="athera_deferrals" groups="athera_accounting.group_manager">
+                    <setting id="athera_deferred_accounts" string="Deferral Accounts"
+                             help="Balance-sheet accounts that hold invoice and bill lines with a start and end date until they are recognised.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="athera_deferred_revenue_account_id" string="Revenue" class="col-lg-4 o_light_label"/>
+                                <field name="athera_deferred_revenue_account_id"/>
+                            </div>
+                            <div class="row">
+                                <label for="athera_deferred_expense_account_id" string="Expense" class="col-lg-4 o_light_label"/>
+                                <field name="athera_deferred_expense_account_id"/>
+                            </div>
+                            <div class="row">
+                                <label for="athera_deferred_journal_id" string="Journal" class="col-lg-4 o_light_label"/>
+                                <field name="athera_deferred_journal_id"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="athera_deferred_method" string="Deferral Method"
+                             help="By months: equal share per month, the start month counts in full. By days: share by days in each month.">
+                        <field name="athera_deferred_method" widget="radio"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

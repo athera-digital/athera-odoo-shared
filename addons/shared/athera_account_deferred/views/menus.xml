@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_deferrals" name="Deferrals" parent="athera_accounting.menu_root" sequence="15"
+              groups="athera_accounting.group_user,account.group_account_readonly">
+        <menuitem id="menu_deferral_revenue" name="Deferred Revenue" action="action_deferral_revenue" sequence="10"/>
+        <menuitem id="menu_deferral_expense" name="Deferred Expenses" action="action_deferral_expense" sequence="20"/>
+        <menuitem id="menu_deferral_line" name="Recognition Schedule" action="action_deferral_line" sequence="30"/>
+    </menuitem>
+</odoo>

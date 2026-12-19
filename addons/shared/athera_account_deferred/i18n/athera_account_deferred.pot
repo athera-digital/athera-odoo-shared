@@ -1,0 +1,701 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_account_deferred
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 13:21+0000\n"
+"PO-Revision-Date: 2026-12-19 13:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_move_form_athera_deferred
+msgid "<span class=\"o_stat_text\">Deferral</span>"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "<span class=\"o_stat_text\">Invoice / Bill</span>"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid ""
+"A deferral cannot be deleted; reset its invoice or bill to draft instead."
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral_line.py:0
+msgid "A recognised line cannot be deleted."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Account"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_athera_accounting_overview
+msgid "Accounting Overview"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__amount
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__amount
+msgid "Amount without tax; negative for credit notes."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__analytic_distribution
+msgid "Analytic Distribution"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.module.module,shortdesc:base.module_athera_account_deferred
+msgid "Athera Deferred Revenue and Expense"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+msgid ""
+"Balance-sheet accounts that hold invoice and bill lines with a start and end"
+" date until they are recognised."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__method__day
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__res_company__athera_deferred_method__day
+msgid "By days"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__method__month
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__res_company__athera_deferred_method__month
+msgid "By months"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+msgid ""
+"By months: equal share per month, the start month counts in full. By days: "
+"share by days in each month."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__state__cancelled
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Cancelled"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_res_company
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__company_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__create_uid
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__create_date
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__currency_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__date
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "Date"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_bank_statement_line__athera_deferral_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move__athera_deferral_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__deferral_id
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "Deferral"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid "Deferral %s"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+msgid "Deferral Accounts"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_bank_statement_line__athera_deferral_count
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move__athera_deferral_count
+msgid "Deferral Count"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_accounting_overview__deferral_due_count
+msgid "Deferral Due Count"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__initial_move_id
+msgid "Deferral Entry"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__athera_deferred_journal_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__athera_deferred_journal_id
+msgid "Deferral Journal"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__athera_deferred_method
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__athera_deferred_method
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+msgid "Deferral Method"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_athera_deferral_line
+msgid "Deferral Recognition Line"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.actions.act_window,name:athera_account_deferred.action_deferral_all
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_bank_statement_line__athera_source_deferral_ids
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move__athera_source_deferral_ids
+#: model:ir.ui.menu,name:athera_account_deferred.menu_deferrals
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_graph
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_pivot
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_move_form_athera_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_overview_kanban_deferred
+msgid "Deferrals"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.actions.server,name:athera_account_deferred.cron_recognize_deferrals_ir_actions_server
+msgid "Deferrals: recognise due months"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__deferred_account_id
+msgid "Deferred Account"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_accounting_overview__deferred_expense
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__kind__expense
+msgid "Deferred Expense"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__athera_deferred_expense_account_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__athera_deferred_expense_account_id
+msgid "Deferred Expense Account"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.actions.act_window,name:athera_account_deferred.action_deferral_expense
+#: model:ir.ui.menu,name:athera_account_deferred.menu_deferral_expense
+msgid "Deferred Expenses"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.actions.act_window,name:athera_account_deferred.action_deferral_revenue
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_accounting_overview__deferred_revenue
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__kind__revenue
+#: model:ir.ui.menu,name:athera_account_deferred.menu_deferral_revenue
+msgid "Deferred Revenue"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_athera_deferral
+msgid "Deferred Revenue / Expense"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__athera_deferred_revenue_account_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__athera_deferred_revenue_account_id
+msgid "Deferred Revenue Account"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.module.module,summary:base.module_athera_account_deferred
+msgid ""
+"Deferred revenue and prepaid expense from invoice and bill lines, recognised"
+" monthly"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_accounting_overview__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__state__done
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Done"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "Due"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__due_count
+msgid "Due Lines"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Due to Recognise"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move_line__athera_deferred_end_date
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__end_date
+msgid "End Date"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__move_ids
+msgid "Entries"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__move_count
+msgid "Entry Count"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Expense"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_overview_kanban_deferred
+msgid "Expenses to recognise:"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_account_move_line__athera_deferred_start_date
+msgid "First day of the period this line covers."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_chart_template__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move_line__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_accounting_overview__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_company__id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__message_has_error
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__account_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__account_id
+msgid "Income / Expense Account"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__source_move_id
+msgid "Invoice / Bill"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__journal_id
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+msgid "Journal"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "Journal Entries"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_account_move
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model,name:athera_account_deferred.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__kind
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__kind
+msgid "Kind"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__write_uid
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__write_date
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_account_move_line__athera_deferred_end_date
+msgid "Last day of the period this line covers."
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/account_move.py:0
+msgid ""
+"Line %(line)s on %(move)s has deferral dates but account %(account)s is not "
+"an income or expense account."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__method
+msgid "Method"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "Month"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "My Documents"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__name
+msgid "Name"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.actions.act_window,help:athera_account_deferred.action_deferral_expense
+msgid "No deferred expenses yet"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.actions.act_window,help:athera_account_deferred.action_deferral_revenue
+msgid "No deferred revenue yet"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,help:athera_account_deferred.field_athera_deferral__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid "Only Accounting users can recognise deferrals."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__partner_id
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Partner"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "Period"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "Recognise up to Today"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__recognized_amount
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__posted
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "Recognised"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_pivot
+msgid "Recognition"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral_line.py:0
+msgid "Recognition %(name)s %(month)s"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.actions.act_window,name:athera_account_deferred.action_deferral_line
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__line_ids
+#: model:ir.ui.menu,name:athera_account_deferred.menu_deferral_line
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "Recognition Schedule"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Revenue"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_overview_kanban_deferred
+msgid "Revenue to recognise:"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid "Reversal of %s"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields.selection,name:athera_account_deferred.selection__athera_deferral__state__running
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Running"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.actions.act_window,help:athera_account_deferred.action_deferral_revenue
+msgid ""
+"Set a start and end date on a customer invoice line; posting the invoice "
+"defers it here."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.actions.act_window,help:athera_account_deferred.action_deferral_expense
+msgid ""
+"Set a start and end date on a vendor bill line (rent, insurance, "
+"subscriptions); posting the bill defers it here."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.module.module,description:base.module_athera_account_deferred
+msgid ""
+"Set a start and end date on an invoice or bill line: when the document is "
+"posted the amount moves to a deferred revenue or prepaid expense account and"
+" is recognised month by month (by months or by days), with a schedule per "
+"line, a daily recognition job and a block on the Accounting overview."
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/account_move.py:0
+msgid "Set both the start and the end date of a deferred line, or neither."
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/account_move.py:0
+msgid ""
+"Set the deferred revenue account, the deferred expense account and the "
+"deferral journal in Accounting settings (Deferrals) before posting %s."
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+msgid "Source"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__source_line_id
+msgid "Source Line"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_account_move_line__athera_deferred_start_date
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__start_date
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Start Date"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Start Month"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__state
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral_line__state
+msgid "State"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Status"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/account_move.py:0
+msgid "The end date of a deferred line is before its start date."
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid ""
+"These deferrals already recognised months; reverse those entries first: %s"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model:ir.model.fields,field_description:athera_account_deferred.field_athera_deferral__remaining_amount
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_search
+msgid "To Recognise"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_form
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_line_list
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_list
+msgid "Total"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_deferral_search
+msgid "Type"
+msgstr ""
+
+#. module: athera_account_deferred
+#. odoo-python
+#: code:addons/athera_account_deferred/models/deferral.py:0
+msgid "athera_deferral_id"
+msgstr ""
+
+#. module: athera_account_deferred
+#: model_terms:ir.ui.view,arch_db:athera_account_deferred.view_overview_kanban_deferred
+msgid "months due"
+msgstr ""

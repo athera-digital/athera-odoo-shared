@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_deferral_list" model="ir.ui.view">
+        <field name="name">athera.deferral.list</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state in ('done', 'cancelled')">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="kind" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="account_id" optional="show"/>
+                <field name="deferred_account_id" optional="hide"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="method" optional="hide"/>
+                <field name="amount" sum="Total"/>
+                <field name="recognized_amount" sum="Total"/>
+                <field name="remaining_amount" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'" decoration-muted="state == 'cancelled'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_deferral_form" model="ir.ui.view">
+        <field name="name">athera.deferral.form</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_recognize_due" type="object" string="Recognise up to Today" class="btn-primary"
+                            invisible="state != 'running' or not due_count"/>
+                    <field name="state" widget="statusbar" statusbar_visible="running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not source_move_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Invoice / Bill</span></div>
+                        </button>
+                        <button name="action_open_moves" type="object" class="oe_stat_button" icon="fa-book" invisible="not move_count">
+                            <field name="move_count" widget="statinfo" string="Journal Entries"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <field name="kind" readonly="1" class="text-muted"/>
+                        <h1><field name="name" readonly="state != 'running'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Source">
+                            <field name="source_move_id"/>
+                            <field name="partner_id"/>
+                            <field name="account_id"/>
+                            <field name="deferred_account_id"/>
+                            <field name="journal_id"/>
+                            <field name="analytic_distribution" widget="analytic_distribution" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Period">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="method"/>
+                            <field name="amount"/>
+                            <field name="recognized_amount"/>
+                            <field name="remaining_amount"/>
+                            <field name="initial_move_id"/>
+                            <field name="due_count" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recognition Schedule" name="schedule">
+                            <field name="line_ids" readonly="1">
+                                <list decoration-muted="posted">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="date"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="move_id"/>
+                                    <field name="posted" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_deferral_kanban" model="ir.ui.view">
+        <field name="name">athera.deferral.kanban</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <kanban create="0" default_group_by="kind" group_create="0" group_delete="0" quick_create="0" records_draggable="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <div class="text-muted"><field name="partner_id"/> · <field name="account_id"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><field name="start_date"/> – <field name="end_date"/></span>
+                            <field name="remaining_amount" widget="monetary"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_deferral_pivot" model="ir.ui.view">
+        <field name="name">athera.deferral.pivot</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <pivot string="Deferrals" sample="1">
+                <field name="account_id" type="row"/>
+                <field name="kind" type="col"/>
+                <field name="amount" type="measure"/>
+                <field name="recognized_amount" type="measure"/>
+                <field name="remaining_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_deferral_graph" model="ir.ui.view">
+        <field name="name">athera.deferral.graph</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <graph string="Deferrals" type="bar" sample="1">
+                <field name="account_id"/>
+                <field name="remaining_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_deferral_search" model="ir.ui.view">
+        <field name="name">athera.deferral.search</field>
+        <field name="model">athera.deferral</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="account_id"/>
+                <field name="source_move_id"/>
+                <filter name="revenue" string="Revenue" domain="[('kind', '=', 'revenue')]"/>
+                <filter name="expense" string="Expense" domain="[('kind', '=', 'expense')]"/>
+                <separator/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="due" string="Due to Recognise"
+                        domain="[('state', '=', 'running'), ('line_ids', 'any', [('posted', '=', False), ('date', '&lt;=', context_today().strftime('%Y-%m-%d'))])]"/>
+                <filter name="mine" string="My Documents" domain="[('source_move_id.invoice_user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="start_date" string="Start Date" date="start_date"/>
+                <group>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_account" string="Account" context="{'group_by': 'account_id'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_start" string="Start Month" context="{'group_by': 'start_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_deferral_revenue" model="ir.actions.act_window">
+        <field name="name">Deferred Revenue</field>
+        <field name="res_model">athera.deferral</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="domain">[('kind', '=', 'revenue')]</field>
+        <field name="context">{'search_default_running': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deferred revenue yet</p>
+            <p>Set a start and end date on a customer invoice line; posting the invoice defers it here.</p>
+        </field>
+    </record>
+
+    <record id="action_deferral_expense" model="ir.actions.act_window">
+        <field name="name">Deferred Expenses</field>
+        <field name="res_model">athera.deferral</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="domain">[('kind', '=', 'expense')]</field>
+        <field name="context">{'search_default_running': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deferred expenses yet</p>
+            <p>Set a start and end date on a vendor bill line (rent, insurance, subscriptions); posting the bill defers it here.</p>
+        </field>
+    </record>
+
+    <record id="action_deferral_all" model="ir.actions.act_window">
+        <field name="name">Deferrals</field>
+        <field name="res_model">athera.deferral</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>
