@@ -53,7 +53,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 
 | Rank | Enterprise feature | Proposed Athera module | Size | Why |
 |---|---|---|---|---|
-| B1 | Approvals (`approvals`) | `athera_approvals` | M | Multi-level approval for PO, payments, generic requests (onboarding already asks for PO approval levels) |
+| B1 🔄 2026-12-19 (B1.1 SPEC + CE purchase tests 0 failed of 370) | Approvals (`approvals`) | `athera_approvals` (own app **Persetujuan**) + glues `athera_approvals_purchase`, `athera_approvals_account`, `athera_approvals_hr` | M | Multi-level approval for PO, payments, generic requests (onboarding already asks for PO approval levels) |
 | B2 | Helpdesk (`helpdesk`) | `athera_helpdesk` | M | Tickets with SLA per segment; Athera ERP itself needs it (DECISIONS F SLA) |
 | B3 | Barcode app (`stock_barcode`) | `athera_stock_barcode` | M | Scan-driven receipts, pickings, stock count on a phone/scanner |
 | B4 | Subscriptions (`sale_subscription`) | `athera_sale_recurring` | M | Recurring invoices for clients' own customers |
