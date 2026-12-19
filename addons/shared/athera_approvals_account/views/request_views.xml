@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">athera.approval.request.form.account</field>
+        <field name="model">athera.approval.request</field>
+        <field name="inherit_id" ref="athera_approvals.view_request_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_payment" type="object" class="oe_stat_button" icon="fa-money"
+                        string="Payment" invisible="not payment_id" groups="account.group_account_invoice"/>
+            </div>
+            <field name="request_owner_id" position="after">
+                <field name="payment_id" invisible="not payment_id" groups="account.group_account_invoice"/>
+            </field>
+        </field>
+    </record>
+</odoo>

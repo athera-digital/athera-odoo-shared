@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.approval.overview.kanban</field>
+        <field name="model">athera.approval.overview</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0">
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <h3 class="mb-3"><field name="company_id"/></h3>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                <button name="action_open_pending" type="object" class="btn btn-link p-0 d-block text-start fs-4">
+                                    <field name="pending_count"/> waiting
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>This Month</h5>
+                                <button name="action_open_approved" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="approved_month"/> approved
+                                </button>
+                                <button name="action_open_refused" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="refused_month"/> refused
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>Speed (last 3 months)</h5>
+                                <div><field name="avg_days" widget="float" digits="[16, 1]"/> days on average</div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_overview_company" model="ir.actions.server">
+        <field name="name">By Company</field>
+        <field name="model_id" ref="model_athera_approval_overview"/>
+        <field name="group_ids" eval="[(4, ref('group_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+</odoo>

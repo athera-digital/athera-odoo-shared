@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">athera.approval.request.form</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <form string="Approval Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'pending' or user_status != 'pending'"/>
+                    <button name="action_open_refuse" type="object" string="Refuse"
+                            invisible="state != 'pending' or user_status != 'pending'"/>
+                    <button name="action_withdraw" type="object" string="Withdraw"
+                            invisible="state != 'pending' or user_status != 'approved'"/>
+                    <button name="action_force_approve" type="object" string="Force Approval"
+                            invisible="state != 'pending' or not is_manager"
+                            groups="athera_approvals.group_manager"
+                            confirm="Approve this request without waiting for the approvers?"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('new', 'pending')"
+                            confirm="Cancel this request?"/>
+                    <button name="action_draft" type="object" string="Back to Draft"
+                            invisible="state not in ('refused', 'cancel')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Approved" bg_color="text-bg-success" invisible="state != 'approved'"/>
+                    <widget name="web_ribbon" title="Refused" bg_color="text-bg-danger" invisible="state != 'refused'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="subject" placeholder="e.g. Laptop for the new accountant"
+                                   readonly="state != 'new'"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id" readonly="state != 'new'" options="{'no_create': True}"/>
+                            <field name="request_owner_id" readonly="state != 'new'"/>
+                            <field name="partner_id" invisible="has_partner == 'no'"
+                                   required="has_partner == 'required'" readonly="state != 'new'"/>
+                            <field name="date" invisible="has_date == 'no'"
+                                   required="has_date == 'required'" readonly="state != 'new'"/>
+                            <label for="date_start" string="Period" invisible="has_period == 'no'"/>
+                            <div class="o_row" invisible="has_period == 'no'">
+                                <field name="date_start" required="has_period == 'required'" readonly="state != 'new'"/>
+                                <span>to</span>
+                                <field name="date_end" required="has_period == 'required'" readonly="state != 'new'"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="has_amount == 'no'" groups="base.group_multi_currency"
+                                   readonly="state != 'new'"/>
+                            <field name="amount" invisible="has_amount == 'no'"
+                                   required="has_amount == 'required'" readonly="state != 'new'"/>
+                            <field name="quantity" invisible="has_quantity == 'no'"
+                                   required="has_quantity == 'required'" readonly="state != 'new'"/>
+                            <field name="reference" invisible="has_reference == 'no'"
+                                   required="has_reference == 'required'" readonly="state != 'new'"/>
+                            <field name="location" invisible="has_location == 'no'"
+                                   required="has_location == 'required'" readonly="state != 'new'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'new'"/>
+                            <field name="date_submitted" invisible="not date_submitted"/>
+                            <field name="date_decided" invisible="not date_decided"/>
+                        </group>
+                    </group>
+                    <field name="refuse_reason" invisible="not refuse_reason" class="text-danger"/>
+                    <notebook>
+                        <page string="Approvers" name="approvers">
+                            <field name="approver_ids" readonly="state not in ('new', 'pending')">
+                                <list editable="bottom" decoration-success="status == 'approved'"
+                                      decoration-danger="status == 'refused'" decoration-info="status == 'pending'"
+                                      decoration-muted="status in ('new', 'cancel')">
+                                    <field name="level"/>
+                                    <field name="user_id" options="{'no_create': True}"/>
+                                    <field name="required"/>
+                                    <field name="status"/>
+                                    <field name="date_decided" optional="show"/>
+                                    <field name="from_category" optional="hide"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Minimum approvals: <field name="approval_minimum" class="oe_inline"/> ·
+                                approved: <field name="approved_count" class="oe_inline"/> ·
+                                order: <field name="approval_mode" class="oe_inline"/>
+                            </div>
+                        </page>
+                        <page string="Products" name="products" invisible="has_product == 'no'">
+                            <field name="product_line_ids" readonly="state != 'new'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Details for the approvers"/>
+                        </page>
+                    </notebook>
+                    <field name="has_partner" invisible="1"/>
+                    <field name="has_date" invisible="1"/>
+                    <field name="has_period" invisible="1"/>
+                    <field name="has_amount" invisible="1"/>
+                    <field name="has_quantity" invisible="1"/>
+                    <field name="has_reference" invisible="1"/>
+                    <field name="has_location" invisible="1"/>
+                    <field name="has_product" invisible="1"/>
+                    <field name="user_status" invisible="1"/>
+                    <field name="is_manager" invisible="1"/>
+                    <field name="kind" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_request_list" model="ir.ui.view">
+        <field name="name">athera.approval.request.list</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <list string="Approval Requests" decoration-info="state == 'pending'" decoration-success="state == 'approved'"
+                  decoration-danger="state == 'refused'" decoration-muted="state == 'cancel'" sample="1">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="category_id"/>
+                <field name="request_owner_id" widget="many2one_avatar_user"/>
+                <field name="date_submitted" optional="show"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="amount" sum="Total" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="current_level" optional="hide"/>
+                <field name="date_decided" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_request_kanban" model="ir.ui.view">
+        <field name="name">athera.approval.request.kanban</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" highlight_color="color" sample="1" quick_create="false">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="text-muted small"/>
+                            <field name="category_id" class="small"/>
+                        </div>
+                        <field name="subject" class="fw-bold fs-5"/>
+                        <field name="amount" widget="monetary" invisible="not amount"/>
+                        <footer>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="request_owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_request_calendar" model="ir.ui.view">
+        <field name="name">athera.approval.request.calendar</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <calendar string="Approval Requests" date_start="date_start" date_stop="date_end" color="category_id"
+                      mode="month" quick_create="0">
+                <field name="subject"/>
+                <field name="request_owner_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_request_pivot" model="ir.ui.view">
+        <field name="name">athera.approval.request.pivot</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Approval Analysis" sample="1">
+                <field name="category_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_request_graph" model="ir.ui.view">
+        <field name="name">athera.approval.request.graph</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <graph string="Approval Analysis" type="bar" sample="1">
+                <field name="date_submitted" interval="month"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_request_search" model="ir.ui.view">
+        <field name="name">athera.approval.request.search</field>
+        <field name="model">athera.approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="request_owner_id"/>
+                <field name="category_id"/>
+                <field name="approver_ids" string="Approver" filter_domain="[('approver_ids.user_id', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <filter name="to_review" string="To Approve by Me"
+                        domain="[('state', '=', 'pending'), ('approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
+                <filter name="my_requests" string="My Requests" domain="[('request_owner_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'new')]"/>
+                <filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter name="date_submitted" string="Submitted" date="date_submitted"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Type" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_owner" string="Requested By" context="{'group_by': 'request_owner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_submitted:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_my_requests" model="ir.actions.act_window">
+        <field name="name">My Requests</field>
+        <field name="res_model">athera.approval.request</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="path">approval-requests</field>
+        <field name="context">{'search_default_my_requests': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Make your first approval request</p>
+            <p>Pick a type on the overview, fill in the request and submit it to the approvers.</p>
+        </field>
+    </record>
+
+    <record id="action_to_review" model="ir.actions.act_window">
+        <field name="name">To Approve</field>
+        <field name="res_model">athera.approval.request</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="path">approvals-to-review</field>
+        <field name="context">{'search_default_to_review': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to approve</p>
+            <p>Requests appear here when it is your turn to decide.</p>
+        </field>
+    </record>
+
+    <record id="action_all_requests" model="ir.actions.act_window">
+        <field name="name">All Requests</field>
+        <field name="res_model">athera.approval.request</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+
+    <record id="action_analysis" model="ir.actions.act_window">
+        <field name="name">Approval Analysis</field>
+        <field name="res_model">athera.approval.request</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

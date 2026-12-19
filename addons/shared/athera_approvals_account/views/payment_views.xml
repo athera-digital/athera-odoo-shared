@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_form" model="ir.ui.view">
+        <field name="name">account.payment.form.athera.approvals</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post']" position="before">
+                <button name="action_athera_request_approval" type="object" string="Request Approval" class="oe_highlight"
+                        invisible="state != 'draft' or athera_approval_state not in ('to_request', 'refused')"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_open_athera_approvals" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                        invisible="not athera_approval_count">
+                    <field name="athera_approval_count" widget="statinfo" string="Approvals"/>
+                </button>
+            </div>
+            <xpath expr="//sheet/group" position="before">
+                <div class="alert alert-info" role="alert" invisible="state != 'draft' or athera_approval_state in ('none', 'approved')">
+                    This payment needs approval before it can be confirmed:
+                    <field name="athera_approval_state" readonly="1" class="oe_inline fw-bold"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

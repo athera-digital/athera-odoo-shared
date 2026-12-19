@@ -1,0 +1,198 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_approvals_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 15:21+0000\n"
+"PO-Revision-Date: 2026-12-19 15:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_account_payment__athera_approval_state
+msgid "Approval"
+msgstr "Persetujuan"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/request.py:0
+msgid "Approval %(name)s refused: %(reason)s"
+msgstr "Persetujuan %(name)s ditolak: %(reason)s"
+
+#. module: athera_approvals_account
+#: model:ir.model,name:athera_approvals_account.model_athera_approval_request
+msgid "Approval Request"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+#: model:ir.model.fields,field_description:athera_approvals_account.field_account_payment__athera_approval_count
+msgid "Approval Requests"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals_account
+#: model:ir.model,name:athera_approvals_account.model_athera_approval_category
+msgid "Approval Type"
+msgstr "Jenis Persetujuan"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_account_payment__athera_approval_ids
+#: model_terms:ir.ui.view,arch_db:athera_approvals_account.view_account_payment_form
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__account_payment__athera_approval_state__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/request.py:0
+msgid "Approved through %(name)s: the payment can be confirmed."
+msgstr "Disetujui melalui %(name)s: pembayaran bisa dikonfirmasi."
+
+#. module: athera_approvals_account
+#: model:ir.module.module,shortdesc:base.module_athera_approvals_account
+msgid "Athera Approvals - Payments"
+msgstr "Athera Persetujuan - Pembayaran"
+
+#. module: athera_approvals_account
+#: model:ir.module.module,description:base.module_athera_approvals_account
+msgid ""
+"Bridge between Athera Approvals and Invoicing: approval types of kind "
+"Outgoing Payment Approval (minimum amount, optional journals) block Confirm "
+"on matching outgoing payments until the approval request made from the "
+"payment is approved. Smart buttons both ways."
+msgstr "Penghubung Athera Persetujuan dan Faktur: jenis persetujuan golongan Persetujuan Pembayaran Keluar (jumlah minimum, jurnal opsional) menahan Konfirmasi pada pembayaran keluar yang sesuai sampai pengajuan persetujuan dari pembayaran itu disetujui. Tombol pintar dua arah."
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_account_payment__display_name
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_category__display_name
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_request__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,help:athera_approvals_account.field_athera_approval_category__kind
+msgid ""
+"General: a request on its own. Other kinds come with add-on modules "
+"(purchase, payments)."
+msgstr "Umum: pengajuan yang berdiri sendiri. Jenis lain tersedia lewat modul tambahan (pembelian, pembayaran)."
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_account_payment__id
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_category__id
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_category__kind
+msgid "Kind"
+msgstr "Golongan"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__account_payment__athera_approval_state__none
+msgid "Not needed"
+msgstr "Tidak diperlukan"
+
+#. module: athera_approvals_account
+#: model:athera.approval.category,name:athera_approvals_account.category_payment
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__athera_approval_category__kind__payment
+msgid "Outgoing Payment Approval"
+msgstr "Persetujuan Pembayaran Keluar"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,help:athera_approvals_account.field_athera_approval_category__journal_ids
+msgid ""
+"Outgoing payment types: only payments from these journals. Empty: every "
+"journal."
+msgstr "Jenis pembayaran keluar: hanya pembayaran dari jurnal ini. Kosong: semua jurnal."
+
+#. module: athera_approvals_account
+#: model:ir.module.module,summary:base.module_athera_approvals_account
+msgid ""
+"Outgoing payments from an amount need an approved request before they can be"
+" confirmed"
+msgstr "Pembayaran keluar mulai jumlah tertentu memerlukan pengajuan yang disetujui sebelum bisa dikonfirmasi"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/request.py:0
+#: model:ir.model,name:athera_approvals_account.model_account_payment
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_request__payment_id
+#: model_terms:ir.ui.view,arch_db:athera_approvals_account.view_request_form
+msgid "Payment"
+msgstr "Pembayaran"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+msgid ""
+"Payment %(name)s of %(amount)s needs an approved request first: save it as a"
+" draft and use Request Approval."
+msgstr "Pembayaran %(name)s sebesar %(amount)s memerlukan pengajuan yang disetujui dulu: simpan sebagai draft lalu pakai Minta Persetujuan."
+
+#. module: athera_approvals_account
+#: model:ir.model.fields,field_description:athera_approvals_account.field_athera_approval_category__journal_ids
+msgid "Payment Journals"
+msgstr "Jurnal Pembayaran"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+msgid "Payment to %(partner)s"
+msgstr "Pembayaran ke %(partner)s"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__account_payment__athera_approval_state__refused
+msgid "Refused"
+msgstr "Ditolak"
+
+#. module: athera_approvals_account
+#: model_terms:ir.ui.view,arch_db:athera_approvals_account.view_account_payment_form
+msgid "Request Approval"
+msgstr "Minta Persetujuan"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+msgid "This payment does not need a new approval request."
+msgstr "Pembayaran ini tidak memerlukan pengajuan persetujuan baru."
+
+#. module: athera_approvals_account
+#: model_terms:ir.ui.view,arch_db:athera_approvals_account.view_account_payment_form
+msgid "This payment needs approval before it can be confirmed:"
+msgstr "Pembayaran ini perlu persetujuan sebelum bisa dikonfirmasi:"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__account_payment__athera_approval_state__to_request
+msgid "To request"
+msgstr "Perlu diajukan"
+
+#. module: athera_approvals_account
+#: model:ir.model.fields.selection,name:athera_approvals_account.selection__account_payment__athera_approval_state__pending
+msgid "Waiting"
+msgstr "Menunggu"
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+msgid "Waiting for approval %(name)s."
+msgstr "Menunggu persetujuan %(name)s."
+
+#. module: athera_approvals_account
+#. odoo-python
+#: code:addons/athera_approvals_account/models/account_payment.py:0
+msgid "id"
+msgstr "id"

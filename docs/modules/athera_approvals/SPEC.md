@@ -37,7 +37,7 @@ Approval rule: default approvers (user, **level** 1…n, *wajib*, **minimum amou
 amount ≥ it), minimum approvals (warning when > approvers), **mode** *Bebas urutan* (all levels at once, as Enterprise) or
 *Bertingkat* (level 2 starts only when level 1 is approved) *(default: Bertingkat for new types)*, option *Atasan karyawan*
 (glue `hr`). Kind: *Umum* / *Permintaan Pembelian* (products → RFQs, glue purchase) / *Pesanan Pembelian* (PO gate) /
-*Pembayaran Keluar* (payment gate). PO / payment kinds also hold a **minimum amount** and optional journal/partner filters.
+*Pembayaran Keluar* (payment gate). PO / payment kinds also hold a **minimum amount** (*Applies From Amount*); payment kinds an optional journal filter.
 Default types in data (inactive except *Umum*): Umum, Perjalanan Dinas, Uang Muka / Kasbon, Kontrak, Permintaan Pembelian,
 Persetujuan PO, Persetujuan Pembayaran *(default)*.
 
@@ -56,9 +56,10 @@ One refusal → *Ditolak* (reason required, wizard). Buttons: *Ajukan* (new), *S
   *Pesanan Pembelian* type (company, amount ≥ minimum in company currency) goes to CE *To Approve* and gets a request (amount,
   vendor, link); approved → `button_approve()`; refused → PO stays *To Approve* with a chatter note, *Cancel* as CE. Editing a
   PO after approval and confirming again needs a new request. **(b)** *Permintaan Pembelian*: approved request → button
-  *Buat RFQ*: one draft RFQ per vendor (product's first vendor; lines without vendor → one RFQ without vendor), linked both ways.
+  *Buat RFQ*: one draft RFQ per vendor (product's first vendor of the company, else the request's contact; a line with neither is refused with the product names), linked both ways.
 - `athera_approvals_account` (`athera_approvals` + `account`): outgoing payment matching an active *Pembayaran Keluar* type →
-  *Minta Persetujuan* creates the request; *Confirm* refused until approved; approved → payment can be confirmed by any
+  *Minta Persetujuan* creates the request; *Confirm* refused until approved (also from the *Register Payment* wizard, which
+  posts at once: draft the payment instead); a changed amount needs a new request; approved → payment can be confirmed by any
   accountant (not posted automatically *(default)*).
 - `athera_approvals_hr` (`athera_approvals` + `hr`): option *Atasan karyawan* (requester's employee manager's user as level 1,
   *wajib*).

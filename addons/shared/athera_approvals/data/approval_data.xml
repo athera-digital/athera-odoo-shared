@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Generic types; approvers are set by the company (no user is assumed). -->
+    <record id="category_general" model="athera.approval.category">
+        <field name="name">General Approval</field>
+        <field name="code">APR</field>
+        <field name="sequence">10</field>
+        <field name="color">4</field>
+        <field name="description">Any request that needs a decision.</field>
+        <field name="has_amount">optional</field>
+        <field name="has_date">optional</field>
+    </record>
+    <record id="category_business_trip" model="athera.approval.category">
+        <field name="name">Business Trip</field>
+        <field name="code">TRIP</field>
+        <field name="sequence">20</field>
+        <field name="color">2</field>
+        <field name="active" eval="False"/>
+        <field name="has_period">required</field>
+        <field name="has_location">required</field>
+        <field name="has_amount">optional</field>
+    </record>
+    <record id="category_cash_advance" model="athera.approval.category">
+        <field name="name">Cash Advance</field>
+        <field name="code">ADV</field>
+        <field name="sequence">30</field>
+        <field name="color">3</field>
+        <field name="active" eval="False"/>
+        <field name="has_amount">required</field>
+        <field name="has_date">optional</field>
+    </record>
+    <record id="category_contract" model="athera.approval.category">
+        <field name="name">Contract</field>
+        <field name="code">CTR</field>
+        <field name="sequence">40</field>
+        <field name="color">5</field>
+        <field name="active" eval="False"/>
+        <field name="has_partner">required</field>
+        <field name="has_period">optional</field>
+        <field name="has_amount">optional</field>
+        <field name="requirement_document">required</field>
+    </record>
+</odoo>
