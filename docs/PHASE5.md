@@ -40,7 +40,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 
 | Step | Module | Size |
 |---|---|---|
-| A1 | `athera_accounting`: app shell, groups, menu moves, lock dates + year-end closing | M |
+| A1 ✅ 2026-12-19 (A1.1 + A1.2) | `athera_accounting`: app shell, groups, menu moves, lock dates + year-end closing | M |
 | A2 | `athera_finance`: app shell, groups, menu moves, payments/transfers, cash position | M |
 | A3 | `athera_account_reports_extra`: aged AR/AP + partner ledger (Finance), cash-flow statement + PPN summary (Accounting) | M |
 | A4 | `athera_account_followup` (Finance): overdue levels, reminder mail + wa.me link | S |
@@ -81,6 +81,10 @@ Each SPEC has a section for each point below, and each module's tests check them
 6. **Dashboard**: each app opens on an overview (kanban cards / graph+pivot actions, or a CE `spreadsheet_dashboard` where it fits),
    and its key figures are mapped for the Insight pages.
 7. **Indonesian UI**: labels, menus, help texts and reports in Indonesian (`id_ID`), amounts in IDR format.
+8. **Market-ready** (owner 2026-12-19: every module may be sold on a market): installs and uninstalls cleanly on a fresh
+   CE DB, no Athera/client values hard-coded (URLs, keys, company names → settings), complete manifest (summary,
+   description, category, author, website, licence, `20.0.x.y.z`, images), `static/description/` (icon, `index.html`,
+   screenshots), user guide in `docs/modules/<module>/`, English source strings + `id_ID` translation.
 
 Checks: a shared test helper asserts for each new model with amounts/quantities that list, form, search, pivot and graph
 views exist and load (`get_views`), that each menu action opens without error for the User group, and that smart-button counts match

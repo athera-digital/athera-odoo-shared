@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Accounting" sequence="56"
+              groups="athera_accounting.group_user"
+              web_icon="athera_accounting,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_overview" sequence="1"/>
+        <menuitem id="menu_configuration" name="Configuration" sequence="90" groups="athera_accounting.group_manager"/>
+    </menuitem>
+
+    <!-- CE menus moved from Invoicing into this app (given back by the uninstall hook) -->
+    <record id="account.account_transactions_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_root"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="account.account_audit_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_root"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="account.menu_finance_reports" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_root"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="account.account_closing_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_root"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="account.account_account_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_configuration"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="account.menu_analytic_accounting" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_configuration"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Closing tools (CE Closing menu, now in this app) -->
+    <menuitem id="menu_closing_lock" name="Lock Dates" action="action_lock_wizard"
+              parent="account.account_closing_menu" groups="athera_accounting.group_manager" sequence="10"/>
+    <menuitem id="menu_closing_allocation" name="Year-end Allocation" action="action_allocation_wizard"
+              parent="account.account_closing_menu" groups="athera_accounting.group_manager" sequence="20"/>
+    <menuitem id="menu_closing_allocation_entries" name="Allocation Entries" action="action_allocation_entries"
+              parent="account.account_closing_menu" sequence="30"/>
+    <menuitem id="menu_closing_lock_exception" name="Lock Exceptions" action="action_lock_exception"
+              parent="account.account_closing_menu" sequence="40"/>
+    <menuitem id="menu_closing_secure" name="Secure Entries" action="account.action_view_account_secure_entries_wizard"
+              parent="account.account_closing_menu" groups="athera_accounting.group_manager" sequence="50"/>
+
+    <!-- Invoicing keeps its invoice analysis -->
+    <menuitem id="menu_invoicing_analysis" name="Invoice Analysis" parent="account.menu_finance"
+              action="account.action_account_invoice_report_all" sequence="20"
+              groups="account.group_account_invoice,account.group_account_readonly"/>
+</odoo>

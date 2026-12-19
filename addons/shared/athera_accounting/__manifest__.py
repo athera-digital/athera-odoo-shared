@@ -1,0 +1,26 @@
+{
+    "name": "Athera Accounting",
+    "summary": "Separate Accounting app for Odoo Community: entries, closing, lock dates, year-end allocation",
+    "description": "Moves the accountant's menus out of Invoicing into an Accounting app with its own groups, "
+    "adds a lock-date screen, a year-end earnings allocation wizard and an overview dashboard.",
+    "version": "20.0.1.0.0",
+    "category": "Accounting/Accounting",
+    "author": "PT Athera Digital Solution",
+    "website": "https://athera-digital.com",
+    "license": "Other proprietary",
+    "depends": ["account"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.access.csv",
+        "views/overview_views.xml",
+        "views/lock_wizard_views.xml",
+        "views/allocation_wizard_views.xml",
+        "views/account_views.xml",
+        "views/res_config_settings_views.xml",
+        "views/menus.xml",
+    ],
+    "images": ["static/description/icon.png"],
+    "uninstall_hook": "uninstall_hook",
+    "application": True,
+    "installable": True,
+}

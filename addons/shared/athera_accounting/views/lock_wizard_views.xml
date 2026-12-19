@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lock_exception_list" model="ir.ui.view">
+        <field name="name">account.lock_exception.list.athera</field>
+        <field name="model">account.lock_exception</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="create_date" string="Created"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="user_id"/>
+                <field name="lock_date_field"/>
+                <field name="lock_date"/>
+                <field name="end_datetime"/>
+                <field name="reason"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lock_exception" model="ir.actions.act_window">
+        <field name="name">Lock Exceptions</field>
+        <field name="res_model">account.lock_exception</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_lock_exception_list"/>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="view_lock_wizard_form" model="ir.ui.view">
+        <field name="name">athera.accounting.lock.wizard.form</field>
+        <field name="model">athera.accounting.lock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Lock Dates">
+                <field name="hard_lock_changed" invisible="1"/>
+                <group>
+                    <group string="Soft locks">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="fiscalyear_lock_date"/>
+                        <field name="tax_lock_date"/>
+                        <field name="sale_lock_date"/>
+                        <field name="purchase_lock_date"/>
+                    </group>
+                    <group string="Hard lock">
+                        <field name="hard_lock_date"/>
+                        <field name="hard_lock_confirmed" invisible="not hard_lock_changed"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not hard_lock_changed">
+                    A hard lock date can never be removed or moved back, and no exception can bypass it.
+                </div>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary" data-hotkey="q"/>
+                    <button name="%(action_lock_exception)d" type="action" string="Lock Exceptions" class="btn-secondary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_lock_wizard" model="ir.actions.act_window">
+        <field name="name">Lock Dates</field>
+        <field name="res_model">athera.accounting.lock.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

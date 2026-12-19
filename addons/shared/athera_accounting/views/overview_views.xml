@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.accounting.overview.kanban</field>
+        <field name="model">athera.accounting.overview</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0" class="o_athera_accounting_overview">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <h3 class="mb-3"><field name="company_id"/></h3>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                <h5>Entries</h5>
+                                <button name="action_open_drafts" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="draft_count"/> draft
+                                </button>
+                                <button name="action_open_to_review" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="to_review_count"/> to review
+                                </button>
+                                <button name="action_open_anomalies" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="anomaly_count"/> anomalies
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>Result</h5>
+                                <button name="action_open_result_graph" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="current_year_label"/>: <field name="current_year_result" widget="monetary"/>
+                                </button>
+                                <div>
+                                    Unallocated <field name="prior_year_label"/>: <field name="prior_year_unallocated" widget="monetary"/>
+                                </div>
+                                <button name="action_open_allocation_wizard" type="object" class="btn btn-secondary btn-sm mt-2"
+                                        groups="athera_accounting.group_manager">Allocate</button>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>Lock Dates</h5>
+                                <div>Global: <field name="fiscalyear_lock_date"/></div>
+                                <div>Tax: <field name="tax_lock_date"/></div>
+                                <div>Sales: <field name="sale_lock_date"/></div>
+                                <div>Purchase: <field name="purchase_lock_date"/></div>
+                                <div>Hard: <field name="hard_lock_date"/></div>
+                                <button name="action_open_lock_wizard" type="object" class="btn btn-secondary btn-sm mt-2"
+                                        groups="athera_accounting.group_manager">Lock Dates</button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_overview" model="ir.actions.server">
+        <field name="name">Overview</field>
+        <field name="model_id" ref="model_athera_accounting_overview"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+        <field name="path">accounting-overview</field>
+    </record>
+</odoo>
