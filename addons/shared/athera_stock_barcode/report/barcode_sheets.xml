@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_command_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="company">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <h2>Barcode commands</h2>
+                        <p class="text-muted" t-out="company.name"/>
+                        <table class="table table-borderless">
+                            <t t-foreach="commands" t-as="command">
+                                <tr>
+                                    <td style="width:40%;vertical-align:middle"><h4 t-out="command[1]"/></td>
+                                    <td class="text-center">
+                                        <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=120' % command[0]" style="width:300px;height:60px" alt="Barcode"/>
+                                        <div t-out="command[0]"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_picking_type_barcodes">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <h2>Operation types</h2>
+                    <table class="table table-borderless">
+                        <t t-foreach="docs" t-as="picking_type">
+                            <tr>
+                                <td style="width:40%;vertical-align:middle"><h4 t-out="picking_type.display_name"/></td>
+                                <td class="text-center">
+                                    <t t-if="picking_type.barcode">
+                                        <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=600&amp;height=120' % picking_type.barcode" style="width:300px;height:60px" alt="Barcode"/>
+                                        <div t-out="picking_type.barcode"/>
+                                    </t>
+                                    <span t-else="" class="text-muted">No barcode set</span>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_command_sheet" model="ir.actions.report">
+        <field name="name">Barcode Command Sheet</field>
+        <field name="model">res.company</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_stock_barcode.report_command_sheet</field>
+        <field name="print_report_name">'Barcode commands'</field>
+    </record>
+
+    <record id="action_report_picking_type_barcodes" model="ir.actions.report">
+        <field name="name">Operation Type Barcodes</field>
+        <field name="model">stock.picking.type</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_stock_barcode.report_picking_type_barcodes</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking_type"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -41,7 +41,8 @@ green on success.
 - Scan **product** → +1 on the matching reserved line, else on a new line (unless restricted); **packaging** barcode →
   + packaging quantity; GS1 → product + lot / serial + quantity (+ expiry date on new lots with `product_expiry`).
 - Scan **lot / serial** → sets the lot on the current line (receipts: `lot_name` creates the lot; serial scanned twice
-  refused); tracked products wait for a lot scan before counting.
+  refused); tracked products wait for a lot scan before counting on receipts (operations that create lots) and wherever
+  *Wajib pindai lot/serial* is on; deliveries count on the reserved lot otherwise.
 - Scan **location** → source (outgoing / internal) or destination (incoming / internal), checked against the operation's
   locations (child locations only).
 - Scan **package** → whole package moved (source package) or as destination package (`result_package_id`); *Masukkan ke
@@ -109,6 +110,8 @@ refuses a location outside the operation; mandatory location scan blocks validat
 all lines are picked; package scan moves the package; put in pack; validate with backorder wizard → backorder created;
 *validated by scan* + user + date set; batch scan fills the earliest picking first, batch validate; count: location → product
 sets `inventory_quantity`, *Hitung seluruh lokasi*, user cannot apply unless the setting is on, manager applies → quant
-quantity updated; command barcodes; company isolation (other company's location / product refused). JS: one HttpCase tour on
-the screen (receipt: scan product ×2 + lot, validate) with simulated scans. View helper (list/form/pivot/graph/search load,
+quantity updated; command barcodes; company isolation (other company's location / product refused). JS: the image has no
+Chrome, so an HttpCase tour would be skipped; the screen is checked with Playwright on a local instance instead (main menu,
+keyboard-wedge + typed scans, unknown barcode, lot prompt, validate → backorder wizard → done, count + apply, 0 console
+errors). View helper (list/form/pivot/graph/search load,
 menus open as Inventory User), overview figures. Clean uninstall.
