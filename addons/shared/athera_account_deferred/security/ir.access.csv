@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_deferral_readonly,athera.deferral readonly,athera.deferral,account.group_account_readonly,r,
+access_athera_deferral_user,athera.deferral user,athera.deferral,athera_accounting.group_user,ru,
+access_athera_deferral_line_readonly,athera.deferral.line readonly,athera.deferral.line,account.group_account_readonly,r,
+access_athera_deferral_line_user,athera.deferral.line user,athera.deferral.line,athera_accounting.group_user,r,
+athera_deferral_comp_rule,Deferral multi-company,athera.deferral,,crud,"[('company_id', 'in', company_ids)]"
+athera_deferral_line_comp_rule,Deferral line multi-company,athera.deferral.line,,crud,"[('company_id', 'in', company_ids)]"

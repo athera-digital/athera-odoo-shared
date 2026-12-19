@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_recognize_deferrals" model="ir.cron">
+        <field name="name">Deferrals: recognise due months</field>
+        <field name="model_id" ref="model_athera_deferral"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_recognize_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

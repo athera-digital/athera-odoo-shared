@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban_deferred" model="ir.ui.view">
+        <field name="name">athera.accounting.overview.kanban.deferred</field>
+        <field name="model">athera.accounting.overview</field>
+        <field name="inherit_id" ref="athera_accounting.view_overview_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('row')]" position="inside">
+                <div class="col-12 col-md-4">
+                    <h5>Deferrals</h5>
+                    <button name="action_open_deferred_revenue" type="object" class="btn btn-link p-0 d-block text-start">
+                        Revenue to recognise: <field name="deferred_revenue" widget="monetary"/>
+                    </button>
+                    <button name="action_open_deferred_expense" type="object" class="btn btn-link p-0 d-block text-start">
+                        Expenses to recognise: <field name="deferred_expense" widget="monetary"/>
+                    </button>
+                    <button name="action_open_deferral_due" type="object" class="btn btn-link p-0 d-block text-start">
+                        <field name="deferral_due_count"/> months due
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
