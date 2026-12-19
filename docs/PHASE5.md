@@ -47,7 +47,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 | A4 ✅ 2026-12-19 | `athera_account_followup` (Finance): overdue levels, reminder mail + wa.me link | S |
 | A5 🔄 2026-12-19 (A5.1 + A5.2 + A5.3 demo `asset.py`) | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
 | A5b 🔄 2026-12-19 (A5b.1 + A5b.2 + A5b.3 demo `deferred.py`) | `athera_account_deferred` (Accounting): deferred revenue/expense from invoice/bill lines | S |
-| A6 🔄 2026-12-19 (A6.1 + A6.2) | `athera_budget` (own app **Anggaran**, owner 2026-12-19): budget vs actual per account / analytic, monthly, revisions | S–M |
+| A6 🔄 2026-12-19 (A6.1 + A6.2 + A6.3 demo `budget.py`) | `athera_budget` (own app **Anggaran**, owner 2026-12-19): budget vs actual per account / analytic, monthly, revisions | S–M |
 
 ### Track B — other Enterprise features, after Track A
 
