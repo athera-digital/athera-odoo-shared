@@ -1,0 +1,692 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 10:58+0000\n"
+"PO-Revision-Date: 2026-12-19 10:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid ""
+"A hard lock date can never be removed or moved back, and no exception can "
+"bypass it."
+msgstr "Tanggal kunci permanen tidak dapat dihapus atau dimundurkan, dan tidak ada pengecualian yang dapat melewatinya."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__account_id
+msgid "Account"
+msgstr "Akun"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_line_filter
+msgid "Account Type"
+msgstr "Tipe Akun"
+
+#. module: athera_accounting
+#: model:ir.ui.menu,name:athera_accounting.menu_root
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#. module: athera_accounting
+#: model:res.groups.privilege,name:athera_accounting.res_groups_privilege_athera_accounting
+msgid "Accounting App"
+msgstr "Aplikasi Akuntansi"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/models/overview.py:0
+#: model:ir.model,name:athera_accounting.model_athera_accounting_overview
+msgid "Accounting Overview"
+msgstr "Ikhtisar Akuntansi"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "Add at least one destination account."
+msgstr "Tambahkan minimal satu akun tujuan."
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Allocate"
+msgstr "Alokasikan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_account_bank_statement_line__athera_allocation_date_to
+#: model:ir.model.fields,field_description:athera_accounting.field_account_move__athera_allocation_date_to
+msgid "Allocated Fiscal Year End"
+msgstr "Akhir Tahun Buku yang Dialokasikan"
+
+#. module: athera_accounting
+#: model:ir.ui.menu,name:athera_accounting.menu_closing_allocation_entries
+msgid "Allocation Entries"
+msgstr "Jurnal Alokasi"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "Allocation of the %(year)s result"
+msgstr "Alokasi laba/rugi %(year)s"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__allocated
+msgid "Already Allocated"
+msgstr "Sudah Dialokasikan"
+
+#. module: athera_accounting
+#: model:res.groups,comment:athera_accounting.group_manager
+msgid "Also configuration, lock dates and the year-end allocation."
+msgstr "Ditambah konfigurasi, tanggal kunci, dan alokasi akhir tahun."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid ""
+"An allocation entry for this fiscal year already exists. Cancel it first to "
+"create a new one."
+msgstr "Jurnal alokasi untuk tahun buku ini sudah ada. Batalkan dulu untuk membuat yang baru."
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/models/overview.py:0
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_filter
+msgid "Anomalies"
+msgstr "Anomali"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__anomaly_count
+msgid "Anomaly Count"
+msgstr "Jumlah Anomali"
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_overview__hard_lock_date
+msgid ""
+"Any entry up to and including that date will be postponed to a later time, "
+"in accordance with its journal sequence. This lock date is irreversible and "
+"does not allow any exception."
+msgstr "Setiap jurnal sampai dengan tanggal tersebut akan dipindahkan ke tanggal setelahnya, sesuai urutan jurnalnya. Tanggal kunci ini permanen dan tidak memiliki pengecualian."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_overview__fiscalyear_lock_date
+msgid ""
+"Any entry up to and including that date will be postponed to a later time, "
+"in accordance with its journal's sequence."
+msgstr "Setiap jurnal sampai dengan tanggal tersebut akan dipindahkan ke tanggal setelahnya, sesuai urutan jurnalnya."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_overview__tax_lock_date
+msgid ""
+"Any entry with taxes up to and including that date will be postponed to a "
+"later time, in accordance with its journal's sequence. The tax lock date is "
+"automatically set when the tax closing entry is posted."
+msgstr "Setiap jurnal berpajak sampai dengan tanggal tersebut akan dipindahkan ke tanggal setelahnya, sesuai urutan jurnalnya. Tanggal kunci pajak otomatis diisi saat jurnal pajak terkait diposting."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_overview__purchase_lock_date
+msgid ""
+"Any purchase entry prior to and including this date will be postponed to a "
+"later date, in accordance with its journal's sequence."
+msgstr "Setiap jurnal pembelian sampai dengan tanggal ini akan dipindahkan ke tanggal setelahnya, sesuai urutan jurnalnya."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_overview__sale_lock_date
+msgid ""
+"Any sales entry prior to and including this date will be postponed to a "
+"later date, in accordance with its journal's sequence."
+msgstr "Setiap jurnal penjualan sampai dengan tanggal ini akan dipindahkan ke tanggal setelahnya, sesuai urutan jurnalnya."
+
+#. module: athera_accounting
+#: model:ir.module.module,shortdesc:base.module_athera_accounting
+msgid "Athera Accounting"
+msgstr "Athera Akuntansi"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_line_filter
+msgid "Balance Sheet"
+msgstr "Neraca"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_accounting
+#: model:ir.model,name:athera_accounting.model_res_company
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__company_id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__company_id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__company_id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_accounting
+#: model:ir.model,name:athera_accounting.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan"
+
+#. module: athera_accounting
+#: model:ir.ui.menu,name:athera_accounting.menu_configuration
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid "Create Entry"
+msgstr "Buat Jurnal"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_exception_list
+msgid "Created"
+msgstr "Dibuat"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__create_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__create_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__create_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__create_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid ""
+"Creates a draft entry dated on the last day of the fiscal year: the result leaves the current-year\n"
+"                    earnings account and goes to the destination accounts. Post it after review."
+msgstr "Membuat jurnal draf bertanggal hari terakhir tahun buku: laba/rugi keluar dari akun laba tahun berjalan ke akun tujuan. Posting setelah ditinjau."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__currency_id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__currency_id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__current_year_label
+msgid "Current Year Label"
+msgstr "Label Tahun Berjalan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__current_year_result
+msgid "Current Year Result"
+msgstr "Laba/Rugi Tahun Berjalan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_res_company__athera_retained_earnings_account_id
+#: model:ir.model.fields,help:athera_accounting.field_res_config_settings__athera_retained_earnings_account_id
+#: model_terms:ir.ui.view,arch_db:athera_accounting.res_config_settings_view_form
+msgid "Default destination of the year-end earnings allocation."
+msgstr "Tujuan bawaan alokasi laba akhir tahun."
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "Destination amounts must be positive."
+msgstr "Jumlah tujuan harus positif."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__line_ids
+msgid "Destinations"
+msgstr "Tujuan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_accounting.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__draft_count
+msgid "Draft Count"
+msgstr "Jumlah Draf"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/models/overview.py:0
+msgid "Draft Entries"
+msgstr "Jurnal Draf"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Entries"
+msgstr "Jurnal"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/models/overview.py:0
+msgid "Entries to Review"
+msgstr "Jurnal Perlu Ditinjau"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__existing_move_id
+msgid "Existing Move"
+msgstr "Jurnal yang Ada"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__date_to
+msgid "Fiscal Year End"
+msgstr "Akhir Tahun Buku"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__date_from
+msgid "Fiscal Year Start"
+msgstr "Awal Tahun Buku"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__fiscalyear_lock_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__fiscalyear_lock_date
+msgid "Global Lock Date"
+msgstr "Tanggal Kunci Global"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Global:"
+msgstr "Global:"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__hard_lock_changed
+msgid "Hard Lock Changed"
+msgstr "Kunci Permanen Berubah"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__hard_lock_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__hard_lock_date
+msgid "Hard Lock Date"
+msgstr "Tanggal Kunci Permanen"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid "Hard lock"
+msgstr "Kunci permanen"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Hard:"
+msgstr "Permanen:"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__hard_lock_confirmed
+msgid "I understand the hard lock cannot be undone"
+msgstr "Saya paham kunci permanen tidak dapat dibatalkan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_account_move__id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__id
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__id
+#: model:ir.model.fields,field_description:athera_accounting.field_res_company__id
+#: model:ir.model.fields,field_description:athera_accounting.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_accounting
+#: model:ir.ui.menu,name:athera_accounting.menu_invoicing_analysis
+msgid "Invoice Analysis"
+msgstr "Analisis Faktur"
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_lock_wizard__hard_lock_date
+msgid "Irreversible: cannot be removed or moved back, no exceptions."
+msgstr "Permanen: tidak dapat dihapus atau dimundurkan, tanpa pengecualian."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__journal_id
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: athera_accounting
+#: model:ir.model,name:athera_accounting.model_account_move
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: athera_accounting
+#: model:res.groups,comment:athera_accounting.group_user
+msgid "Journal entries, journal items, closing and accounting reports."
+msgstr "Entri jurnal, item jurnal, tutup buku, dan laporan akuntansi."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__name
+msgid "Label"
+msgstr "Keterangan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__write_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__write_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__write_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__write_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__line_total
+msgid "Line Total"
+msgstr "Total Baris"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/lock_wizard.py:0
+#: model:ir.actions.act_window,name:athera_accounting.action_lock_wizard
+#: model:ir.model,name:athera_accounting.model_athera_accounting_lock_wizard
+#: model:ir.ui.menu,name:athera_accounting.menu_closing_lock
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Lock Dates"
+msgstr "Kunci Periode"
+
+#. module: athera_accounting
+#: model:ir.actions.act_window,name:athera_accounting.action_lock_exception
+#: model:ir.ui.menu,name:athera_accounting.menu_closing_lock_exception
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid "Lock Exceptions"
+msgstr "Pengecualian Kunci"
+
+#. module: athera_accounting
+#: model:res.groups,name:athera_accounting.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_accounting
+#: model:ir.module.module,description:base.module_athera_accounting
+msgid ""
+"Moves the accountant's menus out of Invoicing into an Accounting app with "
+"its own groups, adds a lock-date screen, a year-end earnings allocation "
+"wizard and an overview dashboard."
+msgstr "Memindahkan menu akuntan dari Faktur ke aplikasi Akuntansi dengan grup aksesnya sendiri, menambah layar kunci periode, wizard alokasi laba akhir tahun, dan dasbor ikhtisar."
+
+#. module: athera_accounting
+#: model:res.groups.privilege,placeholder:athera_accounting.res_groups_privilege_athera_accounting
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_lock_wizard__fiscalyear_lock_date
+msgid "No entry on or before this date (CE lock exceptions apply)."
+msgstr "Tidak ada jurnal pada atau sebelum tanggal ini (pengecualian kunci berlaku)."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_lock_wizard__tax_lock_date
+msgid "No entry with taxes on or before this date."
+msgstr "Tidak ada jurnal berpajak pada atau sebelum tanggal ini."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_lock_wizard__purchase_lock_date
+msgid "No purchase document on or before this date."
+msgstr "Tidak ada dokumen pembelian pada atau sebelum tanggal ini."
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_athera_accounting_lock_wizard__sale_lock_date
+msgid "No sales document on or before this date."
+msgstr "Tidak ada dokumen penjualan pada atau sebelum tanggal ini."
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "Nothing to allocate for this fiscal year."
+msgstr "Tidak ada yang perlu dialokasikan untuk tahun buku ini."
+
+#. module: athera_accounting
+#: model:ir.model.constraint,message:athera_accounting.constraint_athera_accounting_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid "Open it"
+msgstr "Buka"
+
+#. module: athera_accounting
+#: model:ir.actions.server,name:athera_accounting.action_overview
+#: model:ir.ui.menu,name:athera_accounting.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__prior_year_label
+msgid "Prior Year Label"
+msgstr "Label Tahun Lalu"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__prior_year_unallocated
+msgid "Prior Year Unallocated"
+msgstr "Laba Tahun Lalu Belum Dialokasikan"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_line_filter
+msgid "Profit and Loss"
+msgstr "Laba Rugi"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/models/overview.py:0
+msgid "Profit and Loss Items %s"
+msgstr "Item Laba Rugi %s"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__purchase_lock_date
+msgid "Purchase Lock Date"
+msgstr "Tanggal Kunci Pembelian"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__purchase_lock_date
+msgid "Purchase Lock date"
+msgstr "Tanggal Kunci Pembelian"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Purchase:"
+msgstr "Pembelian:"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Result"
+msgstr "Laba/Rugi"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__result
+msgid "Result of the Year"
+msgstr "Laba/Rugi Tahun Ini"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.res_config_settings_view_form
+msgid "Retained Earnings"
+msgstr "Laba Ditahan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_res_company__athera_retained_earnings_account_id
+#: model:ir.model.fields,field_description:athera_accounting.field_res_config_settings__athera_retained_earnings_account_id
+msgid "Retained Earnings Account"
+msgstr "Akun Laba Ditahan"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_filter
+msgid "Review Status"
+msgstr "Status Tinjauan"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__sale_lock_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__sale_lock_date
+msgid "Sales Lock Date"
+msgstr "Tanggal Kunci Penjualan"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Sales:"
+msgstr "Penjualan:"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid "Save"
+msgstr "Simpan"
+
+#. module: athera_accounting
+#: model:ir.ui.menu,name:athera_accounting.menu_closing_secure
+msgid "Secure Entries"
+msgstr "Amankan Jurnal"
+
+#. module: athera_accounting
+#: model:ir.module.module,summary:base.module_athera_accounting
+msgid ""
+"Separate Accounting app for Odoo Community: entries, closing, lock dates, "
+"year-end allocation"
+msgstr "Aplikasi Akuntansi terpisah untuk Odoo Community: jurnal, tutup buku, kunci periode, alokasi akhir tahun"
+
+#. module: athera_accounting
+#: model:ir.model.fields,help:athera_accounting.field_account_bank_statement_line__athera_allocation_date_to
+#: model:ir.model.fields,help:athera_accounting.field_account_move__athera_allocation_date_to
+msgid ""
+"Set on the year-end earnings allocation entry: last day of the fiscal year "
+"it allocates."
+msgstr "Diisi pada jurnal alokasi laba akhir tahun: hari terakhir tahun buku yang dialokasikan."
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_lock_wizard_form
+msgid "Soft locks"
+msgstr "Kunci biasa"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_lock_wizard__tax_lock_date
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__tax_lock_date
+msgid "Tax Return Lock Date"
+msgstr "Tanggal Kunci SPT/Pajak"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Tax:"
+msgstr "Pajak:"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "The destinations total %(total)s but %(amount)s must be allocated."
+msgstr "Total tujuan %(total)s, padahal yang harus dialokasikan %(amount)s."
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+msgid "The fiscal year start must be before its end."
+msgstr "Awal tahun buku harus sebelum akhirnya."
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid "This fiscal year already has an allocation entry."
+msgstr "Tahun buku ini sudah punya jurnal alokasi."
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/lock_wizard.py:0
+msgid ""
+"Tick the confirmation: a hard lock date cannot be removed or moved back."
+msgstr "Centang konfirmasi: tanggal kunci permanen tidak dapat dihapus atau dimundurkan."
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard__to_allocate
+msgid "To Allocate"
+msgstr "Akan Dialokasikan"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_filter
+msgid "To Review"
+msgstr "Perlu Ditinjau"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_overview__to_review_count
+msgid "To Review Count"
+msgstr "Jumlah Perlu Ditinjau"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "Unallocated"
+msgstr "Belum dialokasikan"
+
+#. module: athera_accounting
+#: model:res.groups,name:athera_accounting.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_accounting
+#: model:ir.model.fields,field_description:athera_accounting.field_athera_accounting_allocation_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: athera_accounting
+#: model:ir.actions.act_window,name:athera_accounting.action_allocation_wizard
+#: model:ir.ui.menu,name:athera_accounting.menu_closing_allocation
+msgid "Year-end Allocation"
+msgstr "Alokasi Akhir Tahun"
+
+#. module: athera_accounting
+#: model:ir.actions.act_window,name:athera_accounting.action_allocation_entries
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_account_move_filter
+msgid "Year-end Allocations"
+msgstr "Alokasi Akhir Tahun"
+
+#. module: athera_accounting
+#. odoo-python
+#: code:addons/athera_accounting/wizard/allocation_wizard.py:0
+#: model:ir.model,name:athera_accounting.model_athera_accounting_allocation_wizard
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_allocation_wizard_form
+msgid "Year-end Earnings Allocation"
+msgstr "Alokasi Laba Akhir Tahun"
+
+#. module: athera_accounting
+#: model:ir.model,name:athera_accounting.model_athera_accounting_allocation_wizard_line
+msgid "Year-end Earnings Allocation Destination"
+msgstr "Tujuan Alokasi Laba Akhir Tahun"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "anomalies"
+msgstr "anomali"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "draft"
+msgstr "draf"
+
+#. module: athera_accounting
+#: model_terms:ir.ui.view,arch_db:athera_accounting.view_overview_kanban
+msgid "to review"
+msgstr "perlu ditinjau"

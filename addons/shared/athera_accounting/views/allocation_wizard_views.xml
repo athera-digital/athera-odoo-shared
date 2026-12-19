@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_allocation_wizard_form" model="ir.ui.view">
+        <field name="name">athera.accounting.allocation.wizard.form</field>
+        <field name="model">athera.accounting.allocation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Year-end Earnings Allocation">
+                <field name="currency_id" invisible="1"/>
+                <field name="existing_move_id" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="not existing_move_id">
+                    This fiscal year already has an allocation entry.
+                    <button name="action_open_existing" type="object" string="Open it" class="btn-link p-0"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="journal_id"/>
+                    </group>
+                    <group>
+                        <field name="result"/>
+                        <field name="allocated"/>
+                        <field name="to_allocate"/>
+                        <field name="line_total"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="account_id"/>
+                        <field name="name"/>
+                        <field name="amount" sum="Total"/>
+                    </list>
+                </field>
+                <p class="text-muted">
+                    Creates a draft entry dated on the last day of the fiscal year: the result leaves the current-year
+                    earnings account and goes to the destination accounts. Post it after review.
+                </p>
+                <footer>
+                    <button name="action_create_entry" type="object" string="Create Entry" class="btn-primary"
+                            invisible="existing_move_id" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_allocation_wizard" model="ir.actions.act_window">
+        <field name="name">Year-end Allocation</field>
+        <field name="res_model">athera.accounting.allocation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

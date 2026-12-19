@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.athera.accounting</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='accounting_reports']" position="inside">
+                <setting id="athera_retained_earnings" string="Retained Earnings"
+                         help="Default destination of the year-end earnings allocation."
+                         groups="athera_accounting.group_manager">
+                    <field name="athera_retained_earnings_account_id"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

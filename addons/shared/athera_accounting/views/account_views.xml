@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Journal entries: review filters and group-bys missing in CE -->
+    <record id="view_account_move_filter" model="ir.ui.view">
+        <field name="name">account.move.search.athera.accounting</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_move_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='no_auto_post']" position="after">
+                <separator/>
+                <filter name="athera_to_review" string="To Review" domain="[('review_state', '=', 'todo')]"/>
+                <filter name="athera_anomaly" string="Anomalies" domain="[('review_state', '=', 'anomaly')]"/>
+                <filter name="athera_allocation" string="Year-end Allocations" domain="[('athera_allocation_date_to', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='status']" position="after">
+                <filter name="athera_group_review" string="Review Status" context="{'group_by': 'review_state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Journal items: statement-side filters and group-bys missing in CE -->
+    <record id="view_account_move_line_filter" model="ir.ui.view">
+        <field name="name">account.move.line.search.athera.accounting</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='not_secured']" position="after">
+                <separator/>
+                <filter name="athera_profit_loss" string="Profit and Loss"
+                        domain="[('account_id.internal_group', 'in', ('income', 'expense'))]"/>
+                <filter name="athera_balance_sheet" string="Balance Sheet"
+                        domain="[('account_id.internal_group', 'in', ('asset', 'liability', 'equity'))]"/>
+            </xpath>
+            <xpath expr="//filter[@name='groupby_date']" position="after">
+                <filter name="athera_group_account_type" string="Account Type" context="{'group_by': 'account_type'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Journal entry form: show which fiscal year an allocation entry closes -->
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.athera.accounting</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref'][@invisible=&quot;move_type != 'entry'&quot;]" position="after">
+                <field name="athera_allocation_date_to" invisible="not athera_allocation_date_to"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_allocation_entries" model="ir.actions.act_window">
+        <field name="name">Year-end Allocations</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain">[('athera_allocation_date_to', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_accounting_overview_user,athera.accounting.overview,athera.accounting.overview,group_user,r,
+access_athera_accounting_lock_wizard_manager,athera.accounting.lock.wizard,athera.accounting.lock.wizard,group_manager,crud,
+access_athera_accounting_allocation_wizard_manager,athera.accounting.allocation.wizard,athera.accounting.allocation.wizard,group_manager,crud,
+access_athera_accounting_allocation_wizard_line_manager,athera.accounting.allocation.wizard.line,athera.accounting.allocation.wizard.line,group_manager,crud,
+athera_accounting_overview_comp_rule,Accounting overview multi-company,athera.accounting.overview,,crud,"[('company_id', 'in', company_ids)]"
