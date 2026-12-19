@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="stage_new" model="athera.helpdesk.stage">
+            <field name="name">New</field>
+            <field name="sequence">1</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="stage_in_progress" model="athera.helpdesk.stage">
+            <field name="name">In Progress</field>
+            <field name="sequence">10</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="stage_waiting" model="athera.helpdesk.stage">
+            <field name="name">Waiting for Customer</field>
+            <field name="sequence">20</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="stage_solved" model="athera.helpdesk.stage">
+            <field name="name">Solved</field>
+            <field name="sequence">30</field>
+            <field name="is_default" eval="True"/>
+            <field name="fold" eval="True"/>
+            <field name="rating_template_id" ref="athera_helpdesk.mail_template_rating_request"/>
+        </record>
+        <record id="stage_cancelled" model="athera.helpdesk.stage">
+            <field name="name">Cancelled</field>
+            <field name="sequence">40</field>
+            <field name="is_default" eval="True"/>
+            <field name="fold" eval="True"/>
+        </record>
+
+        <record id="team_support" model="athera.helpdesk.team">
+            <field name="name">Customer Support</field>
+            <field name="stage_ids" eval="[(6, 0, [ref('stage_new'), ref('stage_in_progress'), ref('stage_waiting'), ref('stage_solved'), ref('stage_cancelled')])]"/>
+        </record>
+    </data>
+
+    <record id="ir_cron_sla_deadlines" model="ir.cron">
+        <field name="name">Helpdesk: missed SLA deadlines</field>
+        <field name="model_id" ref="model_athera_helpdesk_sla_status"/>
+        <field name="code">model._cron_check_deadlines()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <record id="ir_cron_auto_close" model="ir.cron">
+        <field name="name">Helpdesk: close inactive tickets</field>
+        <field name="model_id" ref="model_athera_helpdesk_team"/>
+        <field name="code">model._cron_auto_close()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="portal_tickets" model="portal.entry">
+        <field name="name">Tickets</field>
+        <field name="description">Follow your support requests</field>
+        <field name="url">/my/tickets</field>
+        <field name="image" type="bytes" file="web/static/img/folder.svg"/>
+        <field name="placeholder_count">athera_ticket_count</field>
+        <field name="category">service_category</field>
+        <field name="sequence" eval="110"/>
+    </record>
+</odoo>

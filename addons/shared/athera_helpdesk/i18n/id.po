@@ -1,0 +1,1701 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_helpdesk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 21:00+0000\n"
+"PO-Revision-Date: 2026-12-19 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "% met"
+msgstr "% tercapai"
+
+#. module: athera_helpdesk
+#: model:mail.template,body_html:athera_helpdesk.mail_template_rating_request
+msgid ""
+"<div>\n"
+"    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n"
+"    <t t-set=\"partner\" t-value=\"object._rating_get_partner()\"></t>\n"
+"    <p>Hello <t t-out=\"partner.name or ''\">Customer</t>,</p>\n"
+"    <p>Your ticket <strong t-out=\"object.number or ''\">HD/2026/00001</strong> \"<t t-out=\"object.name or ''\">Subject</t>\" is solved. How satisfied are you?</p>\n"
+"    <table style=\"width:100%;text-align:center;margin:16px 0;\">\n"
+"        <tr>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/5\">Satisfied</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/3\">Okay</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/1\">Dissatisfied</a></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p>Thank you for your feedback.</p>\n"
+"</div>\n"
+"            "
+msgstr "<div>\n    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n    <t t-set=\"partner\" t-value=\"object._rating_get_partner()\"></t>\n    <p>Halo <t t-out=\"partner.name or ''\">Pelanggan</t>,</p>\n    <p>Tiket Anda <strong t-out=\"object.number or ''\">HD/2026/00001</strong> \"<t t-out=\"object.name or ''\">Subjek</t>\" sudah selesai. Seberapa puas Anda?</p>\n    <table style=\"width:100%;text-align:center;margin:16px 0;\">\n        <tr>\n            <td><a t-attf-href=\"/rate/{{ access_token }}/5\">Puas</a></td>\n            <td><a t-attf-href=\"/rate/{{ access_token }}/3\">Biasa</a></td>\n            <td><a t-attf-href=\"/rate/{{ access_token }}/1\">Tidak puas</a></td>\n        </tr>\n    </table>\n    <p>Terima kasih atas masukan Anda.</p>\n</div>\n            "
+
+#. module: athera_helpdesk
+#: model_terms:ir.actions.act_window,help:athera_helpdesk.action_team_dashboard
+msgid "A Helpdesk manager sets up teams under Configuration."
+msgstr "Manajer Helpdesk menyiapkan tim di menu Konfigurasi."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when "
+"creating new records for this alias."
+msgstr "Dictionary Python yang dievaluasi untuk memberi nilai bawaan saat membuat record baru dari alias ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.constraint,message:athera_helpdesk.constraint_athera_helpdesk_sla_status_ticket_sla_unique
+msgid "A policy applies once per ticket."
+msgstr "Satu kebijakan hanya berlaku sekali per tiket."
+
+#. module: athera_helpdesk
+#: model:ir.module.module,description:base.module_athera_helpdesk
+msgid ""
+"A separate Helpdesk app: teams with an e-mail alias, stages, tickets with "
+"priority and tags, SLA policies in working hours (first response or reaching"
+" a stage, excluded stages, public holidays from the working calendar), "
+"balanced assignment, customer portal (see, create, reply, close), ratings on"
+" closing, automatic closing of inactive tickets, an overview and reports."
+msgstr "Aplikasi Helpdesk tersendiri: tim dengan alias e-mail, tahap, tiket dengan prioritas dan label, kebijakan SLA dalam jam kerja (respons pertama atau mencapai tahap, tahap yang dikecualikan, hari libur dari kalender kerja), penugasan merata, portal pelanggan (lihat, buat, balas, tutup), rating saat ditutup, penutupan otomatis tiket tidak aktif, ikhtisar dan laporan."
+
+#. module: athera_helpdesk
+#: model:ir.model.constraint,message:athera_helpdesk.constraint_athera_helpdesk_tag_name_unique
+msgid "A tag with this name already exists."
+msgstr "Label dengan nama ini sudah ada."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__access_warning
+msgid "Access warning"
+msgstr "Peringatan akses"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__active
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__active
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__active
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__active
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Alias"
+msgstr "Alias"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_domain_id
+msgid "Alias Domain"
+msgstr "Domain Alias"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_domain
+msgid "Alias Domain Name"
+msgstr "Nama Domain Alias"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_name
+msgid "Alias Name"
+msgstr "Nama Alias"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/controllers/portal.py:0
+msgid "All"
+msgstr "Semua"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_ticket_all
+#: model:ir.ui.menu,name:athera_helpdesk.menu_all_tickets
+msgid "All Tickets"
+msgstr "Semua Tiket"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_team__visibility__internal
+msgid "All internal users"
+msgstr "Semua pengguna internal"
+
+#. module: athera_helpdesk
+#: model:res.groups,comment:athera_helpdesk.group_manager
+msgid ""
+"Also see every team's tickets and configure teams, stages, tags and SLA "
+"policies."
+msgstr "Juga melihat tiket semua tim dan mengatur tim, tahap, label, dan kebijakan SLA."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__tag_ids
+msgid "Any of these tags. Empty: every ticket."
+msgstr "Salah satu label ini. Kosong: semua tiket."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+msgid "Applies To"
+msgstr "Berlaku Untuk"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__priority
+msgid "Applies to tickets with this priority or higher."
+msgstr "Berlaku untuk tiket dengan prioritas ini atau lebih tinggi."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_search
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Assign to Me"
+msgstr "Ambil"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__date_assign
+msgid "Assigned On"
+msgstr "Ditugaskan Pada"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__user_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Assigned To"
+msgstr "Ditugaskan Ke"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__user_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Assignee"
+msgstr "Penanggung Jawab"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__assign_method
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Assignment"
+msgstr "Penugasan"
+
+#. module: athera_helpdesk
+#: model:ir.module.module,shortdesc:base.module_athera_helpdesk
+msgid "Athera Helpdesk"
+msgstr "Athera Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__auto_close
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Automatic Closing"
+msgstr "Penutupan Otomatis"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__rating_avg
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_avg
+msgid "Average Rating"
+msgstr "Rata-rata Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__avg_close
+msgid "Average Working Hours to Close"
+msgstr "Rata-rata Jam Kerja sampai Ditutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__avg_first_response
+msgid "Average Working Hours to First Response"
+msgstr "Rata-rata Jam Kerja sampai Respons Pertama"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__kanban_state__blocked
+msgid "Blocked"
+msgstr "Terhambat"
+
+#. module: athera_helpdesk
+#: model:ir.actions.server,name:athera_helpdesk.action_overview_company
+#: model:ir.ui.menu,name:athera_helpdesk.menu_overview_company
+msgid "By Company"
+msgstr "Per Perusahaan"
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.stage,name:athera_helpdesk.stage_cancelled
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Close"
+msgstr "Tutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__auto_close_days
+msgid "Close After (Days)"
+msgstr "Tutup Setelah (Hari)"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__auto_close_stage_ids
+msgid "Close From Stages"
+msgstr "Tutup dari Tahap"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+msgid "Close Ticket"
+msgstr "Tutup Tiket"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/controllers/portal.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__is_closed
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Closed"
+msgstr "Ditutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__date_closed
+msgid "Closed On"
+msgstr "Ditutup Pada"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__fold
+msgid "Closed Stage"
+msgstr "Tahap Tutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__closed_month
+msgid "Closed This Month"
+msgstr "Ditutup Bulan Ini"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "Closed automatically after %(days)s days without activity."
+msgstr "Ditutup otomatis setelah %(days)s hari tanpa aktivitas."
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+msgid "Closed by the customer."
+msgstr "Ditutup oleh pelanggan."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_stage__rating_template_id
+msgid ""
+"Closed stages of teams with ratings: sent to the customer when a ticket "
+"enters this stage."
+msgstr "Tahap tutup pada tim yang memakai rating: dikirim ke pelanggan saat tiket masuk ke tahap ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__color
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__color
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__color
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__color
+msgid "Color"
+msgstr "Warna"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "Entitas Komersial"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__company_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__company_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__company_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__company_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_helpdesk
+#: model:ir.ui.menu,name:athera_helpdesk.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_list
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Created On"
+msgstr "Dibuat Pada"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__create_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__create_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Created: Month"
+msgstr "Dibuat: Bulan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__email_from
+msgid "Customer E-mail"
+msgstr "E-mail Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__partner_phone
+msgid "Customer Phone"
+msgstr "Telepon Pelanggan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Customer Portal"
+msgstr "Portal Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__access_url
+msgid "Customer Portal URL"
+msgstr "URL Portal Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_rating
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__use_rating
+#: model:ir.ui.menu,name:athera_helpdesk.menu_rating
+msgid "Customer Ratings"
+msgstr "Rating Pelanggan"
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.team,name:athera_helpdesk.team_support
+msgid "Customer Support"
+msgstr "Dukungan Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__partner_category_ids
+msgid "Customer Tags"
+msgstr "Label Pelanggan"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__partner_ticket_count
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Customer's Tickets"
+msgstr "Tiket Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__partner_ids
+msgid "Customers"
+msgstr "Pelanggan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__portal_close
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__portal_close
+msgid "Customers May Close"
+msgstr "Pelanggan Boleh Menutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__portal_close
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__portal_close
+msgid "Customers can close their tickets."
+msgstr "Pelanggan dapat menutup tiket mereka."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__use_portal
+msgid "Customers can create tickets here."
+msgstr "Pelanggan dapat membuat tiket di sini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__deadline
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Deadline"
+msgstr "Tenggat"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_defaults
+msgid "Default Values"
+msgstr "Nilai Bawaan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__is_default
+msgid "Default for New Teams"
+msgstr "Bawaan untuk Tim Baru"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__description
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__description
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__description
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__description
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Description"
+msgstr "Deskripsi"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "E-mail"
+msgstr "E-mail"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__template_id
+msgid "E-mail on Entering"
+msgstr "E-mail saat Masuk"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__sla_deadline
+msgid "Earliest open SLA deadline."
+msgstr "Tenggat SLA terbuka yang paling awal."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__alias_email
+msgid "Email Alias"
+msgstr "Alias E-mail"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr "Domain e-mail, mis. 'example.com' pada 'odoo@example.com'"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__member_ids
+msgid "Empty: every Helpdesk user."
+msgstr "Kosong: semua pengguna Helpdesk."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__calendar_id
+msgid ""
+"Empty: the team's working hours. Use a 24-hour calendar for round-the-clock "
+"policies."
+msgstr "Kosong: jam kerja tim. Pakai kalender 24 jam untuk kebijakan sepanjang waktu."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_team__assign_method__balanced
+msgid "Equal open tickets"
+msgstr "Merata tiket terbuka"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__assign_method
+msgid ""
+"Equal open tickets: a new ticket goes to the member with the fewest open "
+"tickets in this team."
+msgstr "Merata tiket terbuka: tiket baru diberikan ke anggota dengan tiket terbuka paling sedikit di tim ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__exclude_stage_ids
+msgid "Excluded Stages"
+msgstr "Tahap Dikecualikan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla_status__status__failed
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Failed"
+msgstr "Gagal"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__date_first_response
+msgid "First Response"
+msgstr "Respons Pertama"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__target__first_response
+msgid "First response"
+msgstr "Respons pertama"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__target
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla_status__target
+msgid ""
+"First response: an internal user sends the customer a message (not a note)."
+msgstr "Respons pertama: pengguna internal mengirim pesan ke pelanggan (bukan catatan)."
+
+#. module: athera_helpdesk
+#: model:portal.entry,description:athera_helpdesk.portal_tickets
+msgid "Follow your support requests"
+msgstr "Pantau permintaan dukungan Anda"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Partner)"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla_status__hours_to_reach
+msgid "From ticket creation."
+msgstr "Sejak tiket dibuat."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__leader_id
+msgid "Gets the SLA alert when a ticket without assignee misses its deadline."
+msgstr "Menerima peringatan SLA saat tiket tanpa penanggung jawab melewati tenggat."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_helpdesk
+#: model:ir.ui.menu,name:athera_helpdesk.menu_root
+msgid "Helpdesk"
+msgstr "Helpdesk"
+
+#. module: athera_helpdesk
+#: model:res.groups.privilege,name:athera_helpdesk.res_groups_privilege_athera_helpdesk
+msgid "Helpdesk App"
+msgstr "Aplikasi Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_overview
+msgid "Helpdesk Overview"
+msgstr "Ikhtisar Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_sla
+msgid "Helpdesk SLA Policy"
+msgstr "Kebijakan SLA Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_sla_status
+msgid "Helpdesk SLA Status"
+msgstr "Status SLA Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_stage
+msgid "Helpdesk Stage"
+msgstr "Tahap Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_tag
+msgid "Helpdesk Tag"
+msgstr "Label Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_team
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Helpdesk Team"
+msgstr "Tim Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_team
+#: model:ir.ui.menu,name:athera_helpdesk.menu_team
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_list
+msgid "Helpdesk Teams"
+msgstr "Tim Helpdesk"
+
+#. module: athera_helpdesk
+#: model:ir.model,name:athera_helpdesk.model_athera_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Tiket Helpdesk"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/overview.py:0
+msgid "Helpdesk by Company"
+msgstr "Helpdesk per Perusahaan"
+
+#. module: athera_helpdesk
+#: model:mail.template,name:athera_helpdesk.mail_template_rating_request
+msgid "Helpdesk: Ticket Rating Request"
+msgstr "Helpdesk: Permintaan Rating Tiket"
+
+#. module: athera_helpdesk
+#: model:ir.actions.server,name:athera_helpdesk.ir_cron_auto_close_ir_actions_server
+msgid "Helpdesk: close inactive tickets"
+msgstr "Helpdesk: tutup tiket tidak aktif"
+
+#. module: athera_helpdesk
+#: model:ir.actions.server,name:athera_helpdesk.ir_cron_sla_deadlines_ir_actions_server
+msgid "Helpdesk: missed SLA deadlines"
+msgstr "Helpdesk: tenggat SLA terlewat"
+
+#. module: athera_helpdesk
+#: model:res.groups,comment:athera_helpdesk.group_user
+msgid "Helpdesk: work on tickets of the teams they can see."
+msgstr "Helpdesk: mengerjakan tiket dari tim yang dapat mereka lihat."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__priority__2
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__priority__2
+msgid "High"
+msgstr "Tinggi"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__message_has_error
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan gagal terkirim."
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.stage,name:athera_helpdesk.stage_in_progress
+msgid "In Progress"
+msgstr "Dikerjakan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__kanban_state__normal
+msgid "In progress"
+msgstr "Dikerjakan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_is_follower
+msgid "Is Follower"
+msgstr "Pengikut"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__kanban_state
+msgid "Kanban State"
+msgstr "Status Kanban"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__rating_avg
+msgid "Last 30 days, 1–5."
+msgstr "30 hari terakhir, 1–5."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__date_last_activity
+msgid "Last Activity"
+msgstr "Aktivitas Terakhir"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__date_last_stage_update
+msgid "Last Stage Update"
+msgstr "Perubahan Tahap Terakhir"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__write_uid
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diubah oleh"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__write_date
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diubah pada"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__date_last_activity
+msgid "Last message or stage change (automatic closing)."
+msgstr "Pesan atau perubahan tahap terakhir (untuk penutupan otomatis)."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__priority__0
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__priority__0
+msgid "Low"
+msgstr "Rendah"
+
+#. module: athera_helpdesk
+#: model:res.groups,name:athera_helpdesk.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_team__assign_method__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols, mis. checklist"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__priority__1
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__priority__1
+msgid "Medium"
+msgstr "Sedang"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__member_ids
+msgid "Members"
+msgstr "Anggota"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_ids
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__priority
+msgid "Minimum Priority"
+msgstr "Prioritas Minimal"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+#: model:ir.actions.act_window,name:athera_helpdesk.action_ticket_my
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__my_count
+#: model:ir.ui.menu,name:athera_helpdesk.menu_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "My Tickets"
+msgstr "Tiket Saya"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_tag__name
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.stage,name:athera_helpdesk.stage_new
+msgid "New"
+msgstr "Baru"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+msgid "New Ticket"
+msgstr "Tiket Baru"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_stage__is_default
+msgid "New teams get this stage."
+msgstr "Tim baru mendapat tahap ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_helpdesk
+#: model:res.groups.privilege,placeholder:athera_helpdesk.res_groups_privilege_athera_helpdesk
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+msgid "No Subject"
+msgstr "Tanpa Subjek"
+
+#. module: athera_helpdesk
+#: model_terms:ir.actions.act_window,help:athera_helpdesk.action_team_dashboard
+msgid "No helpdesk team yet"
+msgstr "Belum ada tim helpdesk"
+
+#. module: athera_helpdesk
+#: model_terms:ir.actions.act_window,help:athera_helpdesk.action_ticket_all
+msgid "No tickets yet"
+msgstr "Belum ada tiket"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+msgid "Notes"
+msgstr "Catatan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang perlu ditindaklanjuti"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: athera_helpdesk
+#: model:ir.model.constraint,message:athera_helpdesk.constraint_athera_helpdesk_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla_status__status__ongoing
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Ongoing"
+msgstr "Berjalan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__auto_close_stage_ids
+msgid ""
+"Only tickets in these stages are closed automatically. Empty: every open "
+"stage."
+msgstr "Hanya tiket di tahap ini yang ditutup otomatis. Kosong: semua tahap terbuka."
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/controllers/portal.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__open_count
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__open_count
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Open"
+msgstr "Terbuka"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Open Tickets"
+msgstr "Tiket Terbuka"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__use_portal
+msgid "Open on Portal"
+msgstr "Terbuka di Portal"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_team_dashboard
+#: model:ir.ui.menu,name:athera_helpdesk.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__date_paused
+msgid "Paused Since"
+msgstr "Dijeda Sejak"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Performance"
+msgstr "Kinerja"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Policy"
+msgstr "Kebijakan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__access_url
+msgid "Portal Access URL"
+msgstr "URL Akses Portal"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__priority
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Priority"
+msgstr "Prioritas"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Rating"
+msgstr "Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_avg_text
+msgid "Rating Avg Text"
+msgstr "Teks Rata-rata Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_last_feedback
+msgid "Rating Last Feedback"
+msgstr "Masukan Rating Terakhir"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_last_image
+msgid "Rating Last Image"
+msgstr "Gambar Rating Terakhir"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_last_value
+msgid "Rating Last Value"
+msgstr "Nilai Rating Terakhir"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__rating_template_id
+msgid "Rating Request"
+msgstr "Permintaan Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_percentage_satisfaction
+msgid "Rating Satisfaction"
+msgstr "Kepuasan Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_last_text
+msgid "Rating Text"
+msgstr "Teks Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_count
+msgid "Rating count"
+msgstr "Jumlah rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__rating_ids
+msgid "Ratings"
+msgstr "Rating"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__target__stage
+msgid "Reach stage"
+msgstr "Mencapai tahap"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla_status__status__reached
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Reached"
+msgstr "Tercapai"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__date_reached
+msgid "Reached On"
+msgstr "Tercapai Pada"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__stage_id
+msgid "Reached when the ticket gets to this stage or a later one."
+msgstr "Tercapai saat tiket sampai di tahap ini atau tahap sesudahnya."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__kanban_state__done
+msgid "Ready"
+msgstr "Siap"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+msgid "Ref."
+msgstr "Ref."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__number
+msgid "Reference"
+msgstr "Referensi"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Reopen"
+msgstr "Buka Lagi"
+
+#. module: athera_helpdesk
+#: model:ir.ui.menu,name:athera_helpdesk.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__sla_status_ids
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_kanban
+msgid "SLA"
+msgstr "SLA"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/sla.py:0
+msgid "SLA %(name)s needs a target stage."
+msgstr "SLA %(name)s memerlukan tahap target."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__sla_deadline
+msgid "SLA Deadline"
+msgstr "Tenggat SLA"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "SLA Deadline: Day"
+msgstr "Tenggat SLA: Hari"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "SLA Deadline: Week"
+msgstr "Tenggat SLA: Minggu"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_calendar
+msgid "SLA Deadlines"
+msgstr "Tenggat SLA"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__sla_failed_count
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__sla_failed
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "SLA Failed"
+msgstr "SLA Gagal"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__sla_reached
+msgid "SLA Met"
+msgstr "SLA Tercapai"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_overview__sla_success_rate
+msgid "SLA Met This Month (%)"
+msgstr "SLA Tercapai Bulan Ini (%)"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "SLA Ongoing"
+msgstr "SLA Berjalan"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+#: model:ir.actions.act_window,name:athera_helpdesk.action_sla
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__sla_ids
+#: model:ir.ui.menu,name:athera_helpdesk.menu_sla
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_list
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "SLA Policies"
+msgstr "Kebijakan SLA"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__sla_count
+msgid "SLA Policies Count"
+msgstr "Jumlah Kebijakan SLA"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__sla_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+msgid "SLA Policy"
+msgstr "Kebijakan SLA"
+
+#. module: athera_helpdesk
+#: model:ir.ui.menu,name:athera_helpdesk.menu_sla_status
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_list
+msgid "SLA Status"
+msgstr "Status SLA"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_sla_status
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_graph
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_pivot
+msgid "SLA Status Analysis"
+msgstr "Analisis Status SLA"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "SLA This Month"
+msgstr "SLA Bulan Ini"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__calendar_id
+msgid ""
+"SLA deadlines count these working hours and the calendar's public holidays."
+msgstr "Tenggat SLA dihitung dengan jam kerja ini dan hari libur pada kalender."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_kanban
+msgid "SLA failed"
+msgstr "SLA gagal"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_kanban
+msgid "SLA met"
+msgstr "SLA tercapai"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/sla.py:0
+msgid "SLA missed: %(policy)s"
+msgstr "SLA terlewat: %(policy)s"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__access_token
+msgid "Security Token"
+msgstr "Token Keamanan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+msgid "Send"
+msgstr "Kirim"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_stage__template_id
+msgid "Sent to the customer when a ticket enters this stage."
+msgstr "Dikirim ke pelanggan saat tiket masuk ke tahap ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__sequence
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__sequence
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__description
+msgid "Shown on the customer portal form."
+msgstr "Ditampilkan pada formulir portal pelanggan."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Shown to customers on the portal"
+msgstr "Ditampilkan ke pelanggan di portal"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__sla_count
+msgid "Sla Count"
+msgstr "Jumlah SLA"
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.stage,name:athera_helpdesk.stage_solved
+msgid "Solved"
+msgstr "Selesai"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__stage_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_stage_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Stage"
+msgstr "Tahap"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_stage
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__stage_ids
+#: model:ir.ui.menu,name:athera_helpdesk.menu_stage
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_stage_list
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "Stages"
+msgstr "Tahap"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__status
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Status berdasarkan aktivitas\nTerlambat: tanggal jatuh tempo sudah lewat\nHari ini: aktivitas jatuh hari ini\nDirencanakan: aktivitas mendatang."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__name
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+msgid "Subject"
+msgstr "Subjek"
+
+#. module: athera_helpdesk
+#: model:ir.module.module,summary:base.module_athera_helpdesk
+msgid ""
+"Support tickets per team with SLA in working hours, e-mail alias, customer "
+"portal and ratings"
+msgstr "Tiket dukungan per tim dengan SLA dalam jam kerja, alias e-mail, portal pelanggan dan rating"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_tag
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__tag_ids
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__tag_ids
+#: model:ir.ui.menu,name:athera_helpdesk.menu_tag
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_tag_list
+msgid "Tags"
+msgstr "Label"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__target
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__target
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_search
+msgid "Target"
+msgstr "Target"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__stage_id
+msgid "Target Stage"
+msgstr "Tahap Target"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__team_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__team_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__team_id
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_search
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_status_search
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Team"
+msgstr "Tim"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+msgid "Team %(team)s has no closed stage."
+msgstr "Tim %(team)s tidak punya tahap tutup."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__leader_id
+msgid "Team Leader"
+msgstr "Ketua Tim"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_team__visibility__members
+msgid "Team members"
+msgstr "Anggota tim"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__visibility
+msgid ""
+"Team members: only members (and Helpdesk managers) see the team's tickets."
+msgstr "Anggota tim: hanya anggota (dan manajer Helpdesk) yang melihat tiket tim."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+msgid "Team's working hours"
+msgstr "Jam kerja tim"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_stage__team_ids
+msgid "Teams"
+msgstr "Tim"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_stage__team_ids
+msgid "Teams that use this stage."
+msgstr "Tim yang memakai tahap ini."
+
+#. module: athera_helpdesk
+#: model:ir.model.constraint,message:athera_helpdesk.constraint_athera_helpdesk_sla_time_positive
+msgid "The SLA time must be positive."
+msgstr "Waktu SLA harus lebih dari nol."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__partner_category_ids
+msgid ""
+"The customer or its company has one of these tags, e.g. a segment. Empty: "
+"every customer."
+msgstr "Pelanggan atau perusahaannya punya salah satu label ini, mis. segmen. Kosong: semua pelanggan."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_team__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for "
+"<jobs@example.odoo.com>"
+msgstr "Nama alias e-mail, mis. 'jobs' untuk menangkap e-mail ke <jobs@example.odoo.com>"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+msgid "There are no tickets here."
+msgstr "Tidak ada tiket di sini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__partner_ids
+msgid "These contacts or companies (and their contacts). Empty: everyone."
+msgstr "Kontak atau perusahaan ini (beserta kontaknya). Kosong: semua."
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+msgid "This team does not let customers close tickets."
+msgstr "Tim ini tidak mengizinkan pelanggan menutup tiket."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_ticket
+msgid "This ticket cannot be closed from here."
+msgstr "Tiket ini tidak dapat ditutup dari sini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__ticket_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__ticket_ids
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Ticket"
+msgstr "Tiket"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla_status__date_paused
+msgid "Ticket is in an excluded stage."
+msgstr "Tiket berada di tahap yang dikecualikan."
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/res_partner.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_res_partner__athera_ticket_count
+#: model:ir.model.fields,field_description:athera_helpdesk.field_res_users__athera_ticket_count
+#: model:ir.ui.menu,name:athera_helpdesk.menu_tickets
+#: model:portal.entry,name:athera_helpdesk.portal_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_breadcrumbs_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_my_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_partner_form_tickets
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_activity
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_list
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Tickets"
+msgstr "Tiket"
+
+#. module: athera_helpdesk
+#: model:ir.actions.act_window,name:athera_helpdesk.action_ticket_analysis
+#: model:ir.ui.menu,name:athera_helpdesk.menu_analysis
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_graph
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_pivot
+msgid "Tickets Analysis"
+msgstr "Analisis Tiket"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.portal_new_ticket
+msgid "Tickets cannot be created from the portal."
+msgstr "Tiket tidak dapat dibuat dari portal."
+
+#. module: athera_helpdesk
+#: model_terms:ir.actions.act_window,help:athera_helpdesk.action_ticket_all
+msgid ""
+"Tickets come from the team's e-mail alias, the customer portal, or are "
+"created here."
+msgstr "Tiket masuk dari alias e-mail tim, portal pelanggan, atau dibuat di sini."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_stage__fold
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__is_closed
+msgid ""
+"Tickets in this stage are closed; the stage is folded in the kanban view."
+msgstr "Tiket di tahap ini dianggap ditutup; tahap dilipat di tampilan kanban."
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_sla__exclude_stage_ids
+msgid ""
+"Time spent in these stages does not count, e.g. waiting for the customer."
+msgstr "Waktu di tahap ini tidak dihitung, mis. menunggu pelanggan."
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "Timeline"
+msgstr "Linimasa"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,help:athera_helpdesk.field_athera_helpdesk_ticket__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada record."
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__unassigned_count
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Unassigned"
+msgstr "Belum Ditugaskan"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__urgent_count
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_sla__priority__3
+#: model:ir.model.fields.selection,name:athera_helpdesk.selection__athera_helpdesk_ticket__priority__3
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_search
+msgid "Urgent"
+msgstr "Mendesak"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__use_sla
+msgid "Use SLA Policies"
+msgstr "Pakai Kebijakan SLA"
+
+#. module: athera_helpdesk
+#: model:res.groups,name:athera_helpdesk.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__visibility
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#. module: athera_helpdesk
+#: model:athera.helpdesk.stage,name:athera_helpdesk.stage_waiting
+msgid "Waiting for Customer"
+msgstr "Menunggu Pelanggan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "What does the customer need?"
+msgstr "Apa yang dibutuhkan pelanggan?"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_stage_form
+msgid "When does a ticket belong in this stage?"
+msgstr "Kapan tiket berada di tahap ini?"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__time
+msgid "Within (Working Hours)"
+msgstr "Dalam (Jam Kerja)"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla__calendar_id
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_team__calendar_id
+msgid "Working Hours"
+msgstr "Jam Kerja"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "Working Hours (this month)"
+msgstr "Jam Kerja (bulan ini)"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__hours_close
+msgid "Working Hours to Close"
+msgstr "Jam Kerja sampai Ditutup"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_ticket__hours_first_response
+msgid "Working Hours to First Response"
+msgstr "Jam Kerja sampai Respons Pertama"
+
+#. module: athera_helpdesk
+#: model:ir.model.fields,field_description:athera_helpdesk.field_athera_helpdesk_sla_status__hours_to_reach
+msgid "Working Hours to Reach"
+msgstr "Jam Kerja sampai Tercapai"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "closed this month"
+msgstr "ditutup bulan ini"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/res_partner.py:0
+msgid "commercial_partner_id"
+msgstr ""
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_ticket_form
+msgid "e.g. Cannot print invoices"
+msgstr "mis. Tidak bisa mencetak faktur"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "e.g. Customer Support"
+msgstr "mis. Dukungan Pelanggan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_sla_form
+msgid "e.g. UMKM first response 4 hours"
+msgstr "mis. Respons pertama UMKM 4 jam"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "e.g. mycompany.com"
+msgstr "mis. perusahaansaya.com"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/controllers/portal.py:0
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "is_closed"
+msgstr ""
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+msgid "mine"
+msgstr "milik saya"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+msgid "open"
+msgstr "terbuka"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "priority"
+msgstr ""
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "sla_failed"
+msgstr ""
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_form
+msgid "support"
+msgstr "support"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "team_id"
+msgstr ""
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/ticket.py:0
+msgid "ticket_id"
+msgstr ""
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "to close"
+msgstr "sampai ditutup"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_overview_kanban
+msgid "to first response"
+msgstr "sampai respons pertama"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+msgid "unassigned"
+msgstr "belum ditugaskan"
+
+#. module: athera_helpdesk
+#: model_terms:ir.ui.view,arch_db:athera_helpdesk.view_team_kanban
+msgid "urgent"
+msgstr "mendesak"
+
+#. module: athera_helpdesk
+#. odoo-python
+#: code:addons/athera_helpdesk/models/team.py:0
+msgid "user_id"
+msgstr ""
+
+#. module: athera_helpdesk
+#: model:mail.template,subject:athera_helpdesk.mail_template_rating_request
+msgid "{{ object.company_id.name }}: how did we do on {{ object.number }}?"
+msgstr "{{ object.company_id.name }}: bagaimana layanan kami untuk {{ object.number }}?"

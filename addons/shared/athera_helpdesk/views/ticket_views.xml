@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.form</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Ticket">
+                <header>
+                    <button name="action_assign_to_me" type="object" string="Assign to Me" class="btn-primary"
+                            invisible="user_id or is_closed"/>
+                    <button name="action_close" type="object" string="Close" invisible="is_closed"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="not is_closed"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_sla" type="object" class="oe_stat_button" icon="fa-clock-o"
+                                invisible="not sla_count">
+                            <field name="sla_count" widget="statinfo" string="SLA"/>
+                        </button>
+                        <button name="action_open_partner_tickets" type="object" class="oe_stat_button"
+                                icon="fa-life-ring" invisible="not partner_id">
+                            <field name="partner_ticket_count" widget="statinfo" string="Customer's Tickets"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Closed" bg_color="text-bg-success" invisible="not is_closed"/>
+                    <widget name="web_ribbon" title="SLA Failed" bg_color="text-bg-danger"
+                            invisible="is_closed or not sla_failed"/>
+                    <div class="oe_title">
+                        <field name="number" readonly="1" class="text-muted"/>
+                        <h1 class="d-flex">
+                            <field name="priority" widget="priority" class="me-3"/>
+                            <field name="name" placeholder="e.g. Cannot print invoices"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="team_id" options="{'no_create': True}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="kanban_state" widget="state_selection"/>
+                        </group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"/>
+                            <field name="email_from" widget="email"/>
+                            <field name="partner_phone" widget="phone"/>
+                            <field name="sla_deadline" invisible="not sla_deadline"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What does the customer need?"/>
+                        </page>
+                        <page string="SLA" name="sla" invisible="not sla_status_ids">
+                            <field name="sla_status_ids" readonly="1">
+                                <list decoration-success="status == 'reached'" decoration-danger="status == 'failed'">
+                                    <field name="sla_id"/>
+                                    <field name="target"/>
+                                    <field name="deadline"/>
+                                    <field name="date_paused" optional="show"/>
+                                    <field name="date_reached"/>
+                                    <field name="hours_to_reach" optional="show"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'reached'"
+                                           decoration-danger="status == 'failed'" decoration-info="status == 'ongoing'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Timeline" name="timeline">
+                            <group>
+                                <group>
+                                    <field name="create_date" string="Created On"/>
+                                    <field name="date_assign"/>
+                                    <field name="date_first_response"/>
+                                    <field name="date_closed"/>
+                                </group>
+                                <group>
+                                    <field name="hours_first_response" widget="float_time"/>
+                                    <field name="hours_close" widget="float_time"/>
+                                    <field name="date_last_activity"/>
+                                    <field name="rating_last_value" string="Rating" invisible="not rating_last_value"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <field name="is_closed" invisible="1"/>
+                    <field name="sla_failed" invisible="1"/>
+                </sheet>
+                <chatter reload_on_post="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.list</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Tickets" decoration-danger="sla_failed and not is_closed" decoration-muted="is_closed"
+                  sample="1" multi_edit="1">
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="number"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="team_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="sla_deadline" widget="remaining_days" optional="show" invisible="is_closed"/>
+                <field name="create_date" string="Created On" optional="hide"/>
+                <field name="date_closed" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="stage_id" widget="badge"/>
+                <field name="is_closed" column_invisible="1"/>
+                <field name="sla_failed" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.kanban</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" highlight_color="color" sample="1" quick_create="false">
+                <field name="is_closed"/>
+                <field name="sla_failed"/>
+                <field name="sla_reached"/>
+                <progressbar field="kanban_state" colors='{"done": "success", "blocked": "danger", "normal": "200"}'/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="number" class="text-muted small"/>
+                            <field name="partner_id" class="small"/>
+                        </div>
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <div t-if="record.sla_deadline.raw_value and !record.is_closed.raw_value">
+                            <span t-attf-class="badge #{record.sla_failed.raw_value ? 'text-bg-danger' : 'text-bg-warning'}">
+                                SLA <field name="sla_deadline" widget="remaining_days"/>
+                            </span>
+                        </div>
+                        <span t-elif="record.sla_failed.raw_value" class="badge text-bg-danger">SLA failed</span>
+                        <span t-elif="record.sla_reached.raw_value" class="badge text-bg-success">SLA met</span>
+                        <footer>
+                            <field name="priority" widget="priority"/>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <div class="ms-auto d-flex align-items-center gap-1">
+                                <field name="kanban_state" widget="state_selection"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_ticket_calendar" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.calendar</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <calendar string="SLA Deadlines" date_start="sla_deadline" color="team_id" mode="week" quick_create="0">
+                <field name="number"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_ticket_pivot" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.pivot</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Tickets Analysis" sample="1">
+                <field name="team_id" type="row"/>
+                <field name="stage_id" type="col"/>
+                <field name="hours_first_response" type="measure"/>
+                <field name="hours_close" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ticket_graph" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.graph</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <graph string="Tickets Analysis" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="team_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ticket_activity" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.activity</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <activity string="Tickets">
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name"/>
+                        <field name="partner_id" class="text-muted"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">athera.helpdesk.ticket.search</field>
+        <field name="model">athera.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Tickets">
+                <field name="name" string="Ticket" filter_domain="['|', ('name', 'ilike', self), ('number', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="email_from"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="tag_ids"/>
+                <filter name="my" string="My Tickets" domain="[('user_id', '=', uid)]"/>
+                <filter name="unassigned" string="Unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('is_closed', '=', False)]"/>
+                <filter name="closed" string="Closed" domain="[('is_closed', '=', True)]"/>
+                <separator/>
+                <filter name="sla_failed" string="SLA Failed" domain="[('sla_failed', '=', True)]"/>
+                <filter name="sla_ongoing" string="SLA Ongoing" domain="[('sla_deadline', '!=', False)]"/>
+                <filter name="urgent" string="Urgent" domain="[('priority', '=', '3')]"/>
+                <separator/>
+                <filter name="filter_create_date" string="Created On" date="create_date"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_user" string="Assigned To" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_priority" string="Priority" context="{'group_by': 'priority'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'commercial_partner_id'}"/>
+                    <filter name="group_sla_day" string="SLA Deadline: Day" context="{'group_by': 'sla_deadline:day'}"/>
+                    <filter name="group_sla_week" string="SLA Deadline: Week" context="{'group_by': 'sla_deadline:week'}"/>
+                    <filter name="group_month" string="Created: Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ticket_my" model="ir.actions.act_window">
+        <field name="name">My Tickets</field>
+        <field name="res_model">athera.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph,activity</field>
+        <field name="context">{'search_default_my': 1, 'search_default_open': 1}</field>
+    </record>
+
+    <record id="action_ticket_all" model="ir.actions.act_window">
+        <field name="name">All Tickets</field>
+        <field name="res_model">athera.helpdesk.ticket</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No tickets yet</p>
+            <p>Tickets come from the team's e-mail alias, the customer portal, or are created here.</p>
+        </field>
+    </record>
+
+    <record id="action_ticket_analysis" model="ir.actions.act_window">
+        <field name="name">Tickets Analysis</field>
+        <field name="res_model">athera.helpdesk.ticket</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+</odoo>

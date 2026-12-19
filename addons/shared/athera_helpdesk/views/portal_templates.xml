@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs_tickets" name="Portal layout: ticket menu entry" inherit_id="portal.portal_breadcrumbs" priority="45">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'athera_ticket'" t-attf-class="breadcrumb-item #{'active ' if not ticket else ''}">
+                <a t-if="ticket" href="/my/tickets">Tickets</a>
+                <t t-else="">Tickets</t>
+            </li>
+            <li t-if="page_name == 'athera_ticket' and ticket" class="breadcrumb-item active">
+                <t t-out="ticket.number"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_tickets" name="My Tickets">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Tickets"/>
+            <div class="my-3" t-if="can_create">
+                <a href="/my/tickets/new" class="btn btn-primary">New Ticket</a>
+            </div>
+            <p t-if="not tickets" class="alert alert-warning">There are no tickets here.</p>
+            <t t-if="tickets" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Ref.</th>
+                        <th>Subject</th>
+                        <th class="d-none d-md-table-cell">Created On</th>
+                        <th class="text-end">Stage</th>
+                    </tr>
+                </thead>
+                <t t-foreach="tickets" t-as="t">
+                    <tr>
+                        <td><a t-att-href="t.get_portal_url()" t-out="t.number"/></td>
+                        <td><a t-att-href="t.get_portal_url()" t-out="t.name"/></td>
+                        <td class="d-none d-md-table-cell"><span t-field="t.create_date" t-options="{'widget': 'date'}"/></td>
+                        <td class="text-end">
+                            <span t-attf-class="badge rounded-pill #{'text-bg-success' if t.is_closed else 'text-bg-info'}" t-out="t.stage_id.name"/>
+                        </td>
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_ticket" name="Ticket">
+        <t t-call="portal.portal_layout">
+            <div class="row mt-3">
+                <div class="col-12 col-lg-8">
+                    <div t-if="error == 'close'" class="alert alert-danger">This ticket cannot be closed from here.</div>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted" t-out="ticket.number"/>
+                            <h3 t-out="ticket.name"/>
+                        </div>
+                        <span t-attf-class="badge rounded-pill fs-6 #{'text-bg-success' if ticket.is_closed else 'text-bg-info'}" t-out="ticket.stage_id.name"/>
+                    </div>
+                    <dl class="row mt-3">
+                        <dt class="col-sm-4">Team</dt><dd class="col-sm-8" t-out="ticket.team_id.name"/>
+                        <dt class="col-sm-4">Assigned To</dt><dd class="col-sm-8" t-out="ticket.user_id.name or '-'"/>
+                        <dt class="col-sm-4">Created On</dt><dd class="col-sm-8"><span t-field="ticket.create_date"/></dd>
+                    </dl>
+                    <div t-if="ticket.description" class="border rounded p-3 mb-3" t-field="ticket.description"/>
+                    <form t-if="ticket.portal_close and not ticket.is_closed" method="post"
+                          t-attf-action="/my/tickets/#{ticket.id}/close" class="mb-3">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                        <button type="submit" class="btn btn-secondary">Close Ticket</button>
+                    </form>
+                    <h4 class="mt-4">Messages</h4>
+                    <t t-call="portal.message_thread"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_new_ticket" name="New Ticket">
+        <t t-call="portal.portal_layout">
+            <div class="row mt-3">
+                <div class="col-12 col-lg-8">
+                    <h3>New Ticket</h3>
+                    <p t-if="not teams" class="alert alert-warning">Tickets cannot be created from the portal.</p>
+                    <form t-else="" method="post" action="/my/tickets/new">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="team_id">Team</label>
+                            <select id="team_id" name="team_id" t-attf-class="form-select #{'is-invalid' if error.get('team_id') else ''}">
+                                <t t-foreach="teams" t-as="team">
+                                    <option t-att-value="team.id" t-att-selected="str(team.id) == post.get('team_id')" t-out="team.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="name">Subject</label>
+                            <input id="name" name="name" type="text" t-att-value="post.get('name')"
+                                   t-attf-class="form-control #{'is-invalid' if error.get('name') else ''}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="description">Description</label>
+                            <textarea id="description" name="description" rows="6" class="form-control" t-out="post.get('description')"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
