@@ -1,0 +1,901 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_budget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 13:59+0000\n"
+"PO-Revision-Date: 2026-12-19 13:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "%(name)s Rev %(number)s"
+msgstr "%(name)s Rev %(number)s"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_form
+msgid "<span class=\"o_stat_text\">Actual</span>"
+msgstr "<span class=\"o_stat_text\">Realisasi</span>"
+
+#. module: athera_budget
+#: model:ir.model.constraint,message:athera_budget.constraint_athera_budget_line_target_required
+msgid "A budget line needs an account or an analytic account."
+msgstr "Baris anggaran memerlukan akun atau akun analitik."
+
+#. module: athera_budget
+#: model:ir.module.module,description:base.module_athera_budget
+msgid ""
+"A separate Budget app: budgets for a period with lines per GL account and/or"
+" analytic account, a monthly split wizard, actuals from posted journal items"
+" and analytic lines, theoretical amount, variance and overspent lines, "
+"revisions, pivot and graph analysis and an overview per company."
+msgstr "Aplikasi Anggaran tersendiri: anggaran per periode dengan baris per akun buku besar dan/atau akun analitik, wizard pembagian bulanan, realisasi dari item jurnal terposting dan baris analitik, jumlah teoretis, selisih dan baris melebihi anggaran, revisi, analisis pivot dan grafik, serta ikhtisar per perusahaan."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__account_id
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Account"
+msgstr "Akun"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__account_ids
+msgid "Accounts"
+msgstr "Akun"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__achievement
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__achievement
+msgid "Achievement (%)"
+msgstr "Pencapaian (%)"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__actual_amount
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__actual_amount
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_list
+msgid "Actual"
+msgstr "Realisasi"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__actual_year
+msgid "Actual This Fiscal Year"
+msgstr "Realisasi Tahun Buku Ini"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_kanban
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "Actual:"
+msgstr "Realisasi:"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget_line.py:0
+msgid "Actual: %s"
+msgstr "Realisasi: %s"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "Add at least one budget line before approving."
+msgstr "Tambahkan minimal satu baris anggaran sebelum menyetujui."
+
+#. module: athera_budget
+#: model:res.groups,comment:athera_budget.group_manager
+msgid "Also approve, close, revise, cancel and reset budgets."
+msgstr "Juga menyetujui, menutup, merevisi, membatalkan, dan mengembalikan anggaran ke draft."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Analysis"
+msgstr "Analisis"
+
+#. module: athera_budget
+#: model:ir.model,name:athera_budget.model_account_analytic_account
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__analytic_account_id
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Analytic Account"
+msgstr "Akun Analitik"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__analytic_account_ids
+msgid "Analytic Accounts"
+msgstr "Akun Analitik"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Approve"
+msgstr "Setujui"
+
+#. module: athera_budget
+#: model_terms:ir.actions.act_window,help:athera_budget.action_budget_line_window
+msgid ""
+"Approve a budget to compare planned and actual amounts per account, analytic"
+" account and month."
+msgstr "Setujui anggaran untuk membandingkan rencana dan realisasi per akun, akun analitik, dan bulan."
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget__state__open
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__open_count
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Approved Budgets"
+msgstr "Anggaran Disetujui"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Approved or Closed"
+msgstr "Disetujui atau Selesai"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Assumptions behind this budget…"
+msgstr "Asumsi di balik anggaran ini…"
+
+#. module: athera_budget
+#: model:ir.module.module,shortdesc:base.module_athera_budget
+msgid "Athera Budget"
+msgstr "Athera Anggaran"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "Attention"
+msgstr "Perhatian"
+
+#. module: athera_budget
+#: model:ir.model,name:athera_budget.model_athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__budget_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__budget_id
+#: model:ir.ui.menu,name:athera_budget.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_account_analytic_account_form_athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Budget"
+msgstr "Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+#: model:ir.actions.act_window,name:athera_budget.action_budget_line_window
+#: model:ir.actions.server,name:athera_budget.action_budget_line
+#: model:ir.ui.menu,name:athera_budget.menu_budget_line
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_pivot
+msgid "Budget Analysis"
+msgstr "Analisis Anggaran"
+
+#. module: athera_budget
+#: model:res.groups.privilege,name:athera_budget.res_groups_privilege_athera_budget
+msgid "Budget App"
+msgstr "Aplikasi Anggaran"
+
+#. module: athera_budget
+#: model:ir.model,name:athera_budget.model_athera_budget_line
+msgid "Budget Line"
+msgstr "Baris Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/analytic_account.py:0
+#: model:ir.model.fields,field_description:athera_budget.field_account_analytic_account__athera_budget_line_count
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__line_ids
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Budget Lines"
+msgstr "Baris Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/overview.py:0
+#: model:ir.model,name:athera_budget.model_athera_budget_overview
+msgid "Budget Overview"
+msgstr "Ikhtisar Anggaran"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__budget_state
+msgid "Budget Status"
+msgstr "Status Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/overview.py:0
+msgid "Budget This Fiscal Year"
+msgstr "Anggaran Tahun Buku Ini"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget_line.py:0
+msgid "Budget lines can only be changed while the budget is a draft."
+msgstr "Baris anggaran hanya dapat diubah selama anggaran masih draft."
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget_line.py:0
+msgid "Budget lines must lie inside the budget period."
+msgstr "Baris anggaran harus berada di dalam periode anggaran."
+
+#. module: athera_budget
+#: model:ir.actions.server,name:athera_budget.cron_refresh_actual_ir_actions_server
+msgid "Budget: refresh actuals"
+msgstr "Anggaran: perbarui realisasi"
+
+#. module: athera_budget
+#: model:ir.actions.act_window,name:athera_budget.action_budget_window
+#: model:ir.actions.server,name:athera_budget.action_budget
+#: model:ir.ui.menu,name:athera_budget.menu_budget
+#: model:ir.ui.menu,name:athera_budget.menu_budgets
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_graph
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_pivot
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "Budgets"
+msgstr "Anggaran"
+
+#. module: athera_budget
+#: model:ir.module.module,summary:base.module_athera_budget
+msgid ""
+"Budgets per GL account and analytic account, budget vs actual per month, "
+"revisions"
+msgstr "Anggaran per akun buku besar dan akun analitik, anggaran vs realisasi per bulan, revisi"
+
+#. module: athera_budget
+#: model:res.groups,comment:athera_budget.group_user
+msgid "Budgets: read budgets and actuals, prepare draft budgets."
+msgstr "Anggaran: melihat anggaran dan realisasi, menyiapkan draft anggaran."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_generate_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Cancel this budget?"
+msgstr "Batalkan anggaran ini?"
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget__state__cancelled
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/wizard/budget_generate.py:0
+msgid "Choose at least one account or analytic account."
+msgstr "Pilih minimal satu akun atau akun analitik."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Close"
+msgstr "Selesai"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Close this budget? It stays in reports but is no longer tracked."
+msgstr "Tutup anggaran ini? Anggaran tetap ada di laporan tetapi tidak lagi dipantau."
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget__state__done
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Closed"
+msgstr "Selesai"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__company_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__company_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__company_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_generate_form
+msgid "Create Lines"
+msgstr "Buat Baris"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid ""
+"Create a new draft revision of this budget? This budget will be marked as "
+"revised."
+msgstr "Buat revisi draft baru dari anggaran ini? Anggaran ini akan ditandai Direvisi."
+
+#. module: athera_budget
+#: model_terms:ir.actions.act_window,help:athera_budget.action_budget_window
+msgid "Create your first budget"
+msgstr "Buat anggaran pertama Anda"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__create_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__create_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__create_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__create_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__create_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__create_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__currency_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__currency_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__currency_id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_account_analytic_account__display_name
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__display_name
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__display_name
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__display_name
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget__state__draft
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Draft"
+msgstr "Draft"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__draft_count
+msgid "Draft Budgets"
+msgstr "Draft Anggaran"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__date_to
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__date_to
+msgid "End Date"
+msgstr "Tanggal Akhir"
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget_line__line_type__expense
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Expense"
+msgstr "Biaya"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget_line__overspent
+msgid "Expense above plan, or revenue below plan after the period ended."
+msgstr "Biaya di atas rencana, atau pendapatan di bawah rencana setelah periode berakhir."
+
+#. module: athera_budget
+#: model:ir.model,name:athera_budget.model_athera_budget_generate
+msgid "Fill Monthly Budget Lines"
+msgstr "Isi Baris Anggaran Bulanan"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Fill Monthly Lines"
+msgstr "Isi Baris Bulanan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Partner)"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_account_analytic_account__id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__id
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__message_has_error
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, ada pesan yang gagal terkirim."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__write_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__write_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__write_uid
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__write_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__write_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__write_date
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__line_count
+msgid "Line Count"
+msgstr "Jumlah Baris"
+
+#. module: athera_budget
+#: model:res.groups,name:athera_budget.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols mis. checklist"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "My Budgets"
+msgstr "Anggaran Saya"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_budget
+#: model:res.groups.privilege,placeholder:athera_budget.res_groups_privilege_athera_budget
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_budget
+#: model_terms:ir.actions.act_window,help:athera_budget.action_budget_line_window
+msgid "No approved budget yet"
+msgstr "Belum ada anggaran yang disetujui"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__note
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Notes"
+msgstr "Catatan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_generate_form
+msgid ""
+"One line per month of the budget period for each account, each analytic account, or each\n"
+"                    account × analytic account pair. The total is split evenly; the last month takes the rounding rest."
+msgstr "Satu baris per bulan dalam periode anggaran untuk setiap akun, setiap akun analitik, atau setiap\n                    pasangan akun × akun analitik. Total dibagi rata; bulan terakhir mengambil sisa pembulatan."
+
+#. module: athera_budget
+#: model:ir.model.constraint,message:athera_budget.constraint_athera_budget_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "Only a budget manager can do this."
+msgstr "Hanya manajer anggaran yang dapat melakukan ini."
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "Only draft or cancelled budgets can be deleted."
+msgstr "Hanya anggaran draft atau dibatalkan yang dapat dihapus."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__overspent
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Overspent"
+msgstr "Melebihi Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__overspent_count
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__overspent_count
+msgid "Overspent Lines"
+msgstr "Baris Melebihi Anggaran"
+
+#. module: athera_budget
+#: model:ir.actions.server,name:athera_budget.action_overview
+#: model:ir.ui.menu,name:athera_budget.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Period"
+msgstr "Periode"
+
+#. module: athera_budget
+#: model_terms:ir.actions.act_window,help:athera_budget.action_budget_window
+msgid ""
+"Plan amounts per account or analytic account and month, approve, then follow"
+" actual against plan."
+msgstr "Rencanakan jumlah per akun atau akun analitik dan bulan, setujui, lalu pantau realisasi terhadap rencana."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__planned_amount
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__planned_amount
+msgid "Planned"
+msgstr "Rencana"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__planned_year
+msgid "Planned This Fiscal Year"
+msgstr "Rencana Tahun Buku Ini"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget_line__theoretical_amount
+msgid ""
+"Planned amount pro rata to the days elapsed in the line's period (at the "
+"last refresh)."
+msgstr "Jumlah rencana secara proporsional terhadap hari yang telah berlalu dalam periode baris (pada pembaruan terakhir)."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_graph
+msgid "Planned vs Actual"
+msgstr "Rencana vs Realisasi"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget_line__variance
+msgid "Planned − actual."
+msgstr "Rencana − realisasi."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_kanban
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "Planned:"
+msgstr "Rencana:"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Refresh Actuals"
+msgstr "Perbarui Realisasi"
+
+#. module: athera_budget
+#: model:ir.ui.menu,name:athera_budget.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__user_id
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__activity_user_id
+msgid "Responsible User"
+msgstr "Penanggung Jawab"
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget_line__line_type__revenue
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Revenue"
+msgstr "Pendapatan"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Revise"
+msgstr "Revisi"
+
+#. module: athera_budget
+#: model:ir.model.fields.selection,name:athera_budget.selection__athera_budget__state__revised
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Revised"
+msgstr "Direvisi"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__revision_count
+msgid "Revision Count"
+msgstr "Jumlah Revisi"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__origin_id
+msgid "Revision Of"
+msgstr "Revisi Dari"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__revision_ids
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Revisions"
+msgstr "Revisi"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "Set to Draft"
+msgstr "Kembalikan ke Draft"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Start"
+msgstr "Mulai"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__date_from
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__date_from
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Status berdasarkan aktivitas\nTerlambat: tenggat sudah lewat\nHari ini: aktivitas hari ini\nDirencanakan: aktivitas mendatang."
+
+#. module: athera_budget
+#: model:ir.model.constraint,message:athera_budget.constraint_athera_budget_line_planned_positive
+msgid "The planned amount cannot be negative."
+msgstr "Jumlah rencana tidak boleh negatif."
+
+#. module: athera_budget
+#: model:ir.model.constraint,message:athera_budget.constraint_athera_budget_date_check
+#: model:ir.model.constraint,message:athera_budget.constraint_athera_budget_line_date_check
+msgid "The start date must be before the end date."
+msgstr "Tanggal mulai harus sebelum tanggal akhir."
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/wizard/budget_generate.py:0
+msgid "The total must be positive."
+msgstr "Total harus positif."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__theoretical_amount
+msgid "Theoretical"
+msgstr "Teoretis"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "This Fiscal Year"
+msgstr "Tahun Buku Ini"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "This action is not possible in the budget's current state."
+msgstr "Tindakan ini tidak dapat dilakukan pada status anggaran saat ini."
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget_generate__amount
+msgid ""
+"Total for the whole budget period, per account (× analytic account), split "
+"evenly over the months."
+msgstr "Total untuk seluruh periode anggaran, per akun (× akun analitik), dibagi rata ke setiap bulan."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_generate__amount
+msgid "Total per Target"
+msgstr "Total per Target"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__line_type
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_line_search
+msgid "Type"
+msgstr "Tipe"
+
+#. module: athera_budget
+#: model:ir.model.fields,help:athera_budget.field_athera_budget__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada record."
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_overview__used_percent
+msgid "Used (%)"
+msgstr "Terpakai (%)"
+
+#. module: athera_budget
+#: model:res.groups,name:athera_budget.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_budget
+#: model:ir.model.fields,field_description:athera_budget.field_athera_budget_line__variance
+msgid "Variance"
+msgstr "Selisih"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_search
+msgid "With Overspent Lines"
+msgstr "Dengan Baris Melebihi Anggaran"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/analytic_account.py:0
+msgid "analytic_account_id"
+msgstr "analytic_account_id"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "approved budgets"
+msgstr "anggaran disetujui"
+
+#. module: athera_budget
+#. odoo-python
+#: code:addons/athera_budget/models/budget.py:0
+msgid "budget_id"
+msgstr "budget_id"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "drafts to approve"
+msgstr "draft menunggu persetujuan"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_form
+msgid "e.g. Budget 2027"
+msgstr "mis. Anggaran 2027"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_budget_kanban
+msgid "overspent"
+msgstr "melebihi anggaran"
+
+#. module: athera_budget
+#: model_terms:ir.ui.view,arch_db:athera_budget.view_overview_kanban
+msgid "overspent lines"
+msgstr "baris melebihi anggaran"

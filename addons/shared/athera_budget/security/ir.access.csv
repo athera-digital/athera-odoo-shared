@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_budget_user,athera.budget user,athera.budget,group_user,crud,
+access_athera_budget_line_user,athera.budget.line user,athera.budget.line,group_user,crud,
+access_athera_budget_generate_user,athera.budget.generate user,athera.budget.generate,group_user,crud,
+access_athera_budget_overview_user,athera.budget.overview user,athera.budget.overview,group_user,r,
+athera_budget_comp_rule,Budget multi-company,athera.budget,,crud,"[('company_id', 'in', company_ids)]"
+athera_budget_line_comp_rule,Budget line multi-company,athera.budget.line,,crud,"[('company_id', 'in', company_ids)]"
+athera_budget_overview_comp_rule,Budget overview multi-company,athera.budget.overview,,crud,"[('company_id', 'in', company_ids)]"
