@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_team_user,athera.helpdesk.team user,athera.helpdesk.team,group_user,r,
+access_team_manager,athera.helpdesk.team manager,athera.helpdesk.team,group_manager,crud,
+athera_helpdesk_team_comp_rule,Helpdesk team multi-company,athera.helpdesk.team,,crud,"[('company_id', 'in', company_ids)]"
+access_stage_user,athera.helpdesk.stage user,athera.helpdesk.stage,group_user,r,
+access_stage_manager,athera.helpdesk.stage manager,athera.helpdesk.stage,group_manager,crud,
+access_tag_user,athera.helpdesk.tag user,athera.helpdesk.tag,group_user,cr,
+access_tag_manager,athera.helpdesk.tag manager,athera.helpdesk.tag,group_manager,crud,
+access_ticket_user,athera.helpdesk.ticket visible teams,athera.helpdesk.ticket,group_user,crud,"['|', '|', ('team_id.visibility', '=', 'internal'), ('team_id.member_ids', '=', False), ('team_id.member_ids', 'in', user.id)]"
+access_ticket_manager,athera.helpdesk.ticket manager,athera.helpdesk.ticket,group_manager,crud,
+access_ticket_portal,athera.helpdesk.ticket portal own company,athera.helpdesk.ticket,base.group_portal,r,"[('commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)]"
+athera_helpdesk_ticket_comp_rule,Helpdesk ticket multi-company,athera.helpdesk.ticket,,crud,"['|', ('company_id', 'in', company_ids), ('commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_sla_user,athera.helpdesk.sla user,athera.helpdesk.sla,group_user,r,
+access_sla_manager,athera.helpdesk.sla manager,athera.helpdesk.sla,group_manager,crud,
+athera_helpdesk_sla_comp_rule,Helpdesk SLA multi-company,athera.helpdesk.sla,,crud,"[('company_id', 'in', company_ids)]"
+access_sla_status_user,athera.helpdesk.sla.status user,athera.helpdesk.sla.status,group_user,r,
+access_sla_status_manager,athera.helpdesk.sla.status manager,athera.helpdesk.sla.status,group_manager,crud,
+athera_helpdesk_sla_status_comp_rule,Helpdesk SLA status multi-company,athera.helpdesk.sla.status,,crud,"[('company_id', 'in', company_ids)]"
+access_overview_user,athera.helpdesk.overview user,athera.helpdesk.overview,group_user,r,
+athera_helpdesk_overview_comp_rule,Helpdesk overview multi-company,athera.helpdesk.overview,,crud,"[('company_id', 'in', company_ids)]"

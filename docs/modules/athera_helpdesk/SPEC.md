@@ -12,7 +12,7 @@ Defaults accepted by the owner 2026-12-20 ("ok default").
 | `mail.thread`, `mail.activity.mixin`, `mail.alias.mixin` (`mail.alias`, `message_new` / `message_update`) | Ticket chatter; one e-mail alias per team: incoming mail → ticket, replies → same ticket |
 | `portal.mixin`, `portal` controllers (`/my`, `/my/home` counters) | *My Tickets* for customers: list, ticket page with chatter, new ticket form, *Close* button |
 | `rating.mixin` (`rating` module) + rating e-mail template pattern | Rating request when a ticket reaches a closed stage; rating shown in chatter and reports |
-| `resource.calendar` (`plan_hours`, `get_work_hours_count`) + `resource.calendar.leaves` | SLA deadlines and response times in **working hours** with public holidays |
+| `resource.calendar` (`plan_hours`, `get_work_hours_count`) + `resource.calendar.leaves` | SLA deadlines and response times in **working hours** with public holidays, in the **company timezone** (CE 20 calendars have no timezone of their own; use a *fixed* calendar) |
 | `res.partner` (`category_id` tags, `commercial_partner_id`) | Customer; SLA by customer or by partner tag (e.g. tag *Segmen UMKM*) |
 | `utm` not used; `ir.sequence` | Ticket reference per company (`HD/2026/00001`) *(default)* |
 
@@ -39,7 +39,7 @@ first closed stage; stages to watch selectable), **assignment** *Manual* / *Mera
 members) *(default: two methods; ticket-count and tag-based dispatch out of scope)*.
 
 ### 3b. Stage (`athera.helpdesk.stage`)
-Name, sequence, teams, *Folded / closed* flag (closed stage), rating e-mail template (on closed stages), e-mail template sent on
+Name, sequence, teams, *Default for new teams*, *Folded / closed* flag (closed stage), rating e-mail template (on closed stages), e-mail template sent on
 entering the stage (optional). Default stages: Baru, Dikerjakan, Menunggu Pelanggan, Selesai (closed), Dibatalkan (closed).
 
 ### 3c. Ticket (`athera.helpdesk.ticket`)

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_team_form" model="ir.ui.view">
+        <field name="name">athera.helpdesk.team.form</field>
+        <field name="model">athera.helpdesk.team</field>
+        <field name="arch" type="xml">
+            <form string="Helpdesk Team">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_tickets" type="object" class="oe_stat_button" icon="fa-life-ring">
+                            <field name="open_count" widget="statinfo" string="Open Tickets"/>
+                        </button>
+                        <button name="action_open_sla" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="sla_count" widget="statinfo" string="SLA Policies"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Customer Support"/></h1>
+                    </div>
+                    <group>
+                        <group string="Team">
+                            <field name="leader_id" widget="many2one_avatar_user"/>
+                            <field name="member_ids" widget="many2many_avatar_user"/>
+                            <field name="visibility" widget="radio"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="E-mail">
+                            <field name="alias_id" invisible="1"/>
+                            <label for="alias_name" string="Alias"/>
+                            <div class="o_row">
+                                <field name="alias_name" placeholder="support"/>@
+                                <field name="alias_domain_id" placeholder="e.g. mycompany.com" options="{'no_create': True}"/>
+                            </div>
+                            <field name="alias_email" widget="email" invisible="not alias_email"/>
+                        </group>
+                        <group string="Performance">
+                            <field name="use_sla"/>
+                            <field name="calendar_id"/>
+                            <field name="use_rating"/>
+                        </group>
+                        <group string="Assignment">
+                            <field name="assign_method" widget="radio"/>
+                        </group>
+                        <group string="Customer Portal">
+                            <field name="use_portal"/>
+                            <field name="portal_close"/>
+                        </group>
+                        <group string="Automatic Closing">
+                            <field name="auto_close"/>
+                            <field name="auto_close_days" invisible="not auto_close"/>
+                            <field name="auto_close_stage_ids" widget="many2many_tags" invisible="not auto_close"
+                                   domain="[('id', 'in', stage_ids), ('fold', '=', False)]"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stages" name="stages">
+                            <field name="stage_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="fold"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Shown to customers on the portal"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_team_list" model="ir.ui.view">
+        <field name="name">athera.helpdesk.team.list</field>
+        <field name="model">athera.helpdesk.team</field>
+        <field name="arch" type="xml">
+            <list string="Helpdesk Teams">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="leader_id" widget="many2one_avatar_user"/>
+                <field name="alias_email" optional="show"/>
+                <field name="assign_method" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_team_kanban" model="ir.ui.view">
+        <field name="name">athera.helpdesk.team.kanban</field>
+        <field name="model">athera.helpdesk.team</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0" highlight_color="color">
+                <field name="use_rating"/>
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h4 class="mb-1"><field name="name"/></h4>
+                            <field name="alias_email" class="text-muted small"/>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 mt-3 align-items-center">
+                            <button name="action_open_tickets" type="object" class="btn btn-primary btn-sm">
+                                <field name="open_count"/> open
+                            </button>
+                            <button name="action_open_my" type="object" class="btn btn-link p-0" invisible="not my_count">
+                                <field name="my_count"/> mine
+                            </button>
+                            <button name="action_open_unassigned" type="object" class="btn btn-link p-0"
+                                    invisible="not unassigned_count">
+                                <field name="unassigned_count"/> unassigned
+                            </button>
+                            <button name="action_open_urgent" type="object" class="btn btn-link p-0 text-warning"
+                                    invisible="not urgent_count">
+                                <field name="urgent_count"/> urgent
+                            </button>
+                            <button name="action_open_sla_failed" type="object" class="btn btn-link p-0 text-danger"
+                                    invisible="not sla_failed_count">
+                                <field name="sla_failed_count"/> SLA failed
+                            </button>
+                            <span t-if="record.use_rating.raw_value" class="text-muted ms-auto">
+                                Rating <field name="rating_avg" widget="float" digits="[16, 1]"/> / 5
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_team_dashboard" model="ir.actions.act_window">
+        <field name="name">Overview</field>
+        <field name="res_model">athera.helpdesk.team</field>
+        <field name="view_mode">kanban</field>
+        <field name="path">helpdesk</field>
+        <field name="view_id" ref="view_team_kanban"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No helpdesk team yet</p>
+            <p>A Helpdesk manager sets up teams under Configuration.</p>
+        </field>
+    </record>
+
+    <record id="action_team" model="ir.actions.act_window">
+        <field name="name">Helpdesk Teams</field>
+        <field name="res_model">athera.helpdesk.team</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_team_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_team_form')})]"/>
+    </record>
+</odoo>

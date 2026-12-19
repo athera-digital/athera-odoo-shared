@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Helpdesk" sequence="60"
+              groups="athera_helpdesk.group_user"
+              web_icon="athera_helpdesk,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_team_dashboard" sequence="1"/>
+        <menuitem id="menu_tickets" name="Tickets" sequence="10">
+            <menuitem id="menu_my_tickets" name="My Tickets" action="action_ticket_my" sequence="10"/>
+            <menuitem id="menu_all_tickets" name="All Tickets" action="action_ticket_all" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="20" groups="athera_helpdesk.group_manager">
+            <menuitem id="menu_analysis" name="Tickets Analysis" action="action_ticket_analysis" sequence="10"/>
+            <menuitem id="menu_sla_status" name="SLA Status" action="action_sla_status" sequence="20"/>
+            <menuitem id="menu_rating" name="Customer Ratings" action="action_rating" sequence="30"/>
+            <menuitem id="menu_overview_company" name="By Company" action="action_overview_company" sequence="40"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_helpdesk.group_manager">
+            <menuitem id="menu_team" name="Helpdesk Teams" action="action_team" sequence="10"/>
+            <menuitem id="menu_stage" name="Stages" action="action_stage" sequence="20"/>
+            <menuitem id="menu_tag" name="Tags" action="action_tag" sequence="30"/>
+            <menuitem id="menu_sla" name="SLA Policies" action="action_sla" sequence="40"/>
+        </menuitem>
+    </menuitem>
+</odoo>

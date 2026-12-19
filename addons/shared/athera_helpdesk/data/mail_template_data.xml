@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_rating_request" model="mail.template">
+            <field name="name">Helpdesk: Ticket Rating Request</field>
+            <field name="model_id" ref="athera_helpdesk.model_athera_helpdesk_ticket"/>
+            <field name="subject">{{ object.company_id.name }}: how did we do on {{ object.number }}?</field>
+            <field name="email_from">{{ (object._rating_get_operator().email_formatted if object._rating_get_operator() else user.email_formatted) }}</field>
+            <field name="partner_to">{{ object._rating_get_partner().id }}</field>
+            <field name="lang">{{ object._rating_get_partner().lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+    <t t-set="partner" t-value="object._rating_get_partner()"/>
+    <p>Hello <t t-out="partner.name or ''">Customer</t>,</p>
+    <p>Your ticket <strong t-out="object.number or ''">HD/2026/00001</strong> "<t t-out="object.name or ''">Subject</t>" is solved. How satisfied are you?</p>
+    <table style="width:100%;text-align:center;margin:16px 0;">
+        <tr>
+            <td><a t-attf-href="/rate/{{ access_token }}/5">Satisfied</a></td>
+            <td><a t-attf-href="/rate/{{ access_token }}/3">Okay</a></td>
+            <td><a t-attf-href="/rate/{{ access_token }}/1">Dissatisfied</a></td>
+        </tr>
+    </table>
+    <p>Thank you for your feedback.</p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>
