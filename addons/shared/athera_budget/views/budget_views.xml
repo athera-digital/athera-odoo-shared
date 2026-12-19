@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_budget_list" model="ir.ui.view">
+        <field name="name">athera.budget.list</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('revised', 'cancelled', 'done')" decoration-info="state == 'draft'"
+                  decoration-danger="overspent_count and state == 'open'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="planned_amount" sum="Total"/>
+                <field name="actual_amount" sum="Total"/>
+                <field name="achievement" widget="progressbar" optional="show"/>
+                <field name="overspent_count" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-info="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_budget_form" model="ir.ui.view">
+        <field name="name">athera.budget.form</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"
+                            groups="athera_budget.group_manager"/>
+                    <button name="action_generate" type="object" string="Fill Monthly Lines" invisible="state != 'draft'"/>
+                    <button name="action_refresh_actual" type="object" string="Refresh Actuals" invisible="state not in ('open', 'done')"/>
+                    <button name="action_revise" type="object" string="Revise" invisible="state != 'open'" groups="athera_budget.group_manager"
+                            confirm="Create a new draft revision of this budget? This budget will be marked as revised."/>
+                    <button name="action_done" type="object" string="Close" invisible="state != 'open'" groups="athera_budget.group_manager"
+                            confirm="Close this budget? It stays in reports but is no longer tracked."/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state not in ('open', 'cancelled')"
+                            groups="athera_budget.group_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'open')"
+                            groups="athera_budget.group_manager" confirm="Cancel this budget?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_lines" type="object" class="oe_stat_button" icon="fa-bar-chart" invisible="not line_count">
+                            <field name="line_count" widget="statinfo" string="Analysis"/>
+                        </button>
+                        <button name="action_open_revisions" type="object" class="oe_stat_button" icon="fa-history" invisible="not revision_count">
+                            <field name="revision_count" widget="statinfo" string="Revisions"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Revised" bg_color="text-bg-warning" invisible="state != 'revised'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Budget 2027" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="date_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_from" readonly="state != 'draft'"/> – <field name="date_to" readonly="state != 'draft'"/>
+                            </div>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="origin_id" invisible="not origin_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="planned_amount"/>
+                            <field name="actual_amount"/>
+                            <field name="achievement" widget="progressbar"/>
+                            <field name="overspent_count" invisible="not overspent_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Budget Lines" name="lines">
+                            <field name="line_ids" readonly="state != 'draft'" context="{'default_date_from': date_from, 'default_date_to': date_to}">
+                                <list editable="bottom" decoration-danger="overspent">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="account_id"/>
+                                    <field name="analytic_account_id"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="line_type" optional="show"/>
+                                    <field name="planned_amount" sum="Total"/>
+                                    <field name="actual_amount" sum="Total"/>
+                                    <field name="theoretical_amount" sum="Total" optional="hide"/>
+                                    <field name="variance" sum="Total" optional="hide"/>
+                                    <field name="achievement" widget="progressbar" optional="show"/>
+                                    <field name="overspent" column_invisible="1"/>
+                                    <button name="action_open_actual" type="object" string="Actual" icon="fa-search"
+                                            column_invisible="parent.state not in ('open', 'done', 'revised')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Assumptions behind this budget…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_budget_kanban" model="ir.ui.view">
+        <field name="name">athera.budget.kanban</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0" quick_create="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div class="text-muted"><field name="date_from"/> – <field name="date_to"/></div>
+                        <div>Planned: <field name="planned_amount" widget="monetary"/></div>
+                        <div>Actual: <field name="actual_amount" widget="monetary"/></div>
+                        <field name="achievement" widget="progressbar"/>
+                        <footer>
+                            <span t-if="record.overspent_count.raw_value" class="badge text-bg-danger">
+                                <field name="overspent_count"/> overspent
+                            </span>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_budget_pivot" model="ir.ui.view">
+        <field name="name">athera.budget.pivot</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <pivot string="Budgets" sample="1">
+                <field name="name" type="row"/>
+                <field name="state" type="col"/>
+                <field name="planned_amount" type="measure"/>
+                <field name="actual_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_budget_graph" model="ir.ui.view">
+        <field name="name">athera.budget.graph</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <graph string="Budgets" type="bar" sample="1">
+                <field name="name"/>
+                <field name="planned_amount" type="measure"/>
+                <field name="actual_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_budget_search" model="ir.ui.view">
+        <field name="name">athera.budget.search</field>
+        <field name="model">athera.budget</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="mine" string="My Budgets" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="open" string="Approved" domain="[('state', '=', 'open')]"/>
+                <filter name="done" string="Closed" domain="[('state', '=', 'done')]"/>
+                <filter name="revised" string="Revised" domain="[('state', '=', 'revised')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="overspent" string="With Overspent Lines" domain="[('overspent_count', '>', 0)]"/>
+                <separator/>
+                <filter name="period" string="Period" date="date_from"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_year" string="Start" context="{'group_by': 'date_from:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_budget_window" model="ir.actions.act_window">
+        <field name="name">Budgets</field>
+        <field name="res_model">athera.budget</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'search_default_open': 1, 'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first budget</p>
+            <p>Plan amounts per account or analytic account and month, approve, then follow actual against plan.</p>
+        </field>
+    </record>
+
+    <record id="action_budget" model="ir.actions.server">
+        <field name="name">Budgets</field>
+        <field name="model_id" ref="model_athera_budget"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_budgets()</field>
+        <field name="path">budgets</field>
+    </record>
+</odoo>

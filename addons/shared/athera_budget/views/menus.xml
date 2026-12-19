@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Budget" sequence="60"
+              groups="athera_budget.group_user"
+              web_icon="athera_budget,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_overview" sequence="1"/>
+        <menuitem id="menu_budgets" name="Budgets" sequence="10">
+            <menuitem id="menu_budget" name="Budgets" action="action_budget" sequence="10"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="30">
+            <menuitem id="menu_budget_line" name="Budget Analysis" action="action_budget_line" sequence="10"/>
+        </menuitem>
+    </menuitem>
+</odoo>

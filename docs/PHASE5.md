@@ -25,14 +25,15 @@ Vendors, Accounting, Reporting, Configuration); Enterprise `account_accountant` 
 
 ### Track A — full accounting, split into Finance and Accounting (owner 2026-12-19: first, separate modules, not all in Invoicing)
 
-Four apps, each with its own menu root and access groups:
+Five apps, each with its own menu root and access groups:
 
 | App (menu) | Module | Holds | Stays out |
 |---|---|---|---|
 | **Invoicing** (CE, unchanged) | `account` | Customer invoices, vendor bills, credit notes, customers/vendors, products | Journal entries, bank, reports |
-| **Keuangan** (Finance) | `athera_finance` | Bank & cash accounts, incoming/outgoing payments, internal transfers, bank statement import + reconciliation (menus of `athera_bank_statement_import`, `athera_bank_reconcile` move here), cash position per account, aged receivable/payable, payment follow-up (A4), budget vs actual (A6) | Journal entries, COA, closing |
+| **Keuangan** (Finance) | `athera_finance` | Bank & cash accounts, incoming/outgoing payments, internal transfers, bank statement import + reconciliation (menus of `athera_bank_statement_import`, `athera_bank_reconcile` move here), cash position per account, aged receivable/payable, payment follow-up (A4) | Journal entries, COA, closing |
 | **Akuntansi** (Accounting) | `athera_accounting` | Journal entries + items, manual journals, chart of accounts, journals, taxes, analytic, lock dates (period close), year-end closing entry, financial statements (P&L, balance sheet, GL/TB, cash-flow statement), tax (PPN summary, e-Faktur, PPh Final), deferred revenue/expense (A5) | Payments, bank, assets |
 | **Aset** (Assets) | `athera_asset` | Fixed-asset register, categories per Indonesian fiscal group, depreciation boards, disposal/sale, revaluation; asset created from a vendor-bill line; depreciation posts to journals the Accounting app owns | Bank, payments |
+| **Anggaran** (Budget) | `athera_budget` | Budgets per period with lines per account and/or analytic account, monthly split, budget vs actual (posted entries / analytic lines), theoretical amount, revisions, overspend view; own app (owner 2026-12-19) | Entries, payments |
 
 Access *(default)*: each app has groups *User* and *Manager* that imply the CE `account` groups they need; Finance users
 do not see journal entries or the COA, Accounting users see payments/bank read-only; a *CFO / Chief Accountant* user
@@ -46,7 +47,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 | A4 ✅ 2026-12-19 | `athera_account_followup` (Finance): overdue levels, reminder mail + wa.me link | S |
 | A5 🔄 2026-12-19 (A5.1 + A5.2 + A5.3 demo `asset.py`) | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
 | A5b 🔄 2026-12-19 (A5b.1 + A5b.2 + A5b.3 demo `deferred.py`) | `athera_account_deferred` (Accounting): deferred revenue/expense from invoice/bill lines | S |
-| A6 | `athera_account_budget` (Finance): budget vs actual per account / analytic, monthly | S–M |
+| A6 🔄 2026-12-19 (A6.1 + A6.2) | `athera_budget` (own app **Anggaran**, owner 2026-12-19): budget vs actual per account / analytic, monthly, revisions | S–M |
 
 ### Track B — other Enterprise features, after Track A
 
