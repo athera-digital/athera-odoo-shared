@@ -78,6 +78,9 @@ def setup(env):
     env.user.company_ids |= company
     env = env(context=dict(env.context, allowed_company_ids=[company.id]))
     env["account.chart.template"].try_loading("id", company=company, install_demo=False)
+    if "stock.warehouse" in env and not env["stock.warehouse"].search([("company_id", "=", company.id)]):
+        # with Inventory installed an RFQ needs the company's receipt type; CE 20 adds no warehouse to a new company
+        env["stock.warehouse"].create({"name": "Gudang Niaga (demo)", "code": "NIAGA", "company_id": company.id})
     for login, name in USERS.values():
         env["res.users"].with_context(no_reset_password=True).create(
             {
