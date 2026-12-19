@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_dispose_form" model="ir.ui.view">
+        <field name="name">athera.asset.dispose.form</field>
+        <field name="model">athera.asset.dispose</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="asset_id"/>
+                        <field name="book_value"/>
+                        <field name="date"/>
+                        <field name="mode" widget="radio"/>
+                    </group>
+                    <group invisible="mode != 'sale'">
+                        <field name="price"/>
+                        <field name="create_invoice"/>
+                        <field name="partner_id" required="mode == 'sale' and create_invoice" invisible="not create_invoice"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Depreciation is posted up to the month before the disposal; the book value goes to the disposal gain/loss
+                    account, which the sale invoice credits with the price.
+                </div>
+                <footer>
+                    <button name="action_dispose" type="object" string="Dispose" class="btn-primary"
+                            confirm="This posts the disposal entry and cannot be undone here. Continue?"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_modify_form" model="ir.ui.view">
+        <field name="name">athera.asset.modify.form</field>
+        <field name="model">athera.asset.modify</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="asset_id"/>
+                        <field name="book_value"/>
+                        <field name="date"/>
+                        <field name="change_type" widget="radio"/>
+                    </group>
+                    <group>
+                        <field name="amount" invisible="change_type == 'life'" required="change_type != 'life'"/>
+                        <field name="account_id" invisible="change_type == 'life'" required="change_type != 'life'"/>
+                        <field name="remaining_months" required="change_type == 'life'"/>
+                        <field name="reason"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    A capitalised addition also counts for the fiscal schedule; a revaluation or an impairment is commercial only.
+                    Unposted depreciation is recalculated from the month of the change.
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.asset.overview.kanban</field>
+        <field name="model">athera.asset.overview</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <h3 class="mb-3"><field name="company_id"/></h3>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                <h5>Register</h5>
+                                <button name="action_open_running" type="object" class="btn btn-link p-0 d-block text-start fs-4">
+                                    <field name="running_count"/> running assets
+                                </button>
+                                <div>Gross value: <field name="gross_value" widget="monetary"/></div>
+                                <div>Book value: <field name="book_value" widget="monetary"/></div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>Depreciation</h5>
+                                <div>This month: <field name="depreciation_month" widget="monetary"/></div>
+                                <div>This fiscal year (posted): <field name="depreciation_year" widget="monetary"/></div>
+                                <button name="action_open_due" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="due_count"/> lines due, not posted
+                                </button>
+                                <button name="action_post_due" type="object" class="btn btn-secondary btn-sm mt-2" invisible="not due_count">
+                                    Post Due Depreciation
+                                </button>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <h5>To Confirm</h5>
+                                <button name="action_open_draft_bill" type="object" class="btn btn-link p-0 d-block text-start">
+                                    <field name="draft_bill_count"/> draft assets from vendor bills
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_overview" model="ir.actions.server">
+        <field name="name">Overview</field>
+        <field name="model_id" ref="model_athera_asset_overview"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+        <field name="path">assets-overview</field>
+    </record>
+</odoo>

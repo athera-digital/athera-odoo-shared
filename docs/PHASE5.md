@@ -44,7 +44,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 | A2 ✅ 2026-12-19 | `athera_finance`: app shell, groups, menu moves, payments/transfers, cash position (+ glue `athera_finance_accounting`: CFO group) | M |
 | A3 ✅ 2026-12-19 | Split in two modules (one per app): `athera_finance_reports` (aged AR/AP, partner ledger) and `athera_accounting_reports` (cash-flow statement, tax/PPN summary) | M |
 | A4 ✅ 2026-12-19 | `athera_account_followup` (Finance): overdue levels, reminder mail + wa.me link | S |
-| A5 | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
+| A5 🔄 2026-12-19 (A5.1 + A5.2) | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
 | A5b | `athera_account_deferred` (Accounting): deferred revenue/expense from invoice/bill lines | S |
 | A6 | `athera_account_budget` (Finance): budget vs actual per account / analytic, monthly | S–M |
 

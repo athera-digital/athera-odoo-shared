@@ -1,0 +1,1509 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_asset
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 12:30+0000\n"
+"PO-Revision-Date: 2026-12-19 12:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "%(type)s %(asset)s"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_move_form_athera_asset
+msgid "<span class=\"o_stat_text\">Asset</span>"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "<span class=\"o_stat_text\">Vendor Bill</span>"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid ""
+"A capitalised addition also counts for the fiscal schedule; a revaluation or an impairment is commercial only.\n"
+"                    Unposted depreciation is recalculated from the month of the change."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "A permanent building has a fiscal useful life of at least 20 years."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_line.py:0
+msgid "A posted depreciation line cannot be deleted."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_category__create_from_bill
+msgid ""
+"A posted vendor bill line on the asset account creates an asset of this "
+"category."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.module.module,description:base.module_athera_asset
+msgid ""
+"A separate Assets app: asset categories per Indonesian fiscal group, "
+"straight-line and declining-balance depreciation posted monthly, a fiscal "
+"depreciation schedule with the fiscal correction per year, assets created "
+"from vendor-bill lines, sale and scrapping, capitalised additions, "
+"revaluation and impairment."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+msgid "Accounting"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__cumulative
+msgid "Accumulated"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__depreciated_amount
+msgid "Accumulated Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_depreciation_id
+msgid "Accumulated Depreciation Account"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__acquisition_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__acquisition_date
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Acquisition Date"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Acquisition Month"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__active
+msgid "Active"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: athera_asset
+#: model:res.groups,comment:athera_asset.group_manager
+msgid ""
+"Also asset categories (accounts, methods) and setting assets back to draft."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__amount
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__amount
+msgid "Amount"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid "Apply"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+msgid "Archived"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__asset_id
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Asset"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_asset_id
+msgid "Asset Account"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_category
+#: model:ir.ui.menu,name:athera_asset.menu_asset_category
+msgid "Asset Categories"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_category
+msgid "Asset Category"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_bill_asset_count
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_bill_asset_count
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__asset_count
+msgid "Asset Count"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_line
+msgid "Asset Depreciation Line"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_change
+msgid "Asset Value Change"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__asset_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset
+#: model:ir.ui.menu,name:athera_asset.menu_assets
+#: model:ir.ui.menu,name:athera_asset.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_move_form_athera_asset
+msgid "Assets"
+msgstr ""
+
+#. module: athera_asset
+#: model:res.groups.privilege,name:athera_asset.res_groups_privilege_athera_asset
+msgid "Assets App"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model,name:athera_asset.model_athera_asset_overview
+msgid "Assets Overview"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset
+msgid ""
+"Assets also come from vendor bills when the bill line uses a category's "
+"asset account."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_bill_asset_ids
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_bill_asset_ids
+msgid "Assets from this Bill"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.server,name:athera_asset.cron_post_depreciation_ir_actions_server
+msgid "Assets: post due depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.module.module,shortdesc:base.module_athera_asset
+msgid "Athera Assets"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__bill_line_id
+msgid "Bill Line"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__book_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__book_value_after
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__book_value
+msgid "Book Value"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Book value:"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Buildings are depreciated for tax with the straight-line method only."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid "Cancel"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__added_value
+msgid "Capitalised"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__capitalize
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__capitalize
+msgid "Capitalised Addition"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_modify__account_id
+msgid ""
+"Capitalised addition: e.g. payable clearing; revaluation: revaluation "
+"surplus; impairment: impairment expense."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__category_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__category_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__category_id
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Category"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Category %(category)s needs: %(missing)s."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_modify
+msgid "Change Asset Value"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__change_count
+msgid "Change Count"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Change Value"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Choose the customer for the sale invoice."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__closing_value
+msgid "Closing Fiscal Book Value"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__commercial_disposal_value
+msgid "Commercial Book Value at Disposal"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__commercial_amount
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Commercial Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__company_id
+msgid "Company"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.ui.menu,name:athera_asset.menu_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Confirm"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__running
+msgid "Confirmed Asset"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__original_value
+msgid "Cost"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__account_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__account_id
+msgid "Counterpart Account"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_invoice
+msgid "Create Draft Customer Invoice"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_list
+msgid "Create Indonesian Fiscal Categories"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_from_bill
+msgid "Create from Bill"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_category
+msgid "Create the asset categories"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Created by Me"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+msgid "Creates from Bills"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__book_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__book_value
+msgid "Current Book Value"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__date
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Date"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_method__degressive
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__method__degressive
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__method__degressive
+msgid "Declining Balance"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__amount
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_line.py:0
+msgid "Depreciation %(asset)s %(month)s"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_line
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__line_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset_line
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Depreciation Board"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+msgid "Depreciation Due"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_expense_id
+msgid "Depreciation Expense Account"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__depreciation_start
+msgid "Depreciation Start"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__depreciation_year
+msgid "Depreciation This Fiscal Year"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__depreciation_month
+msgid "Depreciation This Month"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid ""
+"Depreciation is posted up to the month before the disposal; the book value goes to the disposal gain/loss\n"
+"                    account, which the sale invoice credits with the price."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Depreciation of that month is already posted; pick a later date."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__disposal_date
+msgid "Disposal Date"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__disposal_move_id
+msgid "Disposal Entry"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_disposal_id
+msgid "Disposal Gain/Loss Account"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Disposal of %s"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Disposals"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid "Dispose"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Dispose / Sell"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_dispose
+msgid "Dispose of or Sell an Asset"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__disposed
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Disposed"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Disposed on %(date)s (%(mode)s)."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__draft
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Draft"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__draft
+msgid "Draft Asset"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__draft_bill_count
+msgid "Draft Assets from Bills"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Due"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_modify__remaining_months
+msgid "Empty keeps the current end of life."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Enter a positive amount and the counterpart account."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Enter the remaining useful life."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__depreciation_start
+msgid ""
+"First month of depreciation; PMK 72/2023: the month of acquisition, counted "
+"in full."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_disposal_value
+msgid "Fiscal Book Value at Disposal"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__correction
+msgid "Fiscal Correction"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_cost
+msgid "Fiscal Cost"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_fiscal_line
+#: model:ir.model,name:athera_asset.model_athera_asset_fiscal_line
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__amount
+#: model:ir.ui.menu,name:athera_asset.menu_asset_fiscal_line
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_pivot
+msgid "Fiscal Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Fiscal Depreciation (PMK 72/2023)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_group
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__fiscal_group
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_group
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Fiscal Group"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_method
+msgid "Fiscal Method"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_line_ids
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Fiscal Schedule"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_months
+msgid "Fiscal Useful Life (months)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_year
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Fiscal Year"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_fiscal_line
+msgid ""
+"Fiscal depreciation per tax year (PMK 72/2023) next to the commercial "
+"depreciation, for the SPT attachment and the fiscal correction."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset
+msgid "Fixed Asset"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.module.module,summary:base.module_athera_asset
+msgid ""
+"Fixed assets: depreciation board, Indonesian fiscal groups (PMK 72/2023), "
+"assets from bills, disposal"
+msgstr ""
+
+#. module: athera_asset
+#: model:res.groups,comment:athera_asset.group_user
+msgid ""
+"Fixed assets: register, confirm, post depreciation, dispose and change "
+"values."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__opening_date
+msgid ""
+"For an asset taken over from earlier books: the opening depreciation below "
+"covers the months up to this date; the board starts in the next month."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid ""
+"For an asset taken over from earlier books; post its opening balances with a"
+" journal entry."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "From Bill"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__fiscal_months
+msgid ""
+"From the fiscal group; a permanent building may use its real useful life "
+"above 20 years (PMK 72/2023 Pasal 6)."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__closed
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Fully Depreciated"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__gross_value
+msgid "Gross Value"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Gross value:"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g1
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g1
+msgid "Group 1 (4 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g2
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g2
+msgid "Group 2 (8 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g3
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g3
+msgid "Group 3 (16 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g4
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g4
+msgid "Group 4 (20 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__id
+msgid "ID"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_error
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__impair
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__impair
+msgid "Impairment"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__move_ids
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Journal Entries"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_account_move
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__move_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__due_count
+msgid "Lines Due, Not Posted"
+msgstr ""
+
+#. module: athera_asset
+#: model:res.groups,name:athera_asset.group_manager
+msgid "Manager"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__method
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__method
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_method
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Method"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__mode
+msgid "Mode"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Month"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__move_count
+msgid "Move Count"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__name
+msgid "Name"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__salvage_value
+msgid "Never depreciated (commercial board only; the fiscal value is 0)."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__months
+msgid "New Useful Life (months)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__no
+#: model:res.groups.privilege,placeholder:athera_asset.res_groups_privilege_athera_asset
+msgid "No"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__building_np
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__building_np
+msgid "Non-permanent Building (10 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__none
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__none
+msgid "Not Depreciated for Tax"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__note
+msgid "Note"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Notes"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.constraint,message:athera_asset.constraint_athera_asset_overview_company_unique
+msgid "One overview per company."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Only a running asset without posted entries can go back to draft."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Only draft assets can be deleted."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "Only one category per asset account can create assets from bills."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Only running assets can be changed."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Only running or fully depreciated assets can be disposed."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__opening_depreciation
+msgid "Opening Accumulated Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Opening Balance"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__opening_date
+msgid "Opening Depreciation Up To"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__opening_value
+msgid "Opening Fiscal Book Value"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_opening_depreciation
+msgid "Opening Fiscal Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.actions.server,name:athera_asset.action_overview
+#: model:ir.ui.menu,name:athera_asset.menu_overview
+msgid "Overview"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__building
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__building
+msgid "Permanent Building (20 years)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_fiscal_line__correction
+msgid ""
+"Positive: add back to the commercial profit (commercial depreciation above "
+"fiscal; on disposal the fiscal loss is smaller)."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Post Depreciation up to Today"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Post Due Depreciation"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__posted
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Posted"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__reason
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__reason
+msgid "Reason"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__code
+msgid "Reference"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Register"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset
+msgid "Register a fixed asset"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__remaining_months
+msgid "Remaining Useful Life (months)"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Remove the depreciation board and set this asset back to draft?"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.ui.menu,name:athera_asset.menu_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__revalue
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__revalue
+msgid "Revaluation Increase"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__running
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Running"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__running_count
+msgid "Running Assets"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_dispose__mode__sale
+msgid "Sale"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__sale_invoice_id
+msgid "Sale Invoice"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__price
+msgid "Sale Price"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Sale of asset %s"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__salvage_value
+msgid "Salvage Value"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_dispose__mode__scrap
+msgid "Scrap"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "Set the asset account to create assets from bills."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Set to Draft"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__state
+msgid "State"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Status"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_method__linear
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__method__linear
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__method__linear
+msgid "Straight Line"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_category__account_disposal_id
+msgid ""
+"Takes the book value when an asset is disposed and the price when it is "
+"sold."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.constraint,message:athera_asset.constraint_athera_asset_value_positive
+msgid "The cost must be positive."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "The date cannot be in the future."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "The disposal date cannot be in the future."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "The disposal date is before the start of depreciation."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "The impairment cannot exceed the book value."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "The salvage value must be below the cost."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "The useful life must be at least one month."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/account_move.py:0
+msgid ""
+"These assets from the bill already have entries; dispose of or reverse them "
+"first: %s"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "This asset cannot be changed or disposed in its current state."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "This fiscal year (posted):"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "This month:"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid "This posts the disposal entry and cannot be undone here. Continue?"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "To Confirm"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "To Post"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_list
+msgid "Total"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__change_type
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__change_type
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+msgid "Type"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_category
+msgid ""
+"Use <b>Create Indonesian Fiscal Categories</b> for groups 1–4 and buildings "
+"(PMK 72/2023), then set their accounts."
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__months
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__months
+msgid "Useful Life (months)"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__life
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__life
+msgid "Useful Life Only"
+msgstr ""
+
+#. module: athera_asset
+#: model:res.groups,name:athera_asset.group_user
+msgid "User"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: model:ir.actions.act_window,name:athera_asset.action_asset_change
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__change_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset_change
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Value Changes"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Values"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__partner_id
+msgid "Vendor"
+msgstr ""
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__bill_move_id
+msgid "Vendor Bill"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "With Correction"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "You are not allowed to do this on assets."
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "asset_id"
+msgstr ""
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "athera_asset_id"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "draft assets from vendor bills"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "e.g. Delivery Van"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+msgid "e.g. Office Equipment"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "lines due, not posted"
+msgstr ""
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "running assets"
+msgstr ""

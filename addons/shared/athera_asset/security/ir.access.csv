@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_asset_category_user,athera.asset.category user,athera.asset.category,group_user,r,
+access_athera_asset_category_manager,athera.asset.category manager,athera.asset.category,group_manager,crud,
+access_athera_asset_user,athera.asset user,athera.asset,group_user,crud,
+access_athera_asset_line_user,athera.asset.line user,athera.asset.line,group_user,crud,
+access_athera_asset_fiscal_line_user,athera.asset.fiscal.line user,athera.asset.fiscal.line,group_user,crud,
+access_athera_asset_change_user,athera.asset.change user,athera.asset.change,group_user,r,
+access_athera_asset_overview_user,athera.asset.overview user,athera.asset.overview,group_user,r,
+access_athera_asset_dispose_user,athera.asset.dispose user,athera.asset.dispose,group_user,crud,
+access_athera_asset_modify_user,athera.asset.modify user,athera.asset.modify,group_user,crud,
+athera_asset_category_comp_rule,Asset category multi-company,athera.asset.category,,crud,"[('company_id', 'in', company_ids)]"
+athera_asset_comp_rule,Asset multi-company,athera.asset,,crud,"[('company_id', 'in', company_ids)]"
+athera_asset_line_comp_rule,Asset line multi-company,athera.asset.line,,crud,"[('company_id', 'in', company_ids)]"
+athera_asset_fiscal_line_comp_rule,Fiscal line multi-company,athera.asset.fiscal.line,,crud,"[('company_id', 'in', company_ids)]"
+athera_asset_change_comp_rule,Asset change multi-company,athera.asset.change,,crud,"[('company_id', 'in', company_ids)]"
+athera_asset_overview_comp_rule,Assets overview multi-company,athera.asset.overview,,crud,"[('company_id', 'in', company_ids)]"

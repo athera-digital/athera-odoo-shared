@@ -1,0 +1,1518 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_asset
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 12:30+0000\n"
+"PO-Revision-Date: 2026-12-19 12:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "%(type)s %(asset)s"
+msgstr "%(type)s %(asset)s"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_move_form_athera_asset
+msgid "<span class=\"o_stat_text\">Asset</span>"
+msgstr "<span class=\"o_stat_text\">Aset</span>"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "<span class=\"o_stat_text\">Vendor Bill</span>"
+msgstr "<span class=\"o_stat_text\">Tagihan Vendor</span>"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid ""
+"A capitalised addition also counts for the fiscal schedule; a revaluation or an impairment is commercial only.\n"
+"                    Unposted depreciation is recalculated from the month of the change."
+msgstr ""
+"Penambahan yang dikapitalisasi juga berlaku untuk jadwal fiskal; revaluasi dan penurunan nilai hanya komersial.\n"
+"                    Penyusutan yang belum diposting dihitung ulang mulai bulan perubahan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "A permanent building has a fiscal useful life of at least 20 years."
+msgstr "Bangunan permanen memiliki masa manfaat fiskal paling sedikit 20 tahun."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_line.py:0
+msgid "A posted depreciation line cannot be deleted."
+msgstr "Baris penyusutan yang sudah diposting tidak dapat dihapus."
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_category__create_from_bill
+msgid ""
+"A posted vendor bill line on the asset account creates an asset of this "
+"category."
+msgstr "Baris tagihan vendor yang diposting pada akun aset ini membuat aset dengan kategori ini."
+
+#. module: athera_asset
+#: model:ir.module.module,description:base.module_athera_asset
+msgid ""
+"A separate Assets app: asset categories per Indonesian fiscal group, "
+"straight-line and declining-balance depreciation posted monthly, a fiscal "
+"depreciation schedule with the fiscal correction per year, assets created "
+"from vendor-bill lines, sale and scrapping, capitalised additions, "
+"revaluation and impairment."
+msgstr "Aplikasi Aset tersendiri: kategori aset per kelompok fiskal Indonesia, penyusutan garis lurus dan saldo menurun yang diposting bulanan, jadwal penyusutan fiskal dengan koreksi fiskal per tahun, aset dibuat dari baris tagihan vendor, penjualan dan penghapusan, penambahan yang dikapitalisasi, revaluasi dan penurunan nilai."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__cumulative
+msgid "Accumulated"
+msgstr "Akumulasi"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__depreciated_amount
+msgid "Accumulated Depreciation"
+msgstr "Akumulasi Penyusutan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_depreciation_id
+msgid "Accumulated Depreciation Account"
+msgstr "Akun Akumulasi Penyusutan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__acquisition_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__acquisition_date
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Acquisition Date"
+msgstr "Tanggal Perolehan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Acquisition Month"
+msgstr "Bulan Perolehan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_asset
+#: model:res.groups,comment:athera_asset.group_manager
+msgid ""
+"Also asset categories (accounts, methods) and setting assets back to draft."
+msgstr "Juga kategori aset (akun, metode) dan mengembalikan aset ke draft."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__amount
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid "Apply"
+msgstr "Terapkan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__asset_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__asset_id
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Asset"
+msgstr "Aset"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_asset_id
+msgid "Asset Account"
+msgstr "Akun Aset"
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_category
+#: model:ir.ui.menu,name:athera_asset.menu_asset_category
+msgid "Asset Categories"
+msgstr "Kategori Aset"
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_category
+msgid "Asset Category"
+msgstr "Kategori Aset"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_bill_asset_count
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_bill_asset_count
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__asset_count
+msgid "Asset Count"
+msgstr "Jumlah Aset"
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_line
+msgid "Asset Depreciation Line"
+msgstr "Baris Penyusutan Aset"
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_change
+msgid "Asset Value Change"
+msgstr "Perubahan Nilai Aset"
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__asset_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset
+#: model:ir.ui.menu,name:athera_asset.menu_assets
+#: model:ir.ui.menu,name:athera_asset.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_move_form_athera_asset
+msgid "Assets"
+msgstr "Aset"
+
+#. module: athera_asset
+#: model:res.groups.privilege,name:athera_asset.res_groups_privilege_athera_asset
+msgid "Assets App"
+msgstr "Aplikasi Aset"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model,name:athera_asset.model_athera_asset_overview
+msgid "Assets Overview"
+msgstr "Ikhtisar Aset"
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset
+msgid ""
+"Assets also come from vendor bills when the bill line uses a category's "
+"asset account."
+msgstr "Aset juga dibuat dari tagihan vendor bila baris tagihan memakai akun aset sebuah kategori."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_bank_statement_line__athera_bill_asset_ids
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__athera_bill_asset_ids
+msgid "Assets from this Bill"
+msgstr "Aset dari Tagihan Ini"
+
+#. module: athera_asset
+#: model:ir.actions.server,name:athera_asset.cron_post_depreciation_ir_actions_server
+msgid "Assets: post due depreciation"
+msgstr "Aset: posting penyusutan jatuh tempo"
+
+#. module: athera_asset
+#: model:ir.module.module,shortdesc:base.module_athera_asset
+msgid "Athera Assets"
+msgstr "Athera Aset"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__bill_line_id
+msgid "Bill Line"
+msgstr "Baris Tagihan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__book_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__book_value_after
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__book_value
+msgid "Book Value"
+msgstr "Nilai Buku"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Book value:"
+msgstr "Nilai buku:"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Buildings are depreciated for tax with the straight-line method only."
+msgstr "Bangunan disusutkan secara fiskal hanya dengan metode garis lurus."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_modify_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__added_value
+msgid "Capitalised"
+msgstr "Dikapitalisasi"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__capitalize
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__capitalize
+msgid "Capitalised Addition"
+msgstr "Penambahan Dikapitalisasi"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_modify__account_id
+msgid ""
+"Capitalised addition: e.g. payable clearing; revaluation: revaluation "
+"surplus; impairment: impairment expense."
+msgstr "Penambahan dikapitalisasi: mis. akun kliring utang; revaluasi: surplus revaluasi; penurunan nilai: beban penurunan nilai."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__category_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__category_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__category_id
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Category %(category)s needs: %(missing)s."
+msgstr "Kategori %(category)s memerlukan: %(missing)s."
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_modify
+msgid "Change Asset Value"
+msgstr "Ubah Nilai Aset"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__change_count
+msgid "Change Count"
+msgstr "Jumlah Perubahan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Change Value"
+msgstr "Ubah Nilai"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Choose the customer for the sale invoice."
+msgstr "Pilih pelanggan untuk faktur penjualan."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__closing_value
+msgid "Closing Fiscal Book Value"
+msgstr "Nilai Sisa Buku Fiskal Akhir"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__commercial_disposal_value
+msgid "Commercial Book Value at Disposal"
+msgstr "Nilai Buku Komersial saat Pelepasan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__commercial_amount
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Commercial Depreciation"
+msgstr "Penyusutan Komersial"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__company_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_asset
+#: model:ir.ui.menu,name:athera_asset.menu_configuration
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__running
+msgid "Confirmed Asset"
+msgstr "Aset Terkonfirmasi"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__original_value
+msgid "Cost"
+msgstr "Harga Perolehan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__account_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__account_id
+msgid "Counterpart Account"
+msgstr "Akun Lawan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_invoice
+msgid "Create Draft Customer Invoice"
+msgstr "Buat Draft Faktur Pelanggan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_list
+msgid "Create Indonesian Fiscal Categories"
+msgstr "Buat Kategori Fiskal Indonesia"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_from_bill
+msgid "Create from Bill"
+msgstr "Buat dari Tagihan"
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_category
+msgid "Create the asset categories"
+msgstr "Buat kategori aset"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__create_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Created by Me"
+msgstr "Dibuat oleh Saya"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__create_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+msgid "Creates from Bills"
+msgstr "Membuat dari Tagihan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__currency_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__book_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__book_value
+msgid "Current Book Value"
+msgstr "Nilai Buku Saat Ini"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__partner_id
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__date
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_method__degressive
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__method__degressive
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__method__degressive
+msgid "Declining Balance"
+msgstr "Saldo Menurun"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__amount
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Depreciation"
+msgstr "Penyusutan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_line.py:0
+msgid "Depreciation %(asset)s %(month)s"
+msgstr "Penyusutan %(asset)s %(month)s"
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_line
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__line_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset_line
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Depreciation Board"
+msgstr "Jadwal Penyusutan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+msgid "Depreciation Due"
+msgstr "Penyusutan Jatuh Tempo"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_expense_id
+msgid "Depreciation Expense Account"
+msgstr "Akun Beban Penyusutan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__depreciation_start
+msgid "Depreciation Start"
+msgstr "Mulai Penyusutan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__depreciation_year
+msgid "Depreciation This Fiscal Year"
+msgstr "Penyusutan Tahun Buku Ini"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__depreciation_month
+msgid "Depreciation This Month"
+msgstr "Penyusutan Bulan Ini"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid ""
+"Depreciation is posted up to the month before the disposal; the book value goes to the disposal gain/loss\n"
+"                    account, which the sale invoice credits with the price."
+msgstr ""
+"Penyusutan diposting sampai bulan sebelum pelepasan; nilai buku masuk ke akun laba/rugi pelepasan\n"
+"                    aset, yang dikredit faktur penjualan sebesar harga jual."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Depreciation of that month is already posted; pick a later date."
+msgstr "Penyusutan bulan itu sudah diposting; pilih tanggal yang lebih baru."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__display_name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__disposal_date
+msgid "Disposal Date"
+msgstr "Tanggal Pelepasan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__disposal_move_id
+msgid "Disposal Entry"
+msgstr "Jurnal Pelepasan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__account_disposal_id
+msgid "Disposal Gain/Loss Account"
+msgstr "Akun Laba/Rugi Pelepasan Aset"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Disposal of %s"
+msgstr "Pelepasan %s"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Disposals"
+msgstr "Pelepasan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid "Dispose"
+msgstr "Lepaskan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Dispose / Sell"
+msgstr "Lepas / Jual"
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset_dispose
+msgid "Dispose of or Sell an Asset"
+msgstr "Lepas atau Jual Aset"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__disposed
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Disposed"
+msgstr "Dilepas"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Disposed on %(date)s (%(mode)s)."
+msgstr "Dilepas pada %(date)s (%(mode)s)."
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__draft
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Draft"
+msgstr "Draft"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__draft
+msgid "Draft Asset"
+msgstr "Draft Aset"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__draft_bill_count
+msgid "Draft Assets from Bills"
+msgstr "Draft Aset dari Tagihan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Due"
+msgstr "Jatuh Tempo"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_modify__remaining_months
+msgid "Empty keeps the current end of life."
+msgstr "Kosong = akhir masa manfaat tetap."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Enter a positive amount and the counterpart account."
+msgstr "Isi jumlah positif dan akun lawannya."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Enter the remaining useful life."
+msgstr "Isi sisa masa manfaat."
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__depreciation_start
+msgid ""
+"First month of depreciation; PMK 72/2023: the month of acquisition, counted "
+"in full."
+msgstr "Bulan pertama penyusutan; PMK 72/2023: bulan perolehan, dihitung penuh."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_disposal_value
+msgid "Fiscal Book Value at Disposal"
+msgstr "Nilai Sisa Buku Fiskal saat Pelepasan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__correction
+msgid "Fiscal Correction"
+msgstr "Koreksi Fiskal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_cost
+msgid "Fiscal Cost"
+msgstr "Harga Perolehan Fiskal"
+
+#. module: athera_asset
+#: model:ir.actions.act_window,name:athera_asset.action_asset_fiscal_line
+#: model:ir.model,name:athera_asset.model_athera_asset_fiscal_line
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__amount
+#: model:ir.ui.menu,name:athera_asset.menu_asset_fiscal_line
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_pivot
+msgid "Fiscal Depreciation"
+msgstr "Penyusutan Fiskal"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Fiscal Depreciation (PMK 72/2023)"
+msgstr "Penyusutan Fiskal (PMK 72/2023)"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_group
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__fiscal_group
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_group
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Fiscal Group"
+msgstr "Kelompok Fiskal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_method
+msgid "Fiscal Method"
+msgstr "Metode Fiskal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_line_ids
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Fiscal Schedule"
+msgstr "Jadwal Fiskal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_months
+msgid "Fiscal Useful Life (months)"
+msgstr "Masa Manfaat Fiskal (bulan)"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_year
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Fiscal Year"
+msgstr "Tahun Pajak"
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_fiscal_line
+msgid ""
+"Fiscal depreciation per tax year (PMK 72/2023) next to the commercial "
+"depreciation, for the SPT attachment and the fiscal correction."
+msgstr "Penyusutan fiskal per tahun pajak (PMK 72/2023) di samping penyusutan komersial, untuk lampiran SPT dan koreksi fiskal."
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_athera_asset
+msgid "Fixed Asset"
+msgstr "Aset Tetap"
+
+#. module: athera_asset
+#: model:ir.module.module,summary:base.module_athera_asset
+msgid ""
+"Fixed assets: depreciation board, Indonesian fiscal groups (PMK 72/2023), "
+"assets from bills, disposal"
+msgstr "Aset tetap: jadwal penyusutan, kelompok fiskal Indonesia (PMK 72/2023), aset dari tagihan, pelepasan"
+
+#. module: athera_asset
+#: model:res.groups,comment:athera_asset.group_user
+msgid ""
+"Fixed assets: register, confirm, post depreciation, dispose and change "
+"values."
+msgstr "Aset tetap: daftar, konfirmasi, posting penyusutan, pelepasan dan perubahan nilai."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Partner)"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__opening_date
+msgid ""
+"For an asset taken over from earlier books: the opening depreciation below "
+"covers the months up to this date; the board starts in the next month."
+msgstr "Untuk aset yang diambil alih dari pembukuan sebelumnya: akumulasi penyusutan awal di bawah mencakup bulan-bulan sampai tanggal ini; jadwal dimulai bulan berikutnya."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid ""
+"For an asset taken over from earlier books; post its opening balances with a"
+" journal entry."
+msgstr "Untuk aset yang diambil alih dari pembukuan sebelumnya; posting saldo awalnya dengan jurnal."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "From Bill"
+msgstr "Dari Tagihan"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__fiscal_months
+msgid ""
+"From the fiscal group; a permanent building may use its real useful life "
+"above 20 years (PMK 72/2023 Pasal 6)."
+msgstr "Dari kelompok fiskal; bangunan permanen boleh memakai masa manfaat sebenarnya di atas 20 tahun (PMK 72/2023 Pasal 6)."
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__closed
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Fully Depreciated"
+msgstr "Habis Disusutkan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__value
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__gross_value
+msgid "Gross Value"
+msgstr "Nilai Bruto"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Gross value:"
+msgstr "Nilai bruto:"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g1
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g1
+msgid "Group 1 (4 years)"
+msgstr "Kelompok 1 (4 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g2
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g2
+msgid "Group 2 (8 years)"
+msgstr "Kelompok 2 (8 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g3
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g3
+msgid "Group 3 (16 years)"
+msgstr "Kelompok 3 (16 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__g4
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__g4
+msgid "Group 4 (20 years)"
+msgstr "Kelompok 4 (20 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_account_move__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_error
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, ada pesan yang gagal terkirim."
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__impair
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__impair
+msgid "Impairment"
+msgstr "Penurunan Nilai"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__journal_id
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__move_ids
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Journal Entries"
+msgstr "Jurnal"
+
+#. module: athera_asset
+#: model:ir.model,name:athera_asset.model_account_move
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__move_id
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__move_id
+msgid "Journal Entry"
+msgstr "Jurnal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__write_uid
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__write_date
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__due_count
+msgid "Lines Due, Not Posted"
+msgstr "Baris Jatuh Tempo, Belum Diposting"
+
+#. module: athera_asset
+#: model:res.groups,name:athera_asset.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols mis. checklist"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__method
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__method
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__fiscal_method
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "Method"
+msgstr "Metode"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__mode
+msgid "Mode"
+msgstr "Jenis"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__move_count
+msgid "Move Count"
+msgstr "Jumlah Jurnal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__name
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__salvage_value
+msgid "Never depreciated (commercial board only; the fiscal value is 0)."
+msgstr "Tidak pernah disusutkan (hanya jadwal komersial; nilai sisa fiskal = 0)."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__months
+msgid "New Useful Life (months)"
+msgstr "Masa Manfaat Baru (bulan)"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__create_from_bill__no
+#: model:res.groups.privilege,placeholder:athera_asset.res_groups_privilege_athera_asset
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__building_np
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__building_np
+msgid "Non-permanent Building (10 years)"
+msgstr "Bangunan Tidak Permanen (10 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__none
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__none
+msgid "Not Depreciated for Tax"
+msgstr "Bukan Objek Penyusutan Fiskal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Notes"
+msgstr "Catatan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: athera_asset
+#: model:ir.model.constraint,message:athera_asset.constraint_athera_asset_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Only a running asset without posted entries can go back to draft."
+msgstr "Hanya aset berjalan tanpa jurnal terposting yang dapat dikembalikan ke draft."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "Only draft assets can be deleted."
+msgstr "Hanya aset draft yang dapat dihapus."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "Only one category per asset account can create assets from bills."
+msgstr "Hanya satu kategori per akun aset yang dapat membuat aset dari tagihan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "Only running assets can be changed."
+msgstr "Hanya aset berjalan yang dapat diubah."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Only running or fully depreciated assets can be disposed."
+msgstr "Hanya aset berjalan atau habis disusutkan yang dapat dilepas."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__opening_depreciation
+msgid "Opening Accumulated Depreciation"
+msgstr "Akumulasi Penyusutan Awal"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Opening Balance"
+msgstr "Saldo Awal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__opening_date
+msgid "Opening Depreciation Up To"
+msgstr "Penyusutan Awal s.d."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_fiscal_line__opening_value
+msgid "Opening Fiscal Book Value"
+msgstr "Nilai Sisa Buku Fiskal Awal"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__fiscal_opening_depreciation
+msgid "Opening Fiscal Depreciation"
+msgstr "Penyusutan Fiskal Awal"
+
+#. module: athera_asset
+#: model:ir.actions.server,name:athera_asset.action_overview
+#: model:ir.ui.menu,name:athera_asset.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_group__building
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__fiscal_group__building
+msgid "Permanent Building (20 years)"
+msgstr "Bangunan Permanen (20 tahun)"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_fiscal_line__correction
+msgid ""
+"Positive: add back to the commercial profit (commercial depreciation above "
+"fiscal; on disposal the fiscal loss is smaller)."
+msgstr "Positif: ditambahkan ke laba komersial (penyusutan komersial di atas fiskal; saat pelepasan rugi fiskal lebih kecil)."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Post Depreciation up to Today"
+msgstr "Posting Penyusutan s.d. Hari Ini"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Post Due Depreciation"
+msgstr "Posting Penyusutan Jatuh Tempo"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_line__posted
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "Posted"
+msgstr "Terposting"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__reason
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__code
+msgid "Reference"
+msgstr "Referensi"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "Register"
+msgstr "Daftar Aset"
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset
+msgid "Register a fixed asset"
+msgstr "Daftarkan aset tetap"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__remaining_months
+msgid "Remaining Useful Life (months)"
+msgstr "Sisa Masa Manfaat (bulan)"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Remove the depreciation board and set this asset back to draft?"
+msgstr "Hapus jadwal penyusutan dan kembalikan aset ini ke draft?"
+
+#. module: athera_asset
+#: model:ir.ui.menu,name:athera_asset.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__activity_user_id
+msgid "Responsible User"
+msgstr "Penanggung Jawab"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__revalue
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__revalue
+msgid "Revaluation Increase"
+msgstr "Revaluasi Naik"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__state__running
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Running"
+msgstr "Berjalan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_overview__running_count
+msgid "Running Assets"
+msgstr "Aset Berjalan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_dispose__mode__sale
+msgid "Sale"
+msgstr "Jual"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__sale_invoice_id
+msgid "Sale Invoice"
+msgstr "Faktur Penjualan"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_dispose__price
+msgid "Sale Price"
+msgstr "Harga Jual"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "Sale of asset %s"
+msgstr "Penjualan aset %s"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__salvage_value
+msgid "Salvage Value"
+msgstr "Nilai Sisa"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_dispose__mode__scrap
+msgid "Scrap"
+msgstr "Hapus"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "Set the asset account to create assets from bills."
+msgstr "Isi akun aset untuk membuat aset dari tagihan."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Set to Draft"
+msgstr "Kembalikan ke Draft"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: tenggat sudah lewat\n"
+"Hari ini: aktivitas hari ini\n"
+"Direncanakan: aktivitas mendatang."
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__fiscal_method__linear
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset__method__linear
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_category__method__linear
+msgid "Straight Line"
+msgstr "Garis Lurus"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset_category__account_disposal_id
+msgid ""
+"Takes the book value when an asset is disposed and the price when it is "
+"sold."
+msgstr "Menerima nilai buku saat aset dilepas dan harga jual saat aset dijual."
+
+#. module: athera_asset
+#: model:ir.model.constraint,message:athera_asset.constraint_athera_asset_value_positive
+msgid "The cost must be positive."
+msgstr "Harga perolehan harus positif."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "The date cannot be in the future."
+msgstr "Tanggal tidak boleh di masa depan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "The disposal date cannot be in the future."
+msgstr "Tanggal pelepasan tidak boleh di masa depan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_dispose.py:0
+msgid "The disposal date is before the start of depreciation."
+msgstr "Tanggal pelepasan sebelum awal penyusutan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/wizard/asset_modify.py:0
+msgid "The impairment cannot exceed the book value."
+msgstr "Penurunan nilai tidak boleh melebihi nilai buku."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "The salvage value must be below the cost."
+msgstr "Nilai sisa harus di bawah harga perolehan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: code:addons/athera_asset/models/asset_category.py:0
+msgid "The useful life must be at least one month."
+msgstr "Masa manfaat paling sedikit satu bulan."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/account_move.py:0
+msgid ""
+"These assets from the bill already have entries; dispose of or reverse them "
+"first: %s"
+msgstr "Aset dari tagihan ini sudah memiliki jurnal; lepaskan atau balik dulu: %s"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "This asset cannot be changed or disposed in its current state."
+msgstr "Aset ini tidak dapat diubah atau dilepas pada status saat ini."
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "This fiscal year (posted):"
+msgstr "Tahun buku ini (terposting):"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "This month:"
+msgstr "Bulan ini:"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_dispose_form
+msgid "This posts the disposal entry and cannot be undone here. Continue?"
+msgstr "Ini memposting jurnal pelepasan dan tidak dapat dibatalkan di sini. Lanjutkan?"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "To Confirm"
+msgstr "Untuk Dikonfirmasi"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_search
+msgid "To Post"
+msgstr "Belum Diposting"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_line_list
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_change__change_type
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_modify__change_type
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: athera_asset
+#: model:ir.model.fields,help:athera_asset.field_athera_asset__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada record."
+
+#. module: athera_asset
+#: model_terms:ir.actions.act_window,help:athera_asset.action_asset_category
+msgid ""
+"Use <b>Create Indonesian Fiscal Categories</b> for groups 1–4 and buildings "
+"(PMK 72/2023), then set their accounts."
+msgstr "Gunakan <b>Buat Kategori Fiskal Indonesia</b> untuk kelompok 1–4 dan bangunan (PMK 72/2023), lalu isi akunnya."
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__months
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset_category__months
+msgid "Useful Life (months)"
+msgstr "Masa Manfaat (bulan)"
+
+#. module: athera_asset
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_change__change_type__life
+#: model:ir.model.fields.selection,name:athera_asset.selection__athera_asset_modify__change_type__life
+msgid "Useful Life Only"
+msgstr "Masa Manfaat Saja"
+
+#. module: athera_asset
+#: model:res.groups,name:athera_asset.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+#: model:ir.actions.act_window,name:athera_asset.action_asset_change
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__change_ids
+#: model:ir.ui.menu,name:athera_asset.menu_asset_change
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_graph
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_change_pivot
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Value Changes"
+msgstr "Perubahan Nilai"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "Values"
+msgstr "Nilai"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__partner_id
+msgid "Vendor"
+msgstr "Vendor"
+
+#. module: athera_asset
+#: model:ir.model.fields,field_description:athera_asset.field_athera_asset__bill_move_id
+msgid "Vendor Bill"
+msgstr "Tagihan Vendor"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_fiscal_line_search
+msgid "With Correction"
+msgstr "Dengan Koreksi"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "You are not allowed to do this on assets."
+msgstr "Anda tidak diizinkan melakukan ini pada aset."
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "asset_id"
+msgstr "asset_id"
+
+#. module: athera_asset
+#. odoo-python
+#: code:addons/athera_asset/models/asset.py:0
+msgid "athera_asset_id"
+msgstr "athera_asset_id"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "draft assets from vendor bills"
+msgstr "draft aset dari tagihan vendor"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_form
+msgid "e.g. Delivery Van"
+msgstr "mis. Mobil Boks"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_asset_category_form
+msgid "e.g. Office Equipment"
+msgstr "mis. Peralatan Kantor"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "lines due, not posted"
+msgstr "baris jatuh tempo, belum diposting"
+
+#. module: athera_asset
+#: model_terms:ir.ui.view,arch_db:athera_asset.view_overview_kanban
+msgid "running assets"
+msgstr "aset berjalan"
