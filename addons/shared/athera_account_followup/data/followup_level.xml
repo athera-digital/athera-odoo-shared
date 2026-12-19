@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="level_reminder_1" model="athera.followup.level">
+        <field name="name">Reminder 1</field>
+        <field name="sequence">10</field>
+        <field name="delay">3</field>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+    </record>
+    <record id="level_reminder_2" model="athera.followup.level">
+        <field name="name">Reminder 2</field>
+        <field name="sequence">20</field>
+        <field name="delay">15</field>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+    </record>
+    <record id="level_final" model="athera.followup.level">
+        <field name="name">Final Notice</field>
+        <field name="sequence">30</field>
+        <field name="delay">30</field>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+    </record>
+</odoo>

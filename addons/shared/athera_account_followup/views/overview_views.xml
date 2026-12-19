@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.finance.overview.kanban.followup</field>
+        <field name="model">athera.finance.overview</field>
+        <field name="inherit_id" ref="athera_finance.view_overview_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_payable']" position="after">
+                <button name="action_open_followup" type="object" class="btn btn-link p-0 d-block text-start">
+                    <field name="followup_count"/> customers to remind
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

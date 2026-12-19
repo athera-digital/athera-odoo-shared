@@ -1,0 +1,26 @@
+{
+    "name": "Athera Payment Follow-up",
+    "summary": "Overdue customer invoices: follow-up levels, reminder e-mail, WhatsApp link and log in the Finance app",
+    "description": "Follow-up levels by days overdue, a status list of customers to remind, reminder e-mails, "
+    "WhatsApp click-to-chat messages, postpone and exclude, and a follow-up log.",
+    "version": "20.0.1.0.0",
+    "category": "Accounting/Accounting",
+    "author": "PT Athera Digital Solution",
+    "website": "https://athera-digital.com",
+    "license": "Other proprietary",
+    "depends": ["athera_finance", "mail"],
+    "data": [
+        "security/ir.access.csv",
+        "data/mail_template.xml",
+        "data/followup_level.xml",
+        "views/followup_level_views.xml",
+        "views/followup_partner_views.xml",
+        "views/followup_log_views.xml",
+        "views/followup_send_views.xml",
+        "views/res_partner_views.xml",
+        "views/overview_views.xml",
+        "views/menus.xml",
+    ],
+    "images": ["static/description/icon.png"],
+    "installable": True,
+}
