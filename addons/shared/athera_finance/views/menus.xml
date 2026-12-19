@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Finance" sequence="57"
+              groups="athera_finance.group_user"
+              web_icon="athera_finance,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_overview" sequence="1"/>
+        <menuitem id="menu_bank" name="Bank and Cash" sequence="10">
+            <menuitem id="menu_bank_transactions" name="Bank Transactions" action="action_bank_transactions" sequence="10"/>
+            <menuitem id="menu_transfer" name="Internal Transfer" action="action_transfer_wizard" sequence="40"/>
+            <menuitem id="menu_bank_dashboard" name="Bank Dashboard" action="account.open_account_journal_dashboard_kanban" sequence="50"/>
+        </menuitem>
+        <menuitem id="menu_payments" name="Payments" sequence="20">
+            <menuitem id="menu_payments_inbound" name="Customer Payments" action="account.action_account_payments" sequence="10"/>
+            <menuitem id="menu_payments_outbound" name="Vendor Payments" action="account.action_account_payments_payable" sequence="20"/>
+            <menuitem id="menu_payments_transfers" name="Internal Transfers" action="action_payments_transfers" sequence="30"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="30">
+            <menuitem id="menu_cashflow" name="Cash-flow Analysis" action="account.action_account_cashflow_analysis" sequence="10"/>
+        </menuitem>
+        <menuitem id="menu_configuration" name="Configuration" sequence="90" groups="athera_finance.group_manager">
+            <menuitem id="menu_liquidity_journals" name="Bank and Cash Journals" action="action_liquidity_journals" sequence="10"/>
+        </menuitem>
+    </menuitem>
+
+    <!-- Menus moved into this app (given back by the uninstall hook) -->
+    <record id="athera_bank_statement_import.menu_athera_bank_statement_import" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_bank"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="athera_bank_reconcile.menu_athera_bank_reconcile" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_bank"/>
+        <field name="sequence">30</field>
+    </record>
+    <!-- CE payment menus of Invoicing: archived while this app is installed (the uninstall hook restores them) -->
+    <record id="account.menu_action_account_payments_receivable" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="account.menu_action_account_payments_payable" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

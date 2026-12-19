@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_finance_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:15+0000\n"
+"PO-Revision-Date: 2026-12-19 11:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_finance_accounting
+#: model:ir.module.module,shortdesc:base.module_athera_finance_accounting
+msgid "Athera Finance + Accounting"
+msgstr "Athera Keuangan + Akuntansi"
+
+#. module: athera_finance_accounting
+#: model:res.groups,name:athera_finance_accounting.group_cfo
+msgid "CFO / Chief Accountant"
+msgstr "CFO / Kepala Akuntansi"
+
+#. module: athera_finance_accounting
+#: model:res.groups.privilege,name:athera_finance_accounting.res_groups_privilege_cfo
+msgid "Finance and Accounting"
+msgstr "Keuangan dan Akuntansi"
+
+#. module: athera_finance_accounting
+#: model:ir.module.module,summary:base.module_athera_finance_accounting
+msgid ""
+"Glue: CFO / Chief Accountant role with both Finance and Accounting manager "
+"rights"
+msgstr "Penghubung: peran CFO / Kepala Akuntansi dengan hak manajer Keuangan dan Akuntansi"
+
+#. module: athera_finance_accounting
+#: model:res.groups,comment:athera_finance_accounting.group_cfo
+msgid "Manager of both the Finance and the Accounting app."
+msgstr "Manajer aplikasi Keuangan dan Akuntansi sekaligus."
+
+#. module: athera_finance_accounting
+#: model:res.groups.privilege,placeholder:athera_finance_accounting.res_groups_privilege_cfo
+msgid "No"
+msgstr "Tidak"
