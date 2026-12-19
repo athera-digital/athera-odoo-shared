@@ -1,0 +1,327 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_accounting_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:35+0000\n"
+"PO-Revision-Date: 2026-12-19 11:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__account_id
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_search
+msgid "Account"
+msgstr "Akun"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_accounting_reports
+#: model:ir.module.module,shortdesc:base.module_athera_accounting_reports
+msgid "Athera Accounting Reports"
+msgstr "Athera Laporan Akuntansi"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__cash_flow_id
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_pivot
+msgid "Cash Flow"
+msgstr "Arus Kas"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_search
+msgid "Cash In"
+msgstr "Kas Masuk"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_search
+msgid "Cash Out"
+msgstr "Kas Keluar"
+
+#. module: athera_accounting_reports
+#. odoo-python
+#: code:addons/athera_accounting_reports/wizard/cash_flow.py:0
+#: model:ir.actions.act_window,name:athera_accounting_reports.action_cash_flow
+#: model:ir.model,name:athera_accounting_reports.model_athera_accounting_cash_flow
+#: model:ir.ui.menu,name:athera_accounting_reports.menu_cash_flow
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_form
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_result_form
+msgid "Cash-flow Statement"
+msgstr "Laporan Arus Kas"
+
+#. module: athera_accounting_reports
+#: model:ir.model,name:athera_accounting_reports.model_athera_accounting_cash_flow_line
+msgid "Cash-flow Statement Line"
+msgstr "Baris Laporan Arus Kas"
+
+#. module: athera_accounting_reports
+#. odoo-python
+#: code:addons/athera_accounting_reports/wizard/cash_flow.py:0
+msgid "Cash-flow Statement Lines"
+msgstr "Baris Laporan Arus Kas"
+
+#. module: athera_accounting_reports
+#: model:ir.module.module,description:base.module_athera_accounting_reports
+msgid ""
+"Cash-flow statement (direct method: operating, investing, financing, "
+"unreconciled) that ties opening and closing cash, and a tax summary of "
+"output and input tax per tax and month (list, pivot, graph)."
+msgstr "Laporan arus kas (metode langsung: operasi, investasi, pendanaan, belum direkonsiliasi) yang mencocokkan kas awal dan akhir, serta ringkasan pajak keluaran dan masukan per pajak dan bulan (list, pivot, grafik)."
+
+#. module: athera_accounting_reports
+#: model:ir.module.module,summary:base.module_athera_accounting_reports
+msgid ""
+"Cash-flow statement and tax summary (PPN) for the Athera Accounting app"
+msgstr "Laporan arus kas dan ringkasan pajak (PPN) untuk aplikasi Athera Akuntansi"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__closing_cash
+msgid "Closing Cash"
+msgstr "Kas Akhir"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__company_id
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__create_uid
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__create_date
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,help:athera_accounting_reports.field_athera_accounting_tax_summary__tax_amount
+msgid ""
+"Credit minus debit on the tax account: output tax positive, input tax "
+"negative; the total is the net tax payable."
+msgstr "Kredit dikurangi debit pada akun pajak: pajak keluaran positif, pajak masukan negatif; totalnya adalah pajak terutang bersih."
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__currency_id
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__currency_id
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__date
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__date_from
+msgid "Date From"
+msgstr "Dari Tanggal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__date_to
+msgid "Date To"
+msgstr "Sampai Tanggal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__display_name
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__display_name
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__move_id
+msgid "Document"
+msgstr "Dokumen"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__financing
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_cash_flow_line__section__financing
+msgid "Financing Activities"
+msgstr "Aktivitas Pendanaan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__id
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__id
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Input Tax"
+msgstr "Pajak Masukan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_tax_summary__type_tax_use__purchase
+msgid "Input Tax (Purchases)"
+msgstr "Pajak Masukan (Pembelian)"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__investing
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_cash_flow_line__section__investing
+msgid "Investing Activities"
+msgstr "Aktivitas Investasi"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_list
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_result_form
+msgid "Journal items"
+msgstr "Item jurnal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__write_uid
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__write_date
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__line_ids
+msgid "Line"
+msgstr "Baris"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_result_form
+msgid "Lines (pivot, graph)"
+msgstr "Baris (pivot, grafik)"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__move_line_id
+msgid "Move Line"
+msgstr "Item Jurnal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__net_change
+msgid "Net Change"
+msgstr "Perubahan Bersih"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_list
+msgid "Open document"
+msgstr "Buka dokumen"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__opening_cash
+msgid "Opening Cash"
+msgstr "Kas Awal"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__operating
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_cash_flow_line__section__operating
+msgid "Operating Activities"
+msgstr "Aktivitas Operasi"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_tax_summary__type_tax_use__none
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Output Tax"
+msgstr "Pajak Keluaran"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_tax_summary__type_tax_use__sale
+msgid "Output Tax (Sales)"
+msgstr "Pajak Keluaran (Penjualan)"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__partner_id
+msgid "Partner"
+msgstr "Mitra"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow_line__section
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_search
+msgid "Section"
+msgstr "Bagian"
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_form
+msgid "Show"
+msgstr "Tampilkan"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__tax_amount
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__tax_id
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Tax"
+msgstr "Pajak"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__base_amount
+msgid "Tax Base"
+msgstr "DPP"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__tax_group_id
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Tax Group"
+msgstr "Grup Pajak"
+
+#. module: athera_accounting_reports
+#: model:ir.actions.act_window,name:athera_accounting_reports.action_tax_summary
+#: model:ir.model,name:athera_accounting_reports.model_athera_accounting_tax_summary
+#: model:ir.ui.menu,name:athera_accounting_reports.menu_tax_summary
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_graph
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_pivot
+msgid "Tax Summary"
+msgstr "Ringkasan Pajak"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_tax_summary__type_tax_use
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_search
+msgid "Tax Type"
+msgstr "Jenis Pajak"
+
+#. module: athera_accounting_reports
+#. odoo-python
+#: code:addons/athera_accounting_reports/wizard/cash_flow.py:0
+msgid "The start date must be before the end date."
+msgstr "Tanggal awal harus sebelum tanggal akhir."
+
+#. module: athera_accounting_reports
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_line_list
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_cash_flow_result_form
+#: model_terms:ir.ui.view,arch_db:athera_accounting_reports.view_tax_summary_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_accounting_reports
+#: model:ir.model.fields,field_description:athera_accounting_reports.field_athera_accounting_cash_flow__unreconciled
+#: model:ir.model.fields.selection,name:athera_accounting_reports.selection__athera_accounting_cash_flow_line__section__unreconciled
+msgid "Unreconciled Bank Transactions"
+msgstr "Transaksi Bank Belum Direkonsiliasi"

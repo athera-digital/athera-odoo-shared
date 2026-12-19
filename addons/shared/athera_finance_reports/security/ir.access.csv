@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_finance_aged_user,athera.finance.aged,athera.finance.aged,athera_finance.group_user,r,
+access_athera_finance_partner_ledger_user,athera.finance.partner.ledger,athera.finance.partner.ledger,athera_finance.group_user,crud,
+access_athera_finance_partner_ledger_line_user,athera.finance.partner.ledger.line,athera.finance.partner.ledger.line,athera_finance.group_user,crud,
+athera_finance_aged_comp_rule,Aged multi-company,athera.finance.aged,,crud,"[('company_id', 'in', company_ids)]"

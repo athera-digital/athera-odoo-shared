@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cash_flow_form" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.form</field>
+        <field name="model">athera.accounting.cash.flow</field>
+        <field name="arch" type="xml">
+            <form string="Cash-flow Statement">
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Show" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cash_flow_result_form" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.result.form</field>
+        <field name="model">athera.accounting.cash.flow</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Cash-flow Statement" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_lines" type="object" string="Lines (pivot, graph)" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>Cash-flow Statement</h1>
+                        <h3><field name="date_from" readonly="1" class="oe_inline"/> – <field name="date_to" readonly="1" class="oe_inline"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="opening_cash"/>
+                            <field name="operating"/>
+                            <field name="investing"/>
+                            <field name="financing"/>
+                            <field name="unreconciled"/>
+                            <field name="net_change"/>
+                            <field name="closing_cash"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="section"/>
+                            <field name="account_id"/>
+                            <field name="amount" sum="Total"/>
+                            <button name="action_open_items" type="object" icon="fa-list" title="Journal items"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cash_flow" model="ir.actions.act_window">
+        <field name="name">Cash-flow Statement</field>
+        <field name="res_model">athera.accounting.cash.flow</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_cash_flow_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_cash_flow_line_list" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.line.list</field>
+        <field name="model">athera.accounting.cash.flow.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="section"/>
+                <field name="account_id"/>
+                <field name="amount" sum="Total"/>
+                <button name="action_open_items" type="object" icon="fa-list" title="Journal items"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cash_flow_line_pivot" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.line.pivot</field>
+        <field name="model">athera.accounting.cash.flow.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Cash Flow">
+                <field name="section" type="row"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_cash_flow_line_graph" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.line.graph</field>
+        <field name="model">athera.accounting.cash.flow.line</field>
+        <field name="arch" type="xml">
+            <graph string="Cash Flow" type="bar">
+                <field name="section"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_cash_flow_line_search" model="ir.ui.view">
+        <field name="name">athera.accounting.cash.flow.line.search</field>
+        <field name="model">athera.accounting.cash.flow.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"/>
+                <filter name="cash_in" string="Cash In" domain="[('amount', '&gt;', 0)]"/>
+                <filter name="cash_out" string="Cash Out" domain="[('amount', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_section" string="Section" context="{'group_by': 'section'}"/>
+                    <filter name="group_account" string="Account" context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

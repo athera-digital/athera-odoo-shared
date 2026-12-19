@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_ledger_form" model="ir.ui.view">
+        <field name="name">athera.finance.partner.ledger.form</field>
+        <field name="model">athera.finance.partner.ledger</field>
+        <field name="arch" type="xml">
+            <form string="Partner Ledger">
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="kind"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Show" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_ledger" model="ir.actions.act_window">
+        <field name="name">Partner Ledger</field>
+        <field name="res_model">athera.finance.partner.ledger</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_partner_ledger_line_list" model="ir.ui.view">
+        <field name="name">athera.finance.partner.ledger.line.list</field>
+        <field name="model">athera.finance.partner.ledger.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="partner_id"/>
+                <field name="opening" sum="Total"/>
+                <field name="debit" sum="Total"/>
+                <field name="credit" sum="Total"/>
+                <field name="closing" sum="Total"/>
+                <button name="action_open_items" type="object" icon="fa-list" title="Journal items"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_partner_ledger_line_pivot" model="ir.ui.view">
+        <field name="name">athera.finance.partner.ledger.line.pivot</field>
+        <field name="model">athera.finance.partner.ledger.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Partner Ledger">
+                <field name="partner_id" type="row"/>
+                <field name="opening" type="measure"/>
+                <field name="debit" type="measure"/>
+                <field name="credit" type="measure"/>
+                <field name="closing" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_partner_ledger_line_graph" model="ir.ui.view">
+        <field name="name">athera.finance.partner.ledger.line.graph</field>
+        <field name="model">athera.finance.partner.ledger.line</field>
+        <field name="arch" type="xml">
+            <graph string="Partner Ledger" type="bar">
+                <field name="partner_id"/>
+                <field name="closing" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_partner_ledger_line_search" model="ir.ui.view">
+        <field name="name">athera.finance.partner.ledger.line.search</field>
+        <field name="model">athera.finance.partner.ledger.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="with_movement" string="With Movement" domain="['|', ('debit', '!=', 0), ('credit', '!=', 0)]"/>
+                <filter name="open_balance" string="Open Balance" domain="[('closing', '!=', 0)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

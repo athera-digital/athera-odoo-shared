@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_aged_receivable" name="Aged Receivable" parent="athera_finance.menu_reporting"
+              action="action_aged_receivable" sequence="20"/>
+    <menuitem id="menu_aged_payable" name="Aged Payable" parent="athera_finance.menu_reporting"
+              action="action_aged_payable" sequence="30"/>
+    <menuitem id="menu_partner_ledger" name="Partner Ledger" parent="athera_finance.menu_reporting"
+              action="action_partner_ledger" sequence="40"/>
+</odoo>
