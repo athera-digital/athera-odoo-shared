@@ -190,8 +190,12 @@ class AtheraDeferral(models.Model):
 
     @api.model
     def _cron_recognize_due(self):
-        lines = self.env["athera.deferral.line"].sudo().search(
-            [("posted", "=", False), ("date", "<=", fields.Date.context_today(self)), ("state", "=", "running")]
+        lines = (
+            self.env["athera.deferral.line"]
+            .sudo()
+            .search(
+                [("posted", "=", False), ("date", "<=", fields.Date.context_today(self)), ("state", "=", "running")]
+            )
         )
         lines._post()
 
