@@ -1,0 +1,187 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_approvals_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 15:21+0000\n"
+"PO-Revision-Date: 2026-12-19 15:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "%(count)s RFQ(s) created."
+msgstr "%(count)s RFQ dibuat."
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "Approval %(name)s refused: %(reason)s"
+msgstr "Persetujuan %(name)s ditolak: %(reason)s"
+
+#. module: athera_approvals_purchase
+#: model:ir.model,name:athera_approvals_purchase.model_athera_approval_request
+msgid "Approval Request"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/purchase_order.py:0
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__athera_approval_count
+msgid "Approval Requests"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals_purchase
+#: model:ir.model,name:athera_approvals_purchase.model_athera_approval_category
+msgid "Approval Type"
+msgstr "Jenis Persetujuan"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__athera_approval_ids
+#: model_terms:ir.ui.view,arch_db:athera_approvals_purchase.purchase_order_form
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "Approved through %(name)s."
+msgstr "Disetujui melalui %(name)s."
+
+#. module: athera_approvals_purchase
+#: model:ir.module.module,shortdesc:base.module_athera_approvals_purchase
+msgid "Athera Approvals - Purchase"
+msgstr "Athera Persetujuan - Pembelian"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__athera_approved_request_id
+msgid "Approved Request"
+msgstr "Pengajuan yang Disetujui"
+
+#. module: athera_approvals_purchase
+#: model:ir.module.module,description:base.module_athera_approvals_purchase
+msgid ""
+"Bridge between Athera Approvals and Purchase: approval types of kind "
+"Purchase Order Approval send purchase orders from a given amount to To "
+"Approve with an approval request (levels by amount); approving the request "
+"approves the order. Approval types of kind Purchase Request create one RFQ "
+"per vendor from the requested products. Smart buttons both ways."
+msgstr "Penghubung Athera Persetujuan dan Pembelian: jenis persetujuan golongan Persetujuan Pesanan Pembelian mengirim pesanan pembelian mulai jumlah tertentu ke status Untuk Disetujui dengan pengajuan persetujuan (tingkat menurut jumlah); menyetujui pengajuan berarti menyetujui pesanan. Jenis golongan Permintaan Pembelian membuat satu RFQ per vendor dari produk yang diminta. Tombol pintar dua arah."
+
+#. module: athera_approvals_purchase
+#: model_terms:ir.ui.view,arch_db:athera_approvals_purchase.view_request_form
+msgid "Create RFQs"
+msgstr "Buat RFQ"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_category__display_name
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_request__display_name
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,help:athera_approvals_purchase.field_athera_approval_category__kind
+msgid ""
+"General: a request on its own. Other kinds come with add-on modules "
+"(purchase, payments)."
+msgstr "Umum: pengajuan yang berdiri sendiri. Jenis lain tersedia lewat modul tambahan (pembelian, pembayaran)."
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_category__id
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_request__id
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_category__kind
+msgid "Kind"
+msgstr "Golongan"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid ""
+"No vendor for: %(products)s. Add a vendor on the product or a contact on the"
+" request."
+msgstr "Belum ada vendor untuk: %(products)s. Tambahkan vendor pada produk atau kontak pada pengajuan."
+
+#. module: athera_approvals_purchase
+#: model:ir.model,name:athera_approvals_purchase.model_purchase_order
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_request__purchase_order_id
+msgid "Purchase Order"
+msgstr "Pesanan Pembelian"
+
+#. module: athera_approvals_purchase
+#: model:athera.approval.category,name:athera_approvals_purchase.category_purchase_order
+#: model:ir.model.fields.selection,name:athera_approvals_purchase.selection__athera_approval_category__kind__purchase_order
+msgid "Purchase Order Approval"
+msgstr "Persetujuan Pesanan Pembelian"
+
+#. module: athera_approvals_purchase
+#: model:athera.approval.category,name:athera_approvals_purchase.category_purchase_request
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_purchase_order__athera_request_id
+#: model:ir.model.fields.selection,name:athera_approvals_purchase.selection__athera_approval_category__kind__purchase_request
+msgid "Purchase Request"
+msgstr "Permintaan Pembelian"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/purchase_order.py:0
+msgid "Purchase order %(name)s"
+msgstr "Pesanan pembelian %(name)s"
+
+#. module: athera_approvals_purchase
+#: model:ir.module.module,summary:base.module_athera_approvals_purchase
+msgid ""
+"Purchase orders above an amount wait for an approval request; approved "
+"purchase requests create RFQs"
+msgstr "Pesanan pembelian di atas jumlah tertentu menunggu pengajuan persetujuan; permintaan pembelian yang disetujui membuat RFQ"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_request__purchase_count
+#: model_terms:ir.ui.view,arch_db:athera_approvals_purchase.view_request_form
+msgid "Purchases"
+msgstr "Pembelian"
+
+#. module: athera_approvals_purchase
+#: model:ir.model.fields,field_description:athera_approvals_purchase.field_athera_approval_request__rfq_ids
+msgid "RFQs"
+msgstr "RFQ"
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "RFQs are created from approved purchase requests."
+msgstr "RFQ dibuat dari permintaan pembelian yang sudah disetujui."
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "RFQs were already created for this request."
+msgstr "RFQ untuk pengajuan ini sudah dibuat."
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/purchase_order.py:0
+msgid "Waiting for approval %(name)s."
+msgstr "Menunggu persetujuan %(name)s."
+
+#. module: athera_approvals_purchase
+#. odoo-python
+#: code:addons/athera_approvals_purchase/models/purchase_order.py:0
+#: code:addons/athera_approvals_purchase/models/request.py:0
+msgid "id"
+msgstr "id"

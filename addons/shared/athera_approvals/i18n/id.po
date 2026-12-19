@@ -1,0 +1,1386 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 15:21+0000\n"
+"PO-Revision-Date: 2026-12-19 15:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "%(user)s withdrew their approval."
+msgstr "%(user)s menarik kembali persetujuannya."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "<span>to</span>"
+msgstr "<span>s.d.</span>"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "A decision can only be withdrawn while the request is waiting."
+msgstr "Keputusan hanya bisa ditarik kembali selama pengajuan masih menunggu."
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_category_code_set
+msgid "A reference prefix is required."
+msgstr "Awalan nomor wajib diisi."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/approver.py:0
+msgid "A required approver of the type cannot be changed."
+msgstr "Penyetuju wajib dari jenis ini tidak bisa diubah."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/approver.py:0
+msgid "A required approver of the type cannot be removed."
+msgstr "Penyetuju wajib dari jenis ini tidak bisa dihapus."
+
+#. module: athera_approvals
+#: model:ir.module.module,description:base.module_athera_approvals
+msgid ""
+"A separate Approvals app: approval types with their own fields (contact, "
+"date, period, amount, quantity, reference, location, products, documents), "
+"approvers per level with a minimum amount, required approvers and minimum "
+"approvals, level-by-level or free-order approval, activities for each "
+"approver, refuse with a reason, withdraw, force approval by managers, and an"
+" overview. Purchase-order, payment and employee-manager rules come with "
+"small add-on modules."
+msgstr "Aplikasi Persetujuan tersendiri: jenis persetujuan dengan isian sendiri (kontak, tanggal, periode, jumlah, kuantitas, referensi, lokasi, produk, dokumen), penyetuju per tingkat dengan jumlah minimum, penyetuju wajib dan jumlah persetujuan minimum, persetujuan bertingkat atau bebas urutan, aktivitas untuk setiap penyetuju, penolakan dengan alasan, tarik kembali, persetujuan paksa oleh manajer, dan ikhtisar. Aturan untuk pesanan pembelian, pembayaran dan atasan karyawan tersedia lewat modul tambahan kecil."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__active
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_approvals
+#: model:ir.actions.act_window,name:athera_approvals.action_all_requests
+#: model:ir.ui.menu,name:athera_approvals.menu_all_requests
+msgid "All Requests"
+msgstr "Semua Pengajuan"
+
+#. module: athera_approvals
+#: model:res.groups,comment:athera_approvals.group_manager
+msgid "Also see all requests, configure approval types and force approval."
+msgstr "Juga melihat semua pengajuan, mengatur jenis persetujuan dan menyetujui secara paksa."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_amount
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_amount
+msgid "Amount Setting"
+msgstr "Pengaturan Jumlah"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_category_dashboard
+msgid "An approvals manager sets up types under Configuration."
+msgstr "Manajer persetujuan mengatur jenis di menu Konfigurasi."
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_approver_user_unique
+msgid "An approver can be listed once per request."
+msgstr "Satu penyetuju hanya boleh tercantum sekali per pengajuan."
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_category_approver_user_unique
+msgid "An approver can be listed once per type."
+msgstr "Satu penyetuju hanya boleh tercantum sekali per jenis."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/approver.py:0
+msgid "An approver who has decided cannot be changed."
+msgstr "Penyetuju yang sudah memutuskan tidak bisa diubah."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/approver.py:0
+msgid "An approver who has decided cannot be removed."
+msgstr "Penyetuju yang sudah memutuskan tidak bisa dihapus."
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__approval_mode__free
+msgid "Any order"
+msgstr "Bebas urutan"
+
+#. module: athera_approvals
+#: model:athera.approval.category,description:athera_approvals.category_general
+msgid "Any request that needs a decision."
+msgstr "Pengajuan apa pun yang memerlukan keputusan."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__trigger_amount
+msgid "Applies From Amount"
+msgstr "Berlaku Mulai Jumlah"
+
+#. module: athera_approvals
+#: model:ir.actions.act_window,name:athera_approvals.action_analysis
+#: model:ir.ui.menu,name:athera_approvals.menu_analysis
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_graph
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_pivot
+msgid "Approval Analysis"
+msgstr "Analisis Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__approval_mode
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__approval_mode
+msgid "Approval Order"
+msgstr "Urutan Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_request
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Approval Request"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_product_line
+msgid "Approval Request Product"
+msgstr "Produk Pengajuan Persetujuan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_calendar
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_list
+msgid "Approval Requests"
+msgstr "Pengajuan Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_category
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid "Approval Type"
+msgstr "Jenis Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_category_approver
+msgid "Approval Type Approver"
+msgstr "Penyetuju Jenis Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.actions.act_window,name:athera_approvals.action_category
+#: model:ir.ui.menu,name:athera_approvals.menu_category
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_list
+msgid "Approval Types"
+msgstr "Jenis Persetujuan"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Approval needed: %(subject)s"
+msgstr "Perlu persetujuan: %(subject)s"
+
+#. module: athera_approvals
+#: model:ir.module.module,summary:base.module_athera_approvals
+msgid ""
+"Approval requests with approvers per type, levels by amount, minimum "
+"approvals and an overview"
+msgstr "Pengajuan persetujuan dengan penyetuju per jenis, tingkat menurut jumlah, persetujuan minimum dan ikhtisar"
+
+#. module: athera_approvals
+#: model:ir.ui.menu,name:athera_approvals.menu_root
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: athera_approvals
+#: model:res.groups.privilege,name:athera_approvals.res_groups_privilege_athera_approvals
+msgid "Approvals App"
+msgstr "Aplikasi Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_overview
+msgid "Approvals Overview"
+msgstr "Ikhtisar Persetujuan"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/overview.py:0
+msgid "Approvals by Company"
+msgstr "Persetujuan per Perusahaan"
+
+#. module: athera_approvals
+#: model:res.groups,comment:athera_approvals.group_user
+msgid ""
+"Approvals: create own requests, approve or refuse requests where they are an"
+" approver."
+msgstr "Persetujuan: membuat pengajuan sendiri, menyetujui atau menolak pengajuan yang menjadi gilirannya."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Approve"
+msgstr "Setujui"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Approve this request without waiting for the approvers?"
+msgstr "Setujui pengajuan ini tanpa menunggu para penyetuju?"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_approver__status__approved
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__state__approved
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__user_status__approved
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__approved_count
+msgid "Approved Count"
+msgstr "Jumlah Disetujui"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__approved_month
+msgid "Approved This Month"
+msgstr "Disetujui Bulan Ini"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Approved by %(user)s."
+msgstr "Disetujui oleh %(user)s."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Approved by force by %(user)s."
+msgstr "Disetujui paksa oleh %(user)s."
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_approver
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__user_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__user_id
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Approver"
+msgstr "Penyetuju"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__approver_ids
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__approver_ids
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Approvers"
+msgstr "Penyetuju"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_search
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_approvals
+#: model:ir.module.module,shortdesc:base.module_athera_approvals
+msgid "Athera Approvals"
+msgstr "Athera Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__avg_days
+msgid "Average Days to Decide"
+msgstr "Rata-rata Hari Memutuskan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Back to Draft"
+msgstr "Kembalikan ke Draft"
+
+#. module: athera_approvals
+#: model:athera.approval.category,name:athera_approvals.category_business_trip
+msgid "Business Trip"
+msgstr "Perjalanan Dinas"
+
+#. module: athera_approvals
+#: model:ir.actions.server,name:athera_approvals.action_overview_company
+#: model:ir.ui.menu,name:athera_approvals.menu_overview_company
+msgid "By Company"
+msgstr "Per Perusahaan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Cancel this request?"
+msgstr "Batalkan pengajuan ini?"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__state__cancel
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_approvals
+#: model:athera.approval.category,name:athera_approvals.category_cash_advance
+msgid "Cash Advance"
+msgstr "Uang Muka / Kasbon"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__category_id
+msgid "Category"
+msgstr "Kategori"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__color
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__color
+msgid "Color"
+msgstr "Warna"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__company_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__company_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__company_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__company_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_approvals
+#: model:ir.ui.menu,name:athera_approvals.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_partner
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__partner_id
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_partner
+msgid "Contact Setting"
+msgstr "Pengaturan Kontak"
+
+#. module: athera_approvals
+#: model:athera.approval.category,name:athera_approvals.category_contract
+msgid "Contract"
+msgstr "Kontrak"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__create_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__create_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__currency_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__currency_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__currency_id
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category_approver__currency_id
+msgid "Currency of the amounts on this type."
+msgstr "Mata uang untuk jumlah pada jenis ini."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__current_level
+msgid "Current Level"
+msgstr "Tingkat Saat Ini"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_date
+msgid "Date Setting"
+msgstr "Pengaturan Tanggal"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__date_submitted
+msgid "Date Submitted"
+msgstr "Tanggal Diajukan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__days_to_decide
+msgid "Days To Decide"
+msgstr "Hari untuk Memutuskan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__date_decided
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__date_decided
+msgid "Decided On"
+msgstr "Diputuskan Pada"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__description
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__description
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__description
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Description"
+msgstr "Deskripsi"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Details for the approvers"
+msgstr "Rincian untuk para penyetuju"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_refuse_form
+msgid "Discard"
+msgstr "Buang"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__display_name
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__requirement_document
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__attachment_count
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Documents"
+msgstr "Dokumen"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__requirement_document
+msgid "Documents Setting"
+msgstr "Pengaturan Dokumen"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__state__new
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Draft"
+msgstr "Draft"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__company_id
+msgid "Empty: available in every company."
+msgstr "Kosong: tersedia di semua perusahaan."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_reference
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__reference
+msgid "External Reference"
+msgstr "Referensi Eksternal"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid "Fields"
+msgstr "Isian"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Partner)"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Force Approval"
+msgstr "Setujui Paksa"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__amount_min
+msgid "From Amount"
+msgstr "Mulai Jumlah"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__from_category
+msgid "From Type"
+msgstr "Dari Jenis"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__kind__general
+msgid "General"
+msgstr "Umum"
+
+#. module: athera_approvals
+#: model:athera.approval.category,name:athera_approvals.category_general
+msgid "General Approval"
+msgstr "Persetujuan Umum"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__kind
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__kind
+msgid ""
+"General: a request on its own. Other kinds come with add-on modules "
+"(purchase, payments)."
+msgstr "Umum: pengajuan yang berdiri sendiri. Jenis lain tersedia lewat modul tambahan (pembelian, pembayaran)."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, ada pesan yang gagal terkirim."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__is_manager
+msgid "Is Manager"
+msgstr "Manajer"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "It is not your turn to decide on %(name)s."
+msgstr "Belum giliran Anda untuk memutuskan %(name)s."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__kind
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__kind
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_search
+msgid "Kind"
+msgstr "Golongan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__write_uid
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__write_date
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__late_count
+msgid "Late"
+msgstr "Terlambat"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/category.py:0
+msgid "Late Requests"
+msgstr "Pengajuan Terlambat"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__level
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__level
+msgid "Level"
+msgstr "Tingkat"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__approval_mode__ordered
+msgid "Level by level"
+msgstr "Bertingkat"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__approval_mode
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__approval_mode
+msgid ""
+"Level by level: approvers of level 2 get the request only after level 1 has "
+"approved."
+msgstr "Bertingkat: penyetuju tingkat 2 baru menerima pengajuan setelah tingkat 1 menyetujui."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid ""
+"Level by level: level 2 gets the request after level 1 has approved. A level is done when\n"
+"                                its required approvers have approved, or one approver if none is required.\n"
+"                                <i>From Amount</i> adds an approver only to requests from that amount."
+msgstr "Bertingkat: tingkat 2 menerima pengajuan setelah tingkat 1 menyetujui. Satu tingkat selesai bila\n                                semua penyetuju wajibnya sudah menyetujui, atau satu penyetuju bila tidak ada yang wajib.\n                                <i>Mulai Jumlah</i> menambahkan penyetuju hanya pada pengajuan mulai jumlah tersebut."
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_approver_level_positive
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_category_approver_level_positive
+msgid "Level starts at 1."
+msgstr "Tingkat dimulai dari 1."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_location
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__location
+msgid "Location"
+msgstr "Lokasi"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_location
+msgid "Location Setting"
+msgstr "Pengaturan Lokasi"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_my_requests
+msgid "Make your first approval request"
+msgstr "Buat pengajuan persetujuan pertama Anda"
+
+#. module: athera_approvals
+#: model:res.groups,name:athera_approvals.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols mis. checklist"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__approval_minimum
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__approval_minimum
+msgid "Minimum Approvals"
+msgstr "Persetujuan Minimum"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__minimum_warning
+msgid "Minimum Warning"
+msgstr "Peringatan Minimum"
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_category_minimum_positive
+msgid "Minimum approvals must be at least 1."
+msgstr "Persetujuan minimum paling sedikit 1."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Minimum approvals:"
+msgstr "Persetujuan minimum:"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_approvals
+#: model:ir.actions.act_window,name:athera_approvals.action_my_requests
+#: model:ir.ui.menu,name:athera_approvals.menu_my_requests
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "My Requests"
+msgstr "Pengajuan Saya"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/category.py:0
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__my_pending_count
+msgid "My Waiting Requests"
+msgstr "Pengajuan Saya yang Menunggu"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_kanban
+msgid "New Request"
+msgstr "Ajukan Baru"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_approvals
+#: model:res.groups.privilege,placeholder:athera_approvals.res_groups_privilege_athera_approvals
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_category_dashboard
+msgid "No approval type yet"
+msgstr "Belum ada jenis persetujuan"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "No approver: add one, or ask a manager to set approvers on the type."
+msgstr "Belum ada penyetuju: tambahkan satu, atau minta manajer mengatur penyetuju pada jenisnya."
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_amount__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_date__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_location__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_partner__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_period__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_product__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_quantity__no
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_reference__no
+msgid "None"
+msgstr "Tidak dipakai"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_approver__status__cancel
+msgid "Not needed"
+msgstr "Tidak diperlukan"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_to_review
+msgid "Nothing to approve"
+msgstr "Tidak ada yang perlu disetujui"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only an approvals manager can force an approval."
+msgstr "Hanya manajer persetujuan yang bisa menyetujui secara paksa."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only draft or cancelled requests can be deleted; archive the others."
+msgstr "Hanya pengajuan draft atau dibatalkan yang bisa dihapus; arsipkan yang lain."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only draft or waiting requests can be cancelled."
+msgstr "Hanya pengajuan draft atau menunggu yang bisa dibatalkan."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only refused or cancelled requests go back to draft."
+msgstr "Hanya pengajuan ditolak atau dibatalkan yang bisa dikembalikan ke draft."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only the requester or an approvals manager can do this."
+msgstr "Hanya pengaju atau manajer persetujuan yang bisa melakukan ini."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only waiting requests can be approved."
+msgstr "Hanya pengajuan yang menunggu yang bisa disetujui."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Only waiting requests can be refused."
+msgstr "Hanya pengajuan yang menunggu yang bisa ditolak."
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_amount__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_date__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_location__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_partner__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_period__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_product__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_quantity__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_reference__optional
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__requirement_document__optional
+msgid "Optional"
+msgstr "Opsional"
+
+#. module: athera_approvals
+#: model:ir.actions.act_window,name:athera_approvals.action_category_dashboard
+#: model:ir.ui.menu,name:athera_approvals.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_period
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Period"
+msgstr "Periode"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__date_start
+msgid "Period From"
+msgstr "Periode Dari"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_period
+msgid "Period Setting"
+msgstr "Pengaturan Periode"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__date_end
+msgid "Period To"
+msgstr "Periode Sampai"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_my_requests
+msgid ""
+"Pick a type on the overview, fill in the request and submit it to the "
+"approvers."
+msgstr "Pilih jenis di ikhtisar, isi pengajuan dan ajukan ke para penyetuju."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Please fill in: %(fields)s."
+msgstr "Mohon isi: %(fields)s."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Please give a reason for the refusal."
+msgstr "Mohon isi alasan penolakan."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__product_id
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_product
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__product_line_ids
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Products"
+msgstr "Produk"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_product
+msgid "Products Setting"
+msgstr "Pengaturan Produk"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__trigger_amount
+msgid ""
+"Purchase-order and payment types: documents from this amount (company "
+"currency) need approval."
+msgstr "Jenis pesanan pembelian dan pembayaran: dokumen mulai jumlah ini (mata uang perusahaan) memerlukan persetujuan."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__has_quantity
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__quantity
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__quantity
+msgid "Quantity"
+msgstr "Kuantitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_quantity
+msgid "Quantity Setting"
+msgstr "Pengaturan Kuantitas"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__name
+msgid "Reference"
+msgstr "Nomor"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__code
+msgid "Reference Prefix"
+msgstr "Awalan Nomor"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__sequence_id
+msgid "Reference Sequence"
+msgstr "Urutan Nomor"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__has_reference
+msgid "Reference Setting"
+msgstr "Pengaturan Referensi"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_refuse_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Refuse"
+msgstr "Tolak"
+
+#. module: athera_approvals
+#: model:ir.model,name:athera_approvals.model_athera_approval_refuse
+msgid "Refuse Approval Request"
+msgstr "Tolak Pengajuan Persetujuan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__refuse_reason
+msgid "Refuse Reason"
+msgstr "Alasan Penolakan"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_approver__status__refused
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__state__refused
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__user_status__refused
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Refused"
+msgstr "Ditolak"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/overview.py:0
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__refused_month
+msgid "Refused This Month"
+msgstr "Ditolak Bulan Ini"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "Refused by %(user)s: %(reason)s"
+msgstr "Ditolak oleh %(user)s: %(reason)s"
+
+#. module: athera_approvals
+#: model:ir.ui.menu,name:athera_approvals.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__request_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__request_ids
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__request_id
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_refuse__request_id
+msgid "Request"
+msgstr "Pengajuan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__request_owner_id
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Requested By"
+msgstr "Diajukan Oleh"
+
+#. module: athera_approvals
+#: model:ir.ui.menu,name:athera_approvals.menu_requests
+msgid "Requests"
+msgstr "Pengajuan"
+
+#. module: athera_approvals
+#: model_terms:ir.actions.act_window,help:athera_approvals.action_to_review
+msgid "Requests appear here when it is your turn to decide."
+msgstr "Pengajuan muncul di sini saat giliran Anda memutuskan."
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category__code
+msgid "Requests get <prefix>/<year>/0001."
+msgstr "Pengajuan diberi nomor <awalan>/<tahun>/0001."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__required
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_amount__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_date__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_location__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_partner__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_period__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_product__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_quantity__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__has_reference__required
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_category__requirement_document__required
+msgid "Required"
+msgstr "Wajib"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr "Penanggung Jawab"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__sequence
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category_approver__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "Speed (last 3 months)"
+msgstr "Kecepatan (3 bulan terakhir)"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_approver__status
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Status berdasarkan aktivitas\nTerlambat: tenggat sudah lewat\nHari ini: aktivitas hari ini\nDirencanakan: aktivitas mendatang."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__subject
+msgid "Subject"
+msgstr "Perihal"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Submit"
+msgstr "Ajukan"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Submitted"
+msgstr "Diajukan"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category_approver__amount_min
+msgid ""
+"The approver only joins requests whose amount (company currency) reaches "
+"this value. 0 = always."
+msgstr "Penyetuju hanya ikut pada pengajuan yang jumlahnya (mata uang perusahaan) mencapai nilai ini. 0 = selalu."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid ""
+"The minimum approvals is higher than the number of approvers: requests will need approvers\n"
+"                        added by hand."
+msgstr "Persetujuan minimum lebih besar dari jumlah penyetuju: pengajuan akan perlu penyetuju\n                        yang ditambahkan manual."
+
+#. module: athera_approvals
+#: model:ir.model.constraint,message:athera_approvals.constraint_athera_approval_request_period_order
+msgid "The period must end after it starts."
+msgstr "Periode harus berakhir setelah dimulai."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_category_approver__required
+msgid "This approver must approve; the minimum count alone is not enough."
+msgstr "Penyetuju ini wajib menyetujui; jumlah minimum saja tidak cukup."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid ""
+"This type needs %(minimum)s approvals but the request has %(count)s "
+"approvers."
+msgstr "Jenis ini memerlukan %(minimum)s persetujuan tetapi pengajuan hanya punya %(count)s penyetuju."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "This type needs at least one document: attach it before submitting."
+msgstr "Jenis ini memerlukan minimal satu dokumen: lampirkan sebelum mengajukan."
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/category.py:0
+#: code:addons/athera_approvals/models/request.py:0
+#: model:ir.actions.act_window,name:athera_approvals.action_to_review
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_category__to_review_count
+#: model:ir.ui.menu,name:athera_approvals.menu_to_review
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid "To Approve"
+msgstr "Untuk Disetujui"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "To Approve by Me"
+msgstr "Perlu Saya Setujui"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_approver__status__pending
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__user_status__pending
+msgid "To approve"
+msgstr "Perlu disetujui"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__category_id
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada record."
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_product_line__uom_id
+msgid "Unit"
+msgstr "Satuan"
+
+#. module: athera_approvals
+#: model:res.groups,name:athera_approvals.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_request__user_status
+msgid "User Status"
+msgstr "Status Saya"
+
+#. module: athera_approvals
+#: model:ir.model.fields,field_description:athera_approvals.field_athera_approval_overview__pending_count
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__state__pending
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_search
+msgid "Waiting"
+msgstr "Menunggu"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/overview.py:0
+msgid "Waiting Requests"
+msgstr "Pengajuan Menunggu"
+
+#. module: athera_approvals
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_approver__status__new
+#: model:ir.model.fields.selection,name:athera_approvals.selection__athera_approval_request__user_status__new
+msgid "Waiting for turn"
+msgstr "Menunggu giliran"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid "What this type is for"
+msgstr "Kegunaan jenis ini"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_refuse_form
+msgid "Why is the request refused?"
+msgstr "Mengapa pengajuan ditolak?"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "Withdraw"
+msgstr "Tarik Kembali"
+
+#. module: athera_approvals
+#: model:ir.model.fields,help:athera_approvals.field_athera_approval_request__user_status
+msgid "Your own decision on this request."
+msgstr "Keputusan Anda sendiri atas pengajuan ini."
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "approved"
+msgstr "disetujui"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "days on average"
+msgstr "hari rata-rata"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_form
+msgid "e.g. Business Trip"
+msgstr "mis. Perjalanan Dinas"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid "e.g. Laptop for the new accountant"
+msgstr "mis. Laptop untuk akuntan baru"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_kanban
+msgid "of mine waiting"
+msgstr "milik saya menunggu"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "refused"
+msgstr "ditolak"
+
+#. module: athera_approvals
+#. odoo-python
+#: code:addons/athera_approvals/models/request.py:0
+msgid "res_model"
+msgstr "res_model"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_kanban
+msgid "to approve"
+msgstr "perlu disetujui"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_overview_kanban
+msgid "waiting"
+msgstr "menunggu"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_category_kanban
+msgid "waiting &gt; 3 days"
+msgstr "menunggu &gt; 3 hari"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid ""
+"·\n"
+"                                approved:"
+msgstr "·\n                                disetujui:"
+
+#. module: athera_approvals
+#: model_terms:ir.ui.view,arch_db:athera_approvals.view_request_form
+msgid ""
+"·\n"
+"                                order:"
+msgstr "·\n                                urutan:"

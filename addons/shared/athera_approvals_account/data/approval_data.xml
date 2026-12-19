@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_payment" model="athera.approval.category">
+        <field name="name">Outgoing Payment Approval</field>
+        <field name="code">PAY</field>
+        <field name="sequence">70</field>
+        <field name="color">9</field>
+        <field name="active" eval="False"/>
+        <field name="kind">payment</field>
+        <field name="has_amount">required</field>
+        <field name="has_partner">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="trigger_amount">10000000</field>
+    </record>
+</odoo>

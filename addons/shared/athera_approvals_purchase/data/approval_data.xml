@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_purchase_request" model="athera.approval.category">
+        <field name="name">Purchase Request</field>
+        <field name="code">PR</field>
+        <field name="sequence">50</field>
+        <field name="color">6</field>
+        <field name="active" eval="False"/>
+        <field name="kind">purchase_request</field>
+        <field name="has_product">required</field>
+        <field name="has_partner">optional</field>
+        <field name="has_date">optional</field>
+    </record>
+    <record id="category_purchase_order" model="athera.approval.category">
+        <field name="name">Purchase Order Approval</field>
+        <field name="code">POA</field>
+        <field name="sequence">60</field>
+        <field name="color">7</field>
+        <field name="active" eval="False"/>
+        <field name="kind">purchase_order</field>
+        <field name="has_amount">required</field>
+        <field name="has_partner">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="trigger_amount">5000000</field>
+    </record>
+</odoo>

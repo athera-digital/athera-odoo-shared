@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Approvals" sequence="55"
+              groups="athera_approvals.group_user"
+              web_icon="athera_approvals,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_category_dashboard" sequence="1"/>
+        <menuitem id="menu_requests" name="Requests" sequence="10">
+            <menuitem id="menu_my_requests" name="My Requests" action="action_my_requests" sequence="10"/>
+            <menuitem id="menu_to_review" name="To Approve" action="action_to_review" sequence="20"/>
+            <menuitem id="menu_all_requests" name="All Requests" action="action_all_requests" sequence="30"
+                      groups="athera_approvals.group_manager"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="20" groups="athera_approvals.group_manager">
+            <menuitem id="menu_analysis" name="Approval Analysis" action="action_analysis" sequence="10"/>
+            <menuitem id="menu_overview_company" name="By Company" action="action_overview_company" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_approvals.group_manager">
+            <menuitem id="menu_category" name="Approval Types" action="action_category" sequence="10"/>
+        </menuitem>
+    </menuitem>
+</odoo>

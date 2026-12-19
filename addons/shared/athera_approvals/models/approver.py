@@ -1,0 +1,59 @@
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+APPROVER_STATUS = [
+    ("new", "Waiting for turn"),
+    ("pending", "To approve"),
+    ("approved", "Approved"),
+    ("refused", "Refused"),
+    ("cancel", "Not needed"),
+]
+
+
+class AtheraApprovalApprover(models.Model):
+    """One approver's decision on one request."""
+
+    _name = "athera.approval.approver"
+    _description = "Approver"
+    _order = "level, id"
+
+    request_id = fields.Many2one("athera.approval.request", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="request_id.company_id", store=True)
+    user_id = fields.Many2one(
+        "res.users", string="Approver", required=True, domain="[('share', '=', False)]", index=True
+    )
+    level = fields.Integer(default=1, required=True)
+    required = fields.Boolean()
+    from_category = fields.Boolean(string="From Type", readonly=True)
+    status = fields.Selection(APPROVER_STATUS, default="new", required=True, readonly=True)
+    date_decided = fields.Datetime(string="Decided On", readonly=True)
+
+    _user_unique = models.Constraint("UNIQUE(request_id, user_id)", "An approver can be listed once per request.")
+    _level_positive = models.Constraint("CHECK(level >= 1)", "Level starts at 1.")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        lines.request_id.filtered(lambda r: r.state == "pending")._update_state()
+        return lines
+
+    def write(self, vals):
+        if {"user_id", "level", "required"} & set(vals) and not self.env.su:
+            if self.filtered(lambda a: a.status in ("approved", "refused")):
+                raise UserError(self.env._("An approver who has decided cannot be changed."))
+            if not self.env.user.has_group("athera_approvals.group_manager") and self.filtered(
+                lambda a: a.from_category and a.required
+            ):
+                raise UserError(self.env._("A required approver of the type cannot be changed."))
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_check(self):
+        if self.env.su:
+            return
+        if self.filtered(lambda a: a.status in ("approved", "refused")):
+            raise UserError(self.env._("An approver who has decided cannot be removed."))
+        if not self.env.user.has_group("athera_approvals.group_manager") and self.filtered(
+            lambda a: a.from_category and a.required
+        ):
+            raise UserError(self.env._("A required approver of the type cannot be removed."))

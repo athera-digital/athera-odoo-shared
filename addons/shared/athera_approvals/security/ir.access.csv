@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_category_user,athera.approval.category user,athera.approval.category,group_user,r,
+access_category_manager,athera.approval.category manager,athera.approval.category,group_manager,crud,
+athera_approval_category_comp_rule,Approval type multi-company,athera.approval.category,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_category_approver_user,athera.approval.category.approver user,athera.approval.category.approver,group_user,r,
+access_category_approver_manager,athera.approval.category.approver manager,athera.approval.category.approver,group_manager,crud,
+access_request_user,athera.approval.request own or to approve,athera.approval.request,group_user,crud,"['|', ('request_owner_id', '=', user.id), ('approver_ids.user_id', '=', user.id)]"
+access_request_manager,athera.approval.request manager,athera.approval.request,group_manager,crud,
+athera_approval_request_comp_rule,Approval request multi-company,athera.approval.request,,crud,"[('company_id', 'in', company_ids)]"
+access_approver_user,athera.approval.approver own or to approve,athera.approval.approver,group_user,crud,"['|', ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', '=', user.id)]"
+access_approver_manager,athera.approval.approver manager,athera.approval.approver,group_manager,crud,
+access_product_line_user,athera.approval.product.line user,athera.approval.product.line,group_user,crud,
+access_overview_user,athera.approval.overview user,athera.approval.overview,group_user,r,
+athera_approval_overview_comp_rule,Approval overview multi-company,athera.approval.overview,,crud,"[('company_id', 'in', company_ids)]"
+access_refuse_user,athera.approval.refuse user,athera.approval.refuse,group_user,cru,

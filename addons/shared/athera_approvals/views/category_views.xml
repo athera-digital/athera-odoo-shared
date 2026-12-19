@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_category_form" model="ir.ui.view">
+        <field name="name">athera.approval.category.form</field>
+        <field name="model">athera.approval.category</field>
+        <field name="arch" type="xml">
+            <form string="Approval Type">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_requests" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="to_review_count" widget="statinfo" string="To Approve"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Business Trip"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="trigger_amount" invisible="kind == 'general'"/>
+                        </group>
+                        <group>
+                            <field name="approval_mode" widget="radio"/>
+                            <field name="approval_minimum"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not minimum_warning">
+                        The minimum approvals is higher than the number of approvers: requests will need approvers
+                        added by hand.
+                    </div>
+                    <field name="minimum_warning" invisible="1"/>
+                    <notebook>
+                        <page string="Approvers" name="approvers">
+                            <field name="approver_ids">
+                                <list editable="bottom">
+                                    <field name="level"/>
+                                    <field name="user_id" options="{'no_create': True}"/>
+                                    <field name="required"/>
+                                    <field name="amount_min"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">
+                                Level by level: level 2 gets the request after level 1 has approved. A level is done when
+                                its required approvers have approved, or one approver if none is required.
+                                <i>From Amount</i> adds an approver only to requests from that amount.
+                            </p>
+                        </page>
+                        <page string="Fields" name="fields">
+                            <group>
+                                <group>
+                                    <field name="has_partner" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_date" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_period" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_amount" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_quantity" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                                <group>
+                                    <field name="has_reference" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_location" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="has_product" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="requirement_document" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What this type is for"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">athera.approval.category.list</field>
+        <field name="model">athera.approval.category</field>
+        <field name="arch" type="xml">
+            <list string="Approval Types">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="code"/>
+                <field name="approval_mode"/>
+                <field name="approval_minimum"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_category_search" model="ir.ui.view">
+        <field name="name">athera.approval.category.search</field>
+        <field name="model">athera.approval.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_category_kanban" model="ir.ui.view">
+        <field name="name">athera.approval.category.kanban</field>
+        <field name="model">athera.approval.category</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0" highlight_color="color">
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <h4 class="mb-1"><field name="name"/></h4>
+                        <field name="description" class="text-muted small"/>
+                        <div class="d-flex flex-wrap gap-3 mt-3 align-items-center">
+                            <button name="action_new_request" type="object" class="btn btn-primary btn-sm">New Request</button>
+                            <button name="action_open_to_review" type="object" class="btn btn-link p-0"
+                                    invisible="not to_review_count">
+                                <field name="to_review_count"/> to approve
+                            </button>
+                            <button name="action_open_my_pending" type="object" class="btn btn-link p-0"
+                                    invisible="not my_pending_count">
+                                <field name="my_pending_count"/> of mine waiting
+                            </button>
+                            <button name="action_open_late" type="object" class="btn btn-link p-0 text-danger"
+                                    invisible="not late_count">
+                                <field name="late_count"/> waiting &gt; 3 days
+                            </button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_category" model="ir.actions.act_window">
+        <field name="name">Approval Types</field>
+        <field name="res_model">athera.approval.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_category_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_category_form')})]"/>
+    </record>
+
+    <record id="action_category_dashboard" model="ir.actions.act_window">
+        <field name="name">Overview</field>
+        <field name="res_model">athera.approval.category</field>
+        <field name="view_mode">kanban</field>
+        <field name="path">approvals</field>
+        <field name="view_id" ref="view_category_kanban"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No approval type yet</p>
+            <p>An approvals manager sets up types under Configuration.</p>
+        </field>
+    </record>
+</odoo>
