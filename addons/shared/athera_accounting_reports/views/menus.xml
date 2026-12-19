@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cash_flow" name="Cash-flow Statement" parent="account.account_reports_legal_statements_menu"
+              action="action_cash_flow" sequence="30" groups="athera_accounting.group_user"/>
+    <menuitem id="menu_tax_summary" name="Tax Summary" parent="account.account_reports_taxes_and_fiscal_menu"
+              action="action_tax_summary" sequence="10" groups="athera_accounting.group_user"/>
+</odoo>

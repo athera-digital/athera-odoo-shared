@@ -162,7 +162,7 @@ class AtheraAccountingAllocationWizardLine(models.TransientModel):
         "account.account",
         required=True,
         check_company=True,
-        domain="[('account_type', 'in', ('equity', 'liability_current'))]",
+        domain="[('account_type', 'in', ('equity', 'equity_retained', 'liability_current'))]",
     )
     name = fields.Char(string="Label")
     amount = fields.Monetary(required=True)

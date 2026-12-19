@@ -1,0 +1,361 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_finance_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:35+0000\n"
+"PO-Revision-Date: 2026-12-19 11:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__1_30
+msgid "1-30 Days"
+msgstr "1-30 Hari"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__31_60
+msgid "31-60 Days"
+msgstr "31-60 Hari"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__61_90
+msgid "61-90 Days"
+msgstr "61-90 Hari"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__91_120
+msgid "91-120 Days"
+msgstr "91-120 Hari"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__account_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Account"
+msgstr "Akun"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Age"
+msgstr "Umur"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_graph
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_pivot
+msgid "Aged Balance"
+msgstr "Saldo Berdasarkan Umur"
+
+#. module: athera_finance_reports
+#: model:ir.actions.act_window,name:athera_finance_reports.action_aged_payable
+#: model:ir.ui.menu,name:athera_finance_reports.menu_aged_payable
+msgid "Aged Payable"
+msgstr "Umur Hutang"
+
+#. module: athera_finance_reports
+#: model:ir.actions.act_window,name:athera_finance_reports.action_aged_receivable
+#: model:ir.ui.menu,name:athera_finance_reports.menu_aged_receivable
+msgid "Aged Receivable"
+msgstr "Umur Piutang"
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_aged
+msgid "Aged Receivable and Payable"
+msgstr "Umur Piutang dan Hutang"
+
+#. module: athera_finance_reports
+#: model:ir.module.module,summary:base.module_athera_finance_reports
+msgid "Aged receivable and payable, partner ledger for the Athera Finance app"
+msgstr "Umur piutang dan hutang, buku besar mitra untuk aplikasi Athera Keuangan"
+
+#. module: athera_finance_reports
+#: model:ir.module.module,description:base.module_athera_finance_reports
+msgid ""
+"Aged receivable/payable by due-date bucket (list, pivot, graph) and a "
+"partner ledger with opening balance, debit, credit and closing balance per "
+"partner for a period."
+msgstr "Umur piutang/hutang per kelompok jatuh tempo (list, pivot, grafik) dan buku besar mitra berisi saldo awal, debit, kredit, dan saldo akhir per mitra untuk suatu periode."
+
+#. module: athera_finance_reports
+#: model:ir.module.module,shortdesc:base.module_athera_finance_reports
+msgid "Athera Finance Reports"
+msgstr "Athera Laporan Keuangan"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__bucket
+msgid "Bucket"
+msgstr "Kelompok"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__closing
+msgid "Closing Balance"
+msgstr "Saldo Akhir"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__company_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__company_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__create_uid
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__create_date
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__credit
+msgid "Credit"
+msgstr "Kredit"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__currency_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__currency_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__date_from
+msgid "Date From"
+msgstr "Dari Tanggal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__date_to
+msgid "Date To"
+msgstr "Sampai Tanggal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__days_overdue
+msgid "Days Overdue"
+msgstr "Hari Terlambat"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__debit
+msgid "Debit"
+msgstr "Debit"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_overview__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__move_id
+msgid "Document"
+msgstr "Dokumen"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__date_maturity
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Due Date"
+msgstr "Jatuh Tempo"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,help:athera_finance_reports.field_athera_finance_partner_ledger__partner_ids
+msgid "Empty: every partner with a balance."
+msgstr "Kosong: semua mitra yang punya saldo."
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_overview
+msgid "Finance Overview"
+msgstr "Ikhtisar Keuangan"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_overview__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_list
+msgid "Journal items"
+msgstr "Item jurnal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__kind
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__kind
+msgid "Kind"
+msgstr "Jenis"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__write_uid
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__write_date
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__ledger_id
+msgid "Ledger"
+msgstr "Buku Besar"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__line_ids
+msgid "Line"
+msgstr "Baris"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__move_line_id
+msgid "Move Line"
+msgstr "Item Jurnal"
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "No Partner"
+msgstr "Tanpa Mitra"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount_not_due
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__not_due
+msgid "Not Due"
+msgstr "Belum Jatuh Tempo"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount
+msgid "Open Amount"
+msgstr "Sisa Tagihan"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_search
+msgid "Open Balance"
+msgstr "Masih Bersaldo"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_list
+msgid "Open document"
+msgstr "Buka dokumen"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__opening
+msgid "Opening Balance"
+msgstr "Saldo Awal"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount_over_120
+msgid "Over 120"
+msgstr "> 120"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__over_120
+msgid "Over 120 Days"
+msgstr "> 120 Hari"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Over 90 Days"
+msgstr "> 90 Hari"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Overdue"
+msgstr "Terlambat"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__partner_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Partner"
+msgstr "Mitra"
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+#: model:ir.actions.act_window,name:athera_finance_reports.action_partner_ledger
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_partner_ledger
+#: model:ir.ui.menu,name:athera_finance_reports.menu_partner_ledger
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_pivot
+msgid "Partner Ledger"
+msgstr "Buku Besar Mitra"
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "Partner Ledger %(from)s – %(to)s"
+msgstr "Buku Besar Mitra %(from)s – %(to)s"
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_partner_ledger_line
+msgid "Partner Ledger Line"
+msgstr "Baris Buku Besar Mitra"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__partner_ids
+msgid "Partners"
+msgstr "Mitra"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__kind__payable
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__payable
+msgid "Payable"
+msgstr "Hutang"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__kind__receivable
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__receivable
+msgid "Receivable"
+msgstr "Piutang"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__both
+msgid "Receivable and Payable"
+msgstr "Piutang dan Hutang"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+msgid "Show"
+msgstr "Tampilkan"
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "The start date must be before the end date."
+msgstr "Tanggal awal harus sebelum tanggal akhir."
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_list
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_search
+msgid "With Movement"
+msgstr "Ada Mutasi"

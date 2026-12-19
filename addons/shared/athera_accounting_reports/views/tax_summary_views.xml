@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_summary_list" model="ir.ui.view">
+        <field name="name">athera.accounting.tax.summary.list</field>
+        <field name="model">athera.accounting.tax.summary</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="tax_id"/>
+                <field name="type_tax_use"/>
+                <field name="base_amount" sum="Total"/>
+                <field name="tax_amount" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_open_document" type="object" icon="fa-external-link" title="Open document"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tax_summary_pivot" model="ir.ui.view">
+        <field name="name">athera.accounting.tax.summary.pivot</field>
+        <field name="model">athera.accounting.tax.summary</field>
+        <field name="arch" type="xml">
+            <pivot string="Tax Summary" sample="1">
+                <field name="type_tax_use" type="row"/>
+                <field name="tax_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="tax_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_tax_summary_graph" model="ir.ui.view">
+        <field name="name">athera.accounting.tax.summary.graph</field>
+        <field name="model">athera.accounting.tax.summary</field>
+        <field name="arch" type="xml">
+            <graph string="Tax Summary" type="bar" sample="1">
+                <field name="date" interval="month"/>
+                <field name="type_tax_use"/>
+                <field name="tax_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_tax_summary_search" model="ir.ui.view">
+        <field name="name">athera.accounting.tax.summary.search</field>
+        <field name="model">athera.accounting.tax.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tax_id"/>
+                <field name="tax_group_id"/>
+                <field name="partner_id"/>
+                <field name="move_id"/>
+                <filter name="output" string="Output Tax" domain="[('type_tax_use', '=', 'sale')]"/>
+                <filter name="input" string="Input Tax" domain="[('type_tax_use', '=', 'purchase')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_tax" string="Tax" context="{'group_by': 'tax_id'}"/>
+                    <filter name="group_tax_group" string="Tax Group" context="{'group_by': 'tax_group_id'}"/>
+                    <filter name="group_type" string="Tax Type" context="{'group_by': 'type_tax_use'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tax_summary" model="ir.actions.act_window">
+        <field name="name">Tax Summary</field>
+        <field name="res_model">athera.accounting.tax.summary</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_date': 1}</field>
+    </record>
+</odoo>

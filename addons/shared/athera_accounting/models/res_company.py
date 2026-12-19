@@ -10,7 +10,7 @@ class ResCompany(models.Model):
         "account.account",
         string="Retained Earnings Account",
         check_company=True,
-        domain="[('account_type', 'in', ('equity', 'liability_current'))]",
+        domain="[('account_type', 'in', ('equity', 'equity_retained', 'liability_current'))]",
         help="Default destination of the year-end earnings allocation.",
     )
 

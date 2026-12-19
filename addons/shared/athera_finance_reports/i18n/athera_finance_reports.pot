@@ -1,0 +1,360 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_finance_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:35+0000\n"
+"PO-Revision-Date: 2026-12-19 11:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__1_30
+msgid "1-30 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__31_60
+msgid "31-60 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__61_90
+msgid "61-90 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__91_120
+msgid "91-120 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__account_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Account"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Age"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_graph
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_pivot
+msgid "Aged Balance"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.actions.act_window,name:athera_finance_reports.action_aged_payable
+#: model:ir.ui.menu,name:athera_finance_reports.menu_aged_payable
+msgid "Aged Payable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.actions.act_window,name:athera_finance_reports.action_aged_receivable
+#: model:ir.ui.menu,name:athera_finance_reports.menu_aged_receivable
+msgid "Aged Receivable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_aged
+msgid "Aged Receivable and Payable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.module.module,summary:base.module_athera_finance_reports
+msgid "Aged receivable and payable, partner ledger for the Athera Finance app"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.module.module,description:base.module_athera_finance_reports
+msgid ""
+"Aged receivable/payable by due-date bucket (list, pivot, graph) and a "
+"partner ledger with opening balance, debit, credit and closing balance per "
+"partner for a period."
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.module.module,shortdesc:base.module_athera_finance_reports
+msgid "Athera Finance Reports"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__bucket
+msgid "Bucket"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+msgid "Cancel"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__closing
+msgid "Closing Balance"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__company_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__company_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Company"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__create_uid
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__create_date
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__credit
+msgid "Credit"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__currency_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__currency_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__date
+msgid "Date"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__days_overdue
+msgid "Days Overdue"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__debit
+msgid "Debit"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_overview__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__display_name
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__move_id
+msgid "Document"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__date_maturity
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Due Date"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,help:athera_finance_reports.field_athera_finance_partner_ledger__partner_ids
+msgid "Empty: every partner with a balance."
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_overview
+msgid "Finance Overview"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_overview__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__id
+msgid "ID"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_list
+msgid "Journal items"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__kind
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__kind
+msgid "Kind"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__write_uid
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__write_date
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__ledger_id
+msgid "Ledger"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__move_line_id
+msgid "Move Line"
+msgstr ""
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "No Partner"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount_not_due
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__not_due
+msgid "Not Due"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount
+msgid "Open Amount"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_search
+msgid "Open Balance"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_list
+msgid "Open document"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__opening
+msgid "Opening Balance"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__amount_over_120
+msgid "Over 120"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__bucket__over_120
+msgid "Over 120 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Over 90 Days"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Overdue"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_aged__partner_id
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger_line__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_search
+msgid "Partner"
+msgstr ""
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+#: model:ir.actions.act_window,name:athera_finance_reports.action_partner_ledger
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_partner_ledger
+#: model:ir.ui.menu,name:athera_finance_reports.menu_partner_ledger
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_pivot
+msgid "Partner Ledger"
+msgstr ""
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "Partner Ledger %(from)s – %(to)s"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model,name:athera_finance_reports.model_athera_finance_partner_ledger_line
+msgid "Partner Ledger Line"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields,field_description:athera_finance_reports.field_athera_finance_partner_ledger__partner_ids
+msgid "Partners"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__kind__payable
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__payable
+msgid "Payable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_aged__kind__receivable
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__receivable
+msgid "Receivable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model:ir.model.fields.selection,name:athera_finance_reports.selection__athera_finance_partner_ledger__kind__both
+msgid "Receivable and Payable"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_form
+msgid "Show"
+msgstr ""
+
+#. module: athera_finance_reports
+#. odoo-python
+#: code:addons/athera_finance_reports/wizard/partner_ledger.py:0
+msgid "The start date must be before the end date."
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_aged_list
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_list
+msgid "Total"
+msgstr ""
+
+#. module: athera_finance_reports
+#: model_terms:ir.ui.view,arch_db:athera_finance_reports.view_partner_ledger_line_search
+msgid "With Movement"
+msgstr ""

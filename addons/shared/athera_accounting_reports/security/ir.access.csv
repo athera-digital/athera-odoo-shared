@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_athera_accounting_tax_summary_user,athera.accounting.tax.summary,athera.accounting.tax.summary,athera_accounting.group_user,r,
+access_athera_accounting_cash_flow_user,athera.accounting.cash.flow,athera.accounting.cash.flow,athera_accounting.group_user,crud,
+access_athera_accounting_cash_flow_line_user,athera.accounting.cash.flow.line,athera.accounting.cash.flow.line,athera_accounting.group_user,crud,
+athera_accounting_tax_summary_comp_rule,Tax summary multi-company,athera.accounting.tax.summary,,crud,"[('company_id', 'in', company_ids)]"
