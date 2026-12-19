@@ -45,9 +45,9 @@ gets both managers. The existing Athera modules keep working; only their menus m
 | A2 ✅ 2026-12-19 | `athera_finance`: app shell, groups, menu moves, payments/transfers, cash position (+ glue `athera_finance_accounting`: CFO group) | M |
 | A3 ✅ 2026-12-19 | Split in two modules (one per app): `athera_finance_reports` (aged AR/AP, partner ledger) and `athera_accounting_reports` (cash-flow statement, tax/PPN summary) | M |
 | A4 ✅ 2026-12-19 | `athera_account_followup` (Finance): overdue levels, reminder mail + wa.me link | S |
-| A5 🔄 2026-12-19 (A5.1 + A5.2 + A5.3 demo `asset.py` + `v0.14.0` on `demo_prod`) | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
-| A5b 🔄 2026-12-19 (A5b.1 + A5b.2 + A5b.3 demo `deferred.py` + `v0.14.0` on `demo_prod`) | `athera_account_deferred` (Accounting): deferred revenue/expense from invoice/bill lines | S |
-| A6 🔄 2026-12-19 (A6.1 + A6.2 + A6.3 demo `budget.py` + `v0.14.0` on `demo_prod`) | `athera_budget` (own app **Anggaran**, owner 2026-12-19): budget vs actual per account / analytic, monthly, revisions | S–M |
+| A5 ✅ 2026-12-19 (A5.1 + A5.2 + A5.3 demo `asset.py` + `v0.14.0` on `demo_prod` + N.5 onboarding PR #51) | `athera_asset` (own app **Aset**, owner 2026-12-19): fixed assets, depreciation per Indonesian fiscal group, disposal, revaluation, from vendor-bill line | M |
+| A5b ✅ 2026-12-19 (A5b.1 + A5b.2 + A5b.3 demo `deferred.py` + `v0.14.0` on `demo_prod` + N.5 onboarding PR #51) | `athera_account_deferred` (Accounting): deferred revenue/expense from invoice/bill lines | S |
+| A6 ✅ 2026-12-19 (A6.1 + A6.2 + A6.3 demo `budget.py` + `v0.14.0` on `demo_prod` + N.5 onboarding PR #51) | `athera_budget` (own app **Anggaran**, owner 2026-12-19): budget vs actual per account / analytic, monthly, revisions | S–M |
 
 ### Track B — other Enterprise features, after Track A
 
