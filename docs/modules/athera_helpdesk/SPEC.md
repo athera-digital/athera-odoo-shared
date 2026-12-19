@@ -4,7 +4,7 @@ Phase 5 step B2 (`docs/PHASE5.md`, track B). Own app **Helpdesk**: support ticke
 customer portal, with **SLA policies in working hours** (first response and resolution), assignment, customer ratings,
 auto-close and reports. Enterprise has this in `helpdesk`; CE 20 has no ticket model. Athera ERP needs it for its own
 support SLA per segment (athera-infra DECISIONS F *SLA*: UMKM / Mid / Corporate, first response + critical fix).
-Defaults marked *(default)* wait for the owner's OK.
+Defaults accepted by the owner 2026-12-20 ("ok default").
 
 ## 1. Existing Odoo first (CE 20, image `20.0-0.14.0`)
 | CE already has | Used as |
