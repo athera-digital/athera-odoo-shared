@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_type_form" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.athera.barcode</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <page name="hardware" position="before">
+                <page name="athera_barcode" string="Barcode" invisible="code not in ['incoming', 'outgoing', 'internal']">
+                    <group>
+                        <group string="Locations">
+                            <field name="athera_scan_source" invisible="code == 'incoming'"/>
+                            <field name="athera_scan_dest" invisible="code == 'outgoing'"/>
+                        </group>
+                        <group string="Products">
+                            <field name="athera_restrict_product"/>
+                            <field name="athera_full_scan"/>
+                            <field name="athera_require_lot" groups="stock.group_production_lot"/>
+                            <field name="athera_show_reserved_lots" groups="stock.group_production_lot"/>
+                        </group>
+                    </group>
+                    <button name="action_athera_print_barcodes" type="object" string="Print Operation Barcode" icon="print" class="btn-secondary"/>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

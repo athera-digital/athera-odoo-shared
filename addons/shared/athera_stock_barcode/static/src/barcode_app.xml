@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="athera_stock_barcode.App">
+        <div class="o_athera_bc d-flex flex-column h-100 bg-view">
+            <!-- top bar -->
+            <div class="o_athera_bc_top d-flex align-items-center gap-2 px-3 py-2 border-bottom">
+                <button t-if="this.state.screen !== 'main'" class="btn btn-light o_athera_bc_back" t-on-click="() => this.goMain()" title="Main menu">
+                    <i class="oi" data-icon="chevron_backward"/>
+                </button>
+                <button t-else="" class="btn btn-light" t-on-click="() => this.exit()" title="Back to Inventory">
+                    <i class="oi" data-icon="close"/>
+                </button>
+                <span class="fs-5 fw-bold flex-grow-1 text-truncate">
+                    <t t-if="this.state.screen === 'main'">Barcode</t>
+                    <t t-elif="this.state.screen === 'type'" t-out="this.state.typeList.name"/>
+                    <t t-elif="this.state.screen === 'batches'">Batch transfers</t>
+                    <t t-elif="this.state.screen === 'count'">Stock count</t>
+                    <t t-else="" t-out="this.state.doc.name"/>
+                </span>
+                <button t-if="this.cameraSupported" class="btn btn-primary o_athera_bc_camera" t-on-click="() => this.openCamera()" title="Scan with camera">
+                    <i class="oi" data-icon="photo_camera"/>
+                </button>
+            </div>
+
+            <!-- scan message -->
+            <div t-if="this.state.message" t-att-class="'o_athera_bc_message alert rounded-0 mb-0 px-3 py-2 ' + (this.state.message.ok ? 'alert-success' : 'alert-danger')" role="status">
+                <t t-out="this.state.message.text"/>
+            </div>
+
+            <!-- manual entry -->
+            <form class="o_athera_bc_manual d-flex gap-2 px-3 py-2" t-on-submit="(ev) => this.onManualSubmit(ev)">
+                <input type="text" class="form-control o_athera_bc_input" placeholder="Scan or type a barcode" t-model="this.manual" autocomplete="off"/>
+                <button type="submit" class="btn btn-secondary o_athera_bc_ok">OK</button>
+            </form>
+
+            <div class="flex-grow-1 overflow-auto px-3 pb-3">
+                <t t-if="this.state.screen === 'main'" t-call="athera_stock_barcode.Main"/>
+                <t t-elif="this.state.screen === 'type'" t-call="athera_stock_barcode.TypeList"/>
+                <t t-elif="this.state.screen === 'batches'" t-call="athera_stock_barcode.Batches"/>
+                <t t-elif="this.state.screen === 'count'" t-call="athera_stock_barcode.Count"/>
+                <t t-else="" t-call="athera_stock_barcode.Document"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="athera_stock_barcode.Main">
+        <p class="text-muted mt-2">Scan a transfer, a batch, an operation type or a location, or choose below.</p>
+        <h6 class="mt-3">Operations</h6>
+        <div t-if="!this.state.main.types.length" class="text-muted">Nothing to do.</div>
+        <div class="list-group">
+            <button t-foreach="this.state.main.types" t-as="type" t-key="type.id" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center o_athera_bc_type"
+                    t-on-click="() => this.open('type', {type_id: type.id})">
+                <span>
+                    <span class="fw-bold" t-out="type.name"/>
+                    <small class="text-muted ms-2" t-out="type.warehouse"/>
+                </span>
+                <span>
+                    <span class="badge text-bg-primary me-1" t-if="type.ready" t-out="type.ready" title="Ready"/>
+                    <span class="badge text-bg-secondary me-1" t-if="type.waiting" t-out="type.waiting" title="Waiting"/>
+                    <span class="badge text-bg-danger" t-if="type.late" t-out="type.late" title="Late"/>
+                </span>
+            </button>
+        </div>
+        <div class="row g-2 mt-3">
+            <div class="col-6">
+                <button class="btn btn-outline-primary w-100 py-3 o_athera_bc_batches" t-on-click="() => this.open('batches')">
+                    <i class="oi d-block fs-3 mb-1" data-icon="deployed_code"/>Batch transfers
+                    <span class="badge text-bg-primary ms-1" t-if="this.state.main.batches" t-out="this.state.main.batches"/>
+                </button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-outline-primary w-100 py-3 o_athera_bc_count" t-on-click="() => this.open('count')">
+                    <i class="oi d-block fs-3 mb-1" data-icon="checklist"/>Stock count
+                    <span class="badge text-bg-primary ms-1" t-if="this.state.main.counts" t-out="this.state.main.counts"/>
+                </button>
+            </div>
+        </div>
+        <button class="btn btn-link mt-3 px-0" t-on-click="() => this.printCommands()"><i class="oi me-1" data-icon="print"/>Print command sheet</button>
+    </t>
+
+    <t t-name="athera_stock_barcode.TypeList">
+        <div t-if="!this.state.typeList.pickings.length" class="text-muted mt-3">No open transfer.</div>
+        <div class="list-group mt-2">
+            <button t-foreach="this.state.typeList.pickings" t-as="picking" t-key="picking.id" class="list-group-item list-group-item-action o_athera_bc_picking"
+                    t-on-click="() => this.open('picking', {id: picking.id})">
+                <div class="d-flex justify-content-between">
+                    <span class="fw-bold" t-out="picking.name"/>
+                    <span t-att-class="picking.late ? 'text-danger' : 'text-muted'" t-out="picking.scheduled"/>
+                </div>
+                <small class="text-muted"><t t-out="picking.partner"/> <t t-if="picking.origin">· <t t-out="picking.origin"/></t></small>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="athera_stock_barcode.Batches">
+        <div t-if="!this.state.batches.length" class="text-muted mt-3">No batch in progress.</div>
+        <div class="list-group mt-2">
+            <button t-foreach="this.state.batches" t-as="batch" t-key="batch.id" class="list-group-item list-group-item-action"
+                    t-on-click="() => this.open('batch', {id: batch.id})">
+                <div class="d-flex justify-content-between">
+                    <span class="fw-bold" t-out="batch.name"/>
+                    <span class="text-muted"><t t-out="batch.pickings"/> transfers</span>
+                </div>
+                <small class="text-muted"><t t-out="batch.type"/> <t t-if="batch.user">· <t t-out="batch.user"/></t></small>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="athera_stock_barcode.Document">
+        <t t-set="doc" t-value="this.state.doc"/>
+        <div class="small text-muted mt-1">
+            <div><t t-out="doc.type"/> <t t-if="doc.partner">· <t t-out="doc.partner"/></t></div>
+            <div><t t-out="doc.source"/> → <t t-out="doc.dest"/></div>
+            <div t-if="doc.rules.source === 'mandatory'" class="text-warning">Scan the source location first.</div>
+            <div t-if="doc.rules.dest === 'mandatory'" class="text-warning">Scan the destination after the products.</div>
+        </div>
+        <div t-if="doc.done" class="alert alert-success mt-2 o_athera_bc_done_banner">
+            <t t-if="doc.state === 'done'">Done.</t><t t-else="">Cancelled.</t>
+            <button class="btn btn-link" t-on-click="() => this.goMain()">Back to the main menu</button>
+        </div>
+        <div class="list-group mt-2">
+            <div t-foreach="doc.rows" t-as="row" t-key="row.id or ('m' + row.move_id)" t-att-class="'list-group-item o_athera_bc_line ' + this.lineClass(row)">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div class="flex-grow-1">
+                        <div class="fw-bold" t-out="row.product"/>
+                        <small class="d-block text-muted">
+                            <span t-if="this.state.screen === 'batch'" t-att-class="'o_athera_bc_colour o_athera_bc_colour_' + row.colour" t-out="row.picking"/>
+                            <t t-out="row.location"/> → <t t-out="row.location_dest"/>
+                            <i t-if="row.dest_scanned" class="oi text-success ms-1" data-icon="check" title="Destination scanned"/>
+                        </small>
+                        <small t-if="row.lot and (doc.rules.show_lots or row.scanned)" class="d-block">Lot/SN: <t t-out="row.lot"/></small>
+                        <small t-if="row.package" class="d-block">Package: <t t-out="row.package"/></small>
+                        <small t-if="row.result_package" class="d-block">Into package: <t t-out="row.result_package"/></small>
+                    </div>
+                    <div class="text-end text-nowrap">
+                        <span class="fs-5 o_athera_bc_qty"><t t-out="row.scanned"/> / <t t-out="row.demand"/></span>
+                        <small class="d-block text-muted" t-out="row.uom"/>
+                    </div>
+                </div>
+                <div t-if="!doc.done" class="d-flex gap-2 mt-2">
+                    <t t-if="this.state.editId and this.state.editId === row.id">
+                        <input type="number" min="0" step="any" class="form-control form-control-sm o_athera_bc_edit" t-model="this.editQty"/>
+                        <button class="btn btn-sm btn-primary" t-on-click="() => this.saveEdit()">Save</button>
+                    </t>
+                    <t t-else="">
+                        <button class="btn btn-sm btn-light" t-on-click="() => this.removeOne(row)" title="Minus one">−1</button>
+                        <button class="btn btn-sm btn-light o_athera_bc_plus" t-on-click="() => this.addOne(row)" title="Plus one">+1</button>
+                        <button t-if="row.id" class="btn btn-sm btn-light" t-on-click="() => this.startEdit(row)" title="Edit quantity"><i class="oi" data-icon="edit"/></button>
+                        <button t-if="row.id and !doc.rules.full_scan and row.scanned &lt; row.demand" class="btn btn-sm btn-light" t-on-click="() => this.fill(row)">Take all</button>
+                    </t>
+                </div>
+            </div>
+        </div>
+        <div t-if="!doc.done" class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-primary flex-grow-1 py-2 o_athera_bc_validate" t-on-click="() => this.validate()">Validate</button>
+            <button t-if="this.state.screen === 'picking'" class="btn btn-secondary" t-on-click="() => this.addProduct()"><i class="oi me-1" data-icon="add"/>Add product</button>
+            <button class="btn btn-secondary" t-on-click="() => this.putInPack()"><i class="oi me-1" data-icon="package_2"/>Put in pack</button>
+        </div>
+    </t>
+
+    <t t-name="athera_stock_barcode.Count">
+        <t t-set="count" t-value="this.state.count"/>
+        <div class="small text-muted mt-1">
+            <t t-if="count.location">Location: <span class="fw-bold" t-out="count.location"/></t>
+            <t t-elif="count.multi_location">Scan a location, then the products.</t>
+            <t t-else="">Scan the products.</t>
+        </div>
+        <div t-if="!count.rows.length" class="text-muted mt-3">Nothing to count yet.</div>
+        <div class="list-group mt-2">
+            <div t-foreach="count.rows" t-as="row" t-key="row.id" t-att-class="'list-group-item o_athera_bc_count_line ' + (row.counted === null ? 'o_athera_bc_open' : 'o_athera_bc_done')">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div class="flex-grow-1">
+                        <div class="fw-bold" t-out="row.product"/>
+                        <small class="d-block text-muted"><t t-out="row.location"/> <t t-if="row.lot">· <t t-out="row.lot"/></t> <t t-if="row.package">· <t t-out="row.package"/></t></small>
+                    </div>
+                    <div class="text-end text-nowrap">
+                        <span class="fs-5 o_athera_bc_counted"><t t-if="row.counted !== null" t-out="row.counted"/><t t-else="">–</t></span>
+                        <small t-if="row.expected !== null" class="d-block text-muted">System: <t t-out="row.expected"/></small>
+                        <small class="d-block text-muted" t-out="row.uom"/>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                    <t t-if="this.state.editId and this.state.editId === row.id">
+                        <input type="number" min="0" step="any" class="form-control form-control-sm" t-model="this.editQty"/>
+                        <button class="btn btn-sm btn-primary" t-on-click="() => this.saveEdit()">Save</button>
+                    </t>
+                    <button t-else="" class="btn btn-sm btn-light" t-on-click="() => this.startEdit(row)"><i class="oi me-1" data-icon="edit"/>Quantity</button>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button t-if="count.multi_location" class="btn btn-secondary" t-on-click="() => this.countLocation()">Count entire location</button>
+            <button t-if="count.can_apply" class="btn btn-primary flex-grow-1 o_athera_bc_apply" t-on-click="() => this.applyCounts()">Apply</button>
+            <span t-else="" class="text-muted small align-self-center">Counts are saved; an inventory administrator applies them.</span>
+        </div>
+    </t>
+
+</templates>

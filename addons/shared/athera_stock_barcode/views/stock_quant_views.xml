@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_quant_tree_inventory_editable" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.athera.barcode</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <button name="action_apply_all" position="after">
+                <button name="athera_action_open_count" type="object" string="Count with Barcode" icon="barcode"
+                        invisible="not context.get('inventory_mode') or context.get('inventory_report_mode')"
+                        display="always"/>
+            </button>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,39 @@
+.o_athera_bc {
+    max-width: 720px;
+    margin: 0 auto;
+
+    .list-group-item {
+        border-left-width: 6px;
+    }
+    .o_athera_bc_open {
+        border-left-color: $gray-400;
+    }
+    .o_athera_bc_partial {
+        border-left-color: $warning;
+    }
+    .o_athera_bc_done {
+        border-left-color: $success;
+        background-color: rgba($success, 0.06);
+    }
+    .o_athera_bc_over {
+        border-left-color: $danger;
+        background-color: rgba($danger, 0.06);
+    }
+    .btn-sm {
+        min-width: 2.75rem;
+        min-height: 2.25rem;
+    }
+    .o_athera_bc_colour {
+        display: inline-block;
+        padding: 0 0.4rem;
+        margin-right: 0.4rem;
+        border-radius: 0.25rem;
+        color: $white;
+    }
+    $athera-bc-colours: #2f6fde, #1a9c6b, #c2410c, #7c3aed, #b45309, #0e7490, #be185d, #4d7c0f;
+    @for $i from 1 through length($athera-bc-colours) {
+        .o_athera_bc_colour_#{$i - 1} {
+            background-color: nth($athera-bc-colours, $i);
+        }
+    }
+}

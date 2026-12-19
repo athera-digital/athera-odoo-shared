@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.athera.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_athera_open_barcode" type="object" string="Open in Barcode" icon="barcode"
+                        invisible="state in ('draft', 'done', 'cancel')" groups="stock.group_stock_user"/>
+            </header>
+            <field name="origin" position="after">
+                <field name="athera_scan_validated" invisible="not athera_scan_validated"/>
+                <field name="athera_scan_user_id" invisible="not athera_scan_validated"/>
+                <field name="athera_scan_date" invisible="not athera_scan_validated"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="vpicktree" model="ir.ui.view">
+        <field name="name">stock.picking.list.athera.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="athera_scan_user_id" optional="hide"/>
+                <field name="athera_scan_date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_internal_search" model="ir.ui.view">
+        <field name="name">stock.picking.search.athera.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <separator/>
+                <filter name="athera_scan_validated" string="Validated by Scan" domain="[('athera_scan_validated', '=', True)]"/>
+                <filter name="athera_scan_date" string="Scan Date" date="athera_scan_date"/>
+                <filter name="groupby_athera_scan_user" string="Scanned By" context="{'group_by': 'athera_scan_user_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_picking_pivot" model="ir.ui.view">
+        <field name="name">stock.picking.pivot.athera.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <pivot string="Scanned Transfers" sample="1">
+                <field name="picking_type_id" type="row"/>
+                <field name="athera_scan_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_picking_graph" model="ir.ui.view">
+        <field name="name">stock.picking.graph.athera.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <graph string="Scanned Transfers" type="bar" sample="1">
+                <field name="athera_scan_date" interval="day"/>
+                <field name="athera_scan_user_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_scanned_transfers" model="ir.actions.act_window">
+        <field name="name">Scanned Transfers</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="domain">[('athera_scan_validated', '=', True)]</field>
+        <field name="context">{'search_default_athera_scan_date': 1}</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_picking_graph')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_picking_pivot')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No transfer validated by scan yet</p>
+            <p>Transfers validated from the Barcode app appear here, per operation type and scanner.</p>
+        </field>
+    </record>
+
+    <record id="stock_picking_batch_form" model="ir.ui.view">
+        <field name="name">stock.picking.batch.form.athera.barcode</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock.stock_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_athera_open_barcode" type="object" string="Open in Barcode" icon="barcode"
+                        invisible="state != 'in_progress'" groups="stock.group_stock_user"/>
+            </header>
+        </field>
+    </record>
+</odoo>

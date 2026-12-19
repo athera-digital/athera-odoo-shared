@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.athera.barcode</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="process_operations_barcodes" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </setting>
+            <setting id="process_operations_barcodes" position="after">
+                <setting id="athera_barcode_apply" string="Users May Apply Counts" company_dependent="1"
+                         help="Inventory users may apply the stock counts they scan in the Barcode app (otherwise only administrators).">
+                    <field name="athera_barcode_users_apply"/>
+                </setting>
+                <setting id="athera_barcode_sheet" string="Barcode Commands" help="Print the command barcodes (validate, cancel, put in pack ...) for the scanners.">
+                    <button name="%(athera_stock_barcode.action_report_command_sheet)d" type="action" string="Print Command Sheet" icon="print" class="btn-link"
+                            context="{'active_ids': [company_id], 'active_model': 'res.company'}"/>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

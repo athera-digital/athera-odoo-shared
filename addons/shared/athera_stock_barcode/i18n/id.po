@@ -1,0 +1,951 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_stock_barcode
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 23:46+0000\n"
+"PO-Revision-Date: 2026-12-19 23:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%(count)s line(s) in package %(package)s."
+msgstr "%(count)s baris masuk paket %(package)s."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%(count)s line(s) to %(location)s."
+msgstr "%(count)s baris ke %(location)s."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "%(product)s: %(counted)s"
+msgstr "%(product)s: %(counted)s"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%(product)s: %(scanned)s / %(demand)s"
+msgstr "%(product)s: %(scanned)s / %(demand)s"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%s is already done or cancelled."
+msgstr "%s sudah selesai atau dibatalkan."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%s is not a location of this operation."
+msgstr "%s bukan lokasi operasi ini."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "%s is not a stock location."
+msgstr "%s bukan lokasi stok."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "%s is not in this document."
+msgstr "%s tidak ada di dokumen ini."
+
+#. module: athera_stock_barcode
+#: model:ir.actions.report,print_report_name:athera_stock_barcode.action_report_command_sheet
+msgid "'Barcode commands'"
+msgstr "'Perintah barcode'"
+
+#. module: athera_stock_barcode
+#: model:ir.module.module,description:base.module_athera_stock_barcode
+msgid ""
+"A separate Barcode app: a mobile-first scanning screen on top of Inventory "
+"transfers, batch transfers and stock counts. Works with keyboard-wedge "
+"scanners and the phone camera, reads the Default and GS1 nomenclatures "
+"(product, packaging, lot/serial, quantity, expiry, location, package), scan "
+"rules per operation type, command barcodes, put in pack, backorders, and a "
+"report of transfers validated by scan."
+msgstr "Aplikasi Barcode tersendiri: layar pindai untuk ponsel di atas transfer, batch transfer, dan hitung stok Inventory. Bisa dengan scanner (mode keyboard) dan kamera ponsel, membaca nomenklatur Default dan GS1 (produk, kemasan, lot/serial, jumlah, kedaluwarsa, lokasi, paket), aturan pindai per jenis operasi, barcode perintah, masukkan ke paket, backorder, dan laporan transfer yang divalidasi lewat pindai."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Add product"
+msgstr "Tambah produk"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Apply"
+msgstr "Terapkan"
+
+#. module: athera_stock_barcode
+#: model:ir.module.module,shortdesc:base.module_athera_stock_barcode
+msgid "Athera Barcode"
+msgstr "Athera Barcode"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Back to Inventory"
+msgstr "Kembali ke Inventory"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Back to the main menu"
+msgstr "Kembali ke menu utama"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+#: model:ir.actions.client,name:athera_stock_barcode.action_barcode_main
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.report_command_sheet
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.report_picking_type_barcodes
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_type_form
+msgid "Barcode"
+msgstr "Barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_athera_barcode
+msgid "Barcode App"
+msgstr "Aplikasi Barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.actions.report,name:athera_stock_barcode.action_report_command_sheet
+#: model:ir.model,name:athera_stock_barcode.model_report_athera_stock_barcode_report_command_sheet
+msgid "Barcode Command Sheet"
+msgstr "Lembar Perintah Barcode"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.res_config_settings_view_form
+msgid "Barcode Commands"
+msgstr "Perintah Barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_athera_barcode_mixin
+msgid "Barcode Scan Logic"
+msgstr "Logika Pindai Barcode"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.report_command_sheet
+msgid "Barcode commands"
+msgstr "Perintah barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "Batch Transfer"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Batch transfers"
+msgstr "Batch transfer"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Cancel %s?"
+msgstr "Batalkan %s?"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Cancel it"
+msgstr "Ya, batalkan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Cancelled."
+msgstr "Dibatalkan."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Choose a product."
+msgstr "Pilih produk."
+
+#. module: athera_stock_barcode
+#: model:ir.actions.server,name:athera_stock_barcode.action_print_command_sheet
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_command_sheet
+msgid "Command Sheet"
+msgstr "Lembar Perintah"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_res_company
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
+
+#. module: athera_stock_barcode
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Count entire location"
+msgstr "Hitung seluruh lokasi"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_stock_quant_tree_inventory_editable
+msgid "Count with Barcode"
+msgstr "Hitung dengan Barcode"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Counts applied."
+msgstr "Hasil hitung diterapkan."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Counts are saved; an inventory administrator applies them."
+msgstr "Hasil hitung tersimpan; administrator inventory yang menerapkannya."
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_move_line__athera_dest_scanned
+msgid "Destination Scanned"
+msgstr "Tujuan Dipindai"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Destination scanned"
+msgstr "Tujuan dipindai"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_athera_barcode__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_athera_barcode_mixin__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_report_athera_stock_barcode_report_command_sheet__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_batch__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__display_name
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_quant__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Done."
+msgstr "Selesai."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Edit quantity"
+msgstr "Ubah jumlah"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_full_scan
+msgid "Every Line Must Be Scanned"
+msgstr "Wajib Pindai Semua"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Every line must be scanned before validating."
+msgstr "Semua baris harus dipindai sebelum validasi."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Every line must be scanned for this operation type."
+msgstr "Semua baris wajib dipindai untuk jenis operasi ini."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+msgid "Fill the line"
+msgstr "Ambil semua"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_athera_barcode__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_athera_barcode_mixin__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_report_athera_stock_barcode_report_command_sheet__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_company__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_config_settings__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_move_line__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_batch__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__id
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_quant__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Into package:"
+msgstr "Ke paket:"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_res_company__athera_barcode_users_apply
+#: model:ir.model.fields,help:athera_stock_barcode.field_res_config_settings__athera_barcode_users_apply
+msgid ""
+"Inventory users (not only administrators) may apply the stock counts they "
+"scanned."
+msgstr "Pengguna inventory (bukan hanya administrator) boleh menerapkan hasil hitung stok yang mereka pindai."
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.res_config_settings_view_form
+msgid ""
+"Inventory users may apply the stock counts they scan in the Barcode app "
+"(otherwise only administrators)."
+msgstr "Pengguna inventory boleh menerapkan hasil hitung stok yang mereka pindai di aplikasi Barcode (jika tidak, hanya administrator)."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Keep"
+msgstr "Biarkan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Late"
+msgstr "Terlambat"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Line filled."
+msgstr "Baris diisi penuh."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Location:"
+msgstr "Lokasi:"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Location: %s"
+msgstr "Lokasi: %s"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_type_form
+msgid "Locations"
+msgstr "Lokasi"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Lot/SN:"
+msgstr "Lot/SN:"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_require_lot
+msgid "Lot/Serial Must Be Scanned"
+msgstr "Wajib Pindai Lot/Serial"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Lot/serial %(lot)s does not exist for %(product)s."
+msgstr "Lot/serial %(lot)s tidak ada untuk %(product)s."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Main menu"
+msgstr "Menu utama"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_dest__mandatory
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_source__mandatory
+msgid "Mandatory"
+msgstr "Wajib"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_stock_picking_type__athera_scan_dest
+msgid ""
+"Mandatory: every scanned line needs a destination location scan before "
+"validating."
+msgstr "Wajib: setiap baris yang dipindai perlu pindai lokasi tujuan sebelum validasi."
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_stock_picking_type__athera_scan_source
+msgid "Mandatory: products can only be scanned after a source location."
+msgstr "Wajib: produk hanya bisa dipindai setelah lokasi asal."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Minus one"
+msgstr "Kurangi satu"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_dest__no
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_source__no
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.report_picking_type_barcodes
+msgid "No barcode set"
+msgstr "Belum ada barcode"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "No batch in progress."
+msgstr "Tidak ada batch yang berjalan."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "No open transfer."
+msgstr "Tidak ada transfer terbuka."
+
+#. module: athera_stock_barcode
+#: model_terms:ir.actions.act_window,help:athera_stock_barcode.action_scanned_transfers
+msgid "No transfer validated by scan yet"
+msgstr "Belum ada transfer yang divalidasi lewat pindai"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode.py:0
+msgid "No transfer, batch or operation type for %s."
+msgstr "Tidak ada transfer, batch, atau jenis operasi untuk %s."
+
+#. module: athera_stock_barcode
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_nomenclatures
+msgid "Nomenclatures"
+msgstr "Nomenklatur"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Nothing counted yet."
+msgstr "Belum ada yang dihitung."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Nothing has been scanned yet."
+msgstr "Belum ada yang dipindai."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Nothing scanned to put in a package."
+msgstr "Tidak ada hasil pindai untuk dimasukkan ke paket."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Nothing to count yet."
+msgstr "Belum ada yang perlu dihitung."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Nothing to do."
+msgstr "Tidak ada pekerjaan."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "OK"
+msgstr "OK"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_restrict_product
+msgid "Only Products in the Document"
+msgstr "Hanya Produk di Dokumen"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Only inventory administrators can apply counts."
+msgstr "Hanya administrator inventory yang boleh menerapkan hasil hitung."
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.stock_picking_batch_form
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_form
+msgid "Open in Barcode"
+msgstr "Buka di Barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.actions.report,name:athera_stock_barcode.action_report_picking_type_barcodes
+msgid "Operation Type Barcodes"
+msgstr "Barcode Jenis Operasi"
+
+#. module: athera_stock_barcode
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_picking_types
+msgid "Operation Types"
+msgstr "Jenis Operasi"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.report_picking_type_barcodes
+msgid "Operation types"
+msgstr "Jenis operasi"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Operations"
+msgstr "Operasi"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_dest__optional
+#: model:ir.model.fields.selection,name:athera_stock_barcode.selection__stock_picking_type__athera_scan_source__optional
+msgid "Optional"
+msgstr "Opsional"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Package %s added to the count."
+msgstr "Paket %s ditambahkan ke hitungan."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Package %s cannot be used here."
+msgstr "Paket %s tidak bisa dipakai di sini."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Package %s created."
+msgstr "Paket %s dibuat."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Package %s is not in a source location."
+msgstr "Paket %s tidak berada di lokasi asal."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Package %s taken."
+msgstr "Paket %s diambil."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Package:"
+msgstr "Paket:"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Jenis Operasi"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Please, scan again."
+msgstr "Silakan pindai lagi."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Plus one"
+msgstr "Tambah satu"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+msgid "Print"
+msgstr "Cetak"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.res_config_settings_view_form
+msgid "Print Command Sheet"
+msgstr "Cetak Lembar Perintah"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_type_form
+msgid "Print Operation Barcode"
+msgstr "Cetak Barcode Operasi"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Print command sheet"
+msgstr "Cetak lembar perintah"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.res_config_settings_view_form
+msgid ""
+"Print the command barcodes (validate, cancel, put in pack ...) for the "
+"scanners."
+msgstr "Cetak barcode perintah (validasi, batalkan, masukkan ke paket ...) untuk pemindai."
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Pergerakan Produk (Stock Move Line)"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_type_form
+msgid "Products"
+msgstr "Produk"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Put in pack"
+msgstr "Masukkan ke paket"
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_stock_quant
+msgid "Quant"
+msgstr "Quant"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Quantity"
+msgstr "Jumlah"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Ready"
+msgstr "Siap"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_stock_picking_type__athera_restrict_product
+msgid "Refuse scanned products that are not in the transfer."
+msgstr "Tolak produk yang dipindai bila tidak ada di transfer."
+
+#. module: athera_stock_barcode
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Save"
+msgstr "Simpan"
+
+#. module: athera_stock_barcode
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_scan
+msgid "Scan"
+msgstr "Pindai"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking__athera_scan_date
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_internal_search
+msgid "Scan Date"
+msgstr "Tanggal Pindai"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_scan_dest
+msgid "Scan Destination Location"
+msgstr "Pindai Lokasi Tujuan"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_scan_source
+msgid "Scan Source Location"
+msgstr "Pindai Lokasi Asal"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Scan a location first."
+msgstr "Pindai lokasi dulu."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan a location, then the products."
+msgstr "Pindai lokasi, lalu produknya."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Scan a product first."
+msgstr "Pindai produk dulu."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid ""
+"Scan a transfer, a batch, an operation type or a location, or choose below."
+msgstr "Pindai transfer, batch, jenis operasi, atau lokasi, atau pilih di bawah."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan or type a barcode"
+msgstr "Pindai atau ketik barcode"
+
+#. module: athera_stock_barcode
+#: model:ir.module.module,summary:base.module_athera_stock_barcode
+msgid ""
+"Scan receipts, deliveries, transfers, batches and stock counts with a "
+"scanner or a phone camera"
+msgstr "Pindai penerimaan, pengiriman, transfer, batch, dan hitung stok dengan scanner atau kamera ponsel"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan the destination after the products."
+msgstr "Pindai lokasi tujuan setelah produk."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Scan the destination location of every line."
+msgstr "Pindai lokasi tujuan setiap baris."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Scan the lot/serial number of %s."
+msgstr "Pindai nomor lot/serial %s."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Scan the lot/serial number of every tracked product."
+msgstr "Pindai nomor lot/serial setiap produk yang dilacak."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Scan the products before their destination."
+msgstr "Pindai produk sebelum lokasi tujuannya."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Scan the products before their package."
+msgstr "Pindai produk sebelum paketnya."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan the products."
+msgstr "Pindai produknya."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan the source location first."
+msgstr "Pindai lokasi asal dulu."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Scan with camera"
+msgstr "Pindai dengan kamera"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking__athera_scan_user_id
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_internal_search
+msgid "Scanned By"
+msgstr "Dipindai Oleh"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_move_line__athera_qty_scanned
+msgid "Scanned Quantity"
+msgstr "Jumlah Dipindai"
+
+#. module: athera_stock_barcode
+#: model:ir.actions.act_window,name:athera_stock_barcode.action_scanned_transfers
+#: model:ir.ui.menu,name:athera_stock_barcode.menu_scanned_transfers
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_graph
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_pivot
+msgid "Scanned Transfers"
+msgstr "Transfer Dipindai"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+msgid "Scrap"
+msgstr "Buang (Scrap)"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Serial number %s is already counted."
+msgstr "Nomor serial %s sudah dihitung."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Serial number %s is already scanned."
+msgstr "Nomor serial %s sudah dipindai."
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking_type__athera_show_reserved_lots
+msgid "Show Reserved Lots"
+msgstr "Tampilkan Lot yang Dicadangkan"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Source: %s"
+msgstr "Asal: %s"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Stock count"
+msgstr "Hitung stok"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "System:"
+msgstr "Sistem:"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Take all"
+msgstr "Ambil semua"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "The quantity cannot be negative."
+msgstr "Jumlah tidak boleh negatif."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "This command is not used in a stock count."
+msgstr "Perintah ini tidak dipakai di hitung stok."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "This line is not in the document."
+msgstr "Baris ini tidak ada di dokumen."
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_stock_picking_type__athera_require_lot
+msgid "Tracked products count only after their lot or serial is scanned."
+msgstr "Produk yang dilacak baru terhitung setelah lot atau serialnya dipindai."
+
+#. module: athera_stock_barcode
+#: model:ir.model,name:athera_stock_barcode.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: athera_stock_barcode
+#: model_terms:ir.actions.act_window,help:athera_stock_barcode.action_scanned_transfers
+msgid ""
+"Transfers validated from the Barcode app appear here, per operation type and"
+" scanner."
+msgstr "Transfer yang divalidasi dari aplikasi Barcode muncul di sini, per jenis operasi dan pemindai."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.js:0
+msgid "Type a number."
+msgstr "Ketik angka."
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+#: code:addons/athera_stock_barcode/models/stock_quant.py:0
+msgid "Unknown barcode: %s"
+msgstr "Barcode tidak dikenal: %s"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Unknown command: %s"
+msgstr "Perintah tidak dikenal: %s"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_company__athera_barcode_users_apply
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_res_config_settings__athera_barcode_users_apply
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.res_config_settings_view_form
+msgid "Users May Apply Counts"
+msgstr "Pengguna Boleh Menerapkan Hitungan"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/athera_stock_barcode/report/command_sheet.py:0
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Validate"
+msgstr "Validasi"
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,help:athera_stock_barcode.field_stock_picking_type__athera_full_scan
+msgid "Validate only when every line is fully scanned."
+msgstr "Validasi hanya bila semua baris sudah dipindai penuh."
+
+#. module: athera_stock_barcode
+#: model:ir.model.fields,field_description:athera_stock_barcode.field_stock_picking__athera_scan_validated
+#: model_terms:ir.ui.view,arch_db:athera_stock_barcode.view_picking_internal_search
+msgid "Validated by Scan"
+msgstr "Divalidasi Lewat Pindai"
+
+#. module: athera_stock_barcode
+#. odoo-python
+#: code:addons/athera_stock_barcode/models/barcode_engine.py:0
+msgid "Validated."
+msgstr "Tervalidasi."
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "Waiting"
+msgstr "Menunggu"
+
+#. module: athera_stock_barcode
+#. odoo-javascript
+#: code:addons/athera_stock_barcode/static/src/barcode_app.xml:0
+msgid "transfers"
+msgstr "transfer"
