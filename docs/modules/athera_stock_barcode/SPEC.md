@@ -3,7 +3,7 @@
 Phase 5 step B3 (`docs/PHASE5.md`, track B). Own app **Barcode**: a mobile-first scanning screen for receipts, deliveries,
 internal transfers, batch transfers and stock counts, driven by a hardware scanner (keyboard wedge) or the phone camera.
 Enterprise has this in `stock_barcode`; CE 20 has the barcode fields, the nomenclatures, the scanner services and the label
-reports, but no scanning screen. Defaults marked *(default)* wait for the owner.
+reports, but no scanning screen. Defaults marked *(default)* accepted by the owner 2026-12-20 ("ok default").
 
 ## 1. Existing Odoo first (CE 20, image `20.0-0.15.0`)
 | CE already has | Used as |
