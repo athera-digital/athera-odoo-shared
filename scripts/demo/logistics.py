@@ -511,7 +511,9 @@ def verify(env, company):
     check(on_hand(sugar, owner_a) == 1600 - 1, f"cycle count {sugar.name}: 1,600 → {on_hand(sugar, owner_a):,.0f}")
     check(on_hand(tv, owner_b) == 15, f"stock {tv.name} = {on_hand(tv, owner_b):g}")
 
-    snaps = env["athera.3pl.snapshot"].search([("contract_id", "in", contracts.ids)])
+    snaps = env["athera.3pl.snapshot"].search(  # the daily cron adds later days on a live database
+        [("contract_id", "in", contracts.ids), ("date", ">=", start), ("date", "<=", end)]
+    )
     check(len(snaps) == 2 * days, f"daily snapshots {start} .. {end}: {len(snaps)}")
     billings = env["athera.3pl.billing"].search([("contract_id", "in", contracts.ids)])
     invoices = {b.contract_id.partner_id: b.move_id for b in billings}
