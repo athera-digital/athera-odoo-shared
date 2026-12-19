@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_category_list" model="ir.ui.view">
+        <field name="name">athera.asset.category.list</field>
+        <field name="model">athera.asset.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_create_fiscal_categories" type="object" string="Create Indonesian Fiscal Categories"
+                            display="always" groups="athera_asset.group_manager"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="fiscal_group"/>
+                <field name="method"/>
+                <field name="months"/>
+                <field name="account_asset_id"/>
+                <field name="account_depreciation_id" optional="hide"/>
+                <field name="account_expense_id" optional="hide"/>
+                <field name="journal_id" optional="show"/>
+                <field name="create_from_bill"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_category_form" model="ir.ui.view">
+        <field name="name">athera.asset.category.form</field>
+        <field name="model">athera.asset.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_assets" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <field name="asset_count" widget="statinfo" string="Assets"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Office Equipment"/></h1></div>
+                    <group>
+                        <group string="Depreciation">
+                            <field name="fiscal_group"/>
+                            <field name="method"/>
+                            <field name="months"/>
+                            <field name="create_from_bill"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Accounting">
+                            <field name="account_asset_id"/>
+                            <field name="account_depreciation_id"/>
+                            <field name="account_expense_id"/>
+                            <field name="account_disposal_id"/>
+                            <field name="journal_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_category_search" model="ir.ui.view">
+        <field name="name">athera.asset.category.search</field>
+        <field name="model">athera.asset.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="account_asset_id"/>
+                <filter name="from_bill" string="Creates from Bills" domain="[('create_from_bill', '!=', 'no')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_fiscal" string="Fiscal Group" context="{'group_by': 'fiscal_group'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asset_category" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">athera.asset.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the asset categories</p>
+            <p>Use <b>Create Indonesian Fiscal Categories</b> for groups 1–4 and buildings (PMK 72/2023), then set their accounts.</p>
+        </field>
+    </record>
+</odoo>

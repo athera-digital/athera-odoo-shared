@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_fiscal_line_list" model="ir.ui.view">
+        <field name="name">athera.asset.fiscal.line.list</field>
+        <field name="model">athera.asset.fiscal.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="fiscal_year"/>
+                <field name="asset_id"/>
+                <field name="fiscal_group"/>
+                <field name="fiscal_method"/>
+                <field name="acquisition_date"/>
+                <field name="fiscal_cost" optional="show"/>
+                <field name="opening_value" sum="Total"/>
+                <field name="added_value" sum="Total" optional="hide"/>
+                <field name="amount" sum="Total"/>
+                <field name="closing_value" sum="Total"/>
+                <field name="commercial_amount" sum="Total"/>
+                <field name="fiscal_disposal_value" sum="Total" optional="hide"/>
+                <field name="commercial_disposal_value" sum="Total" optional="hide"/>
+                <field name="correction" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_fiscal_line_pivot" model="ir.ui.view">
+        <field name="name">athera.asset.fiscal.line.pivot</field>
+        <field name="model">athera.asset.fiscal.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Fiscal Depreciation" sample="1">
+                <field name="fiscal_group" type="row"/>
+                <field name="fiscal_year" type="col"/>
+                <field name="amount" type="measure"/>
+                <field name="commercial_amount" type="measure"/>
+                <field name="correction" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_asset_fiscal_line_graph" model="ir.ui.view">
+        <field name="name">athera.asset.fiscal.line.graph</field>
+        <field name="model">athera.asset.fiscal.line</field>
+        <field name="arch" type="xml">
+            <graph string="Fiscal Depreciation" type="bar" sample="1">
+                <field name="fiscal_year"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_asset_fiscal_line_search" model="ir.ui.view">
+        <field name="name">athera.asset.fiscal.line.search</field>
+        <field name="model">athera.asset.fiscal.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="fiscal_year"/>
+                <field name="asset_id"/>
+                <field name="category_id"/>
+                <filter name="correction" string="With Correction" domain="[('correction', '!=', 0)]"/>
+                <filter name="disposals" string="Disposals" domain="[('fiscal_disposal_value', '!=', 0)]"/>
+                <group>
+                    <filter name="group_year" string="Fiscal Year" context="{'group_by': 'fiscal_year'}"/>
+                    <filter name="group_fiscal" string="Fiscal Group" context="{'group_by': 'fiscal_group'}"/>
+                    <filter name="group_method" string="Method" context="{'group_by': 'fiscal_method'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asset_fiscal_line" model="ir.actions.act_window">
+        <field name="name">Fiscal Depreciation</field>
+        <field name="res_model">athera.asset.fiscal.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_group_year': 1}</field>
+        <field name="help" type="html">
+            <p>Fiscal depreciation per tax year (PMK 72/2023) next to the commercial depreciation, for the SPT attachment and the fiscal correction.</p>
+        </field>
+    </record>
+</odoo>

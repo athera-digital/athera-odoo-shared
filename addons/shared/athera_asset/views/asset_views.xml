@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_list" model="ir.ui.view">
+        <field name="name">athera.asset.list</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('closed', 'disposed')" decoration-info="state == 'draft'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="acquisition_date"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="fiscal_group" optional="hide"/>
+                <field name="months" optional="hide"/>
+                <field name="value" sum="Total"/>
+                <field name="depreciated_amount" sum="Total"/>
+                <field name="book_value" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'" decoration-info="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_form" model="ir.ui.view">
+        <field name="name">athera.asset.form</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_post_due" type="object" string="Post Depreciation up to Today" invisible="state != 'running'"/>
+                    <button name="action_modify" type="object" string="Change Value" invisible="state != 'running'"/>
+                    <button name="action_dispose" type="object" string="Dispose / Sell" invisible="state not in ('running', 'closed')"/>
+                    <button name="action_set_draft" type="object" string="Set to Draft" invisible="state != 'running'"
+                            groups="athera_asset.group_manager" confirm="Remove the depreciation board and set this asset back to draft?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_moves" type="object" class="oe_stat_button" icon="fa-book" invisible="not move_count">
+                            <field name="move_count" widget="statinfo" string="Journal Entries"/>
+                        </button>
+                        <button name="action_open_bill" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not bill_move_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Vendor Bill</span></div>
+                        </button>
+                        <button name="action_open_changes" type="object" class="oe_stat_button" icon="fa-pencil" invisible="not change_count">
+                            <field name="change_count" widget="statinfo" string="Value Changes"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Disposed" bg_color="text-bg-danger" invisible="state != 'disposed'"/>
+                    <div class="oe_title">
+                        <field name="code" readonly="1" class="text-muted"/>
+                        <h1><field name="name" placeholder="e.g. Delivery Van" readonly="state in ('closed', 'disposed')"/></h1>
+                    </div>
+                    <group>
+                        <group string="Asset">
+                            <field name="category_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="acquisition_date" readonly="state != 'draft'"/>
+                            <field name="depreciation_start" readonly="state != 'draft'"/>
+                            <field name="bill_move_id" invisible="not bill_move_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Values">
+                            <field name="original_value" readonly="state != 'draft'"/>
+                            <field name="salvage_value" readonly="state != 'draft'"/>
+                            <field name="value" invisible="value == original_value"/>
+                            <field name="depreciated_amount"/>
+                            <field name="book_value"/>
+                            <field name="disposal_date" invisible="not disposal_date"/>
+                            <field name="sale_invoice_id" invisible="not sale_invoice_id"/>
+                        </group>
+                        <group string="Commercial Depreciation">
+                            <field name="method" readonly="state != 'draft'"/>
+                            <field name="months" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Fiscal Depreciation (PMK 72/2023)">
+                            <field name="fiscal_group" readonly="state != 'draft'"/>
+                            <field name="fiscal_method" readonly="state != 'draft' or fiscal_group in ('building', 'building_np')"
+                                   invisible="fiscal_group == 'none'"/>
+                            <field name="fiscal_months" readonly="state != 'draft' or fiscal_group != 'building'"
+                                   invisible="fiscal_group == 'none'"/>
+                            <field name="fiscal_value" invisible="fiscal_value == original_value"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Depreciation Board" name="board">
+                            <field name="line_ids" readonly="1">
+                                <list decoration-muted="posted">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="date"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="cumulative"/>
+                                    <field name="book_value_after"/>
+                                    <field name="move_id"/>
+                                    <field name="posted" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Fiscal Schedule" name="fiscal" invisible="fiscal_group == 'none'">
+                            <field name="fiscal_line_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="fiscal_year"/>
+                                    <field name="opening_value"/>
+                                    <field name="added_value" optional="hide"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="closing_value"/>
+                                    <field name="commercial_amount" sum="Total"/>
+                                    <field name="correction" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Opening Balance" name="opening">
+                            <group>
+                                <group>
+                                    <field name="opening_date" readonly="state != 'draft'"/>
+                                    <field name="opening_depreciation" readonly="state != 'draft'"/>
+                                    <field name="fiscal_opening_depreciation" readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">For an asset taken over from earlier books; post its opening balances with a journal entry.</div>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_kanban" model="ir.ui.view">
+        <field name="name">athera.asset.kanban</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="0" group_delete="0" quick_create="0" records_draggable="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <div class="text-muted"><field name="code"/> · <field name="category_id"/></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="acquisition_date"/>
+                            <field name="book_value" widget="monetary"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_asset_pivot" model="ir.ui.view">
+        <field name="name">athera.asset.pivot</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <pivot string="Assets" sample="1">
+                <field name="category_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="value" type="measure"/>
+                <field name="depreciated_amount" type="measure"/>
+                <field name="book_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_asset_graph" model="ir.ui.view">
+        <field name="name">athera.asset.graph</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <graph string="Assets" type="bar" sample="1">
+                <field name="category_id"/>
+                <field name="book_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_asset_search" model="ir.ui.view">
+        <field name="name">athera.asset.search</field>
+        <field name="model">athera.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="partner_id"/>
+                <field name="bill_move_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="closed" string="Fully Depreciated" domain="[('state', '=', 'closed')]"/>
+                <filter name="disposed" string="Disposed" domain="[('state', '=', 'disposed')]"/>
+                <separator/>
+                <filter name="from_bill" string="From Bill" domain="[('bill_move_id', '!=', False)]"/>
+                <filter name="mine" string="Created by Me" domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <filter name="acquisition_date" string="Acquisition Date" date="acquisition_date"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_fiscal" string="Fiscal Group" context="{'group_by': 'fiscal_group'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_acquisition" string="Acquisition Month" context="{'group_by': 'acquisition_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asset" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">athera.asset</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'search_default_running': 1, 'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a fixed asset</p>
+            <p>Assets also come from vendor bills when the bill line uses a category's asset account.</p>
+        </field>
+    </record>
+</odoo>

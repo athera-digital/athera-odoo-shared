@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_asset" model="ir.sequence">
+        <field name="name">Fixed Asset</field>
+        <field name="code">athera.asset</field>
+        <field name="prefix">AST/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="cron_post_depreciation" model="ir.cron">
+        <field name="name">Assets: post due depreciation</field>
+        <field name="model_id" ref="model_athera_asset"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_post_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

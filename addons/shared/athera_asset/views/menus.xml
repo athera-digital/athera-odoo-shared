@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Assets" sequence="59"
+              groups="athera_asset.group_user"
+              web_icon="athera_asset,static/description/icon.png">
+        <menuitem id="menu_overview" name="Overview" action="action_overview" sequence="1"/>
+        <menuitem id="menu_assets" name="Assets" sequence="10">
+            <menuitem id="menu_asset" name="Assets" action="action_asset" sequence="10"/>
+            <menuitem id="menu_asset_line" name="Depreciation Board" action="action_asset_line" sequence="20"/>
+            <menuitem id="menu_asset_change" name="Value Changes" action="action_asset_change" sequence="30"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="30">
+            <menuitem id="menu_asset_fiscal_line" name="Fiscal Depreciation" action="action_asset_fiscal_line" sequence="10"/>
+        </menuitem>
+        <menuitem id="menu_configuration" name="Configuration" sequence="90" groups="athera_asset.group_manager">
+            <menuitem id="menu_asset_category" name="Asset Categories" action="action_asset_category" sequence="10"
+                      groups="athera_asset.group_manager"/>
+        </menuitem>
+    </menuitem>
+</odoo>

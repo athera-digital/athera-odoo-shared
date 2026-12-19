@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_athera_asset" model="ir.ui.view">
+        <field name="name">account.move.form.athera.asset</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_athera_bill_assets" type="object" class="oe_stat_button" icon="fa-cubes"
+                        invisible="not athera_bill_asset_count" groups="athera_asset.group_user">
+                    <field name="athera_bill_asset_count" widget="statinfo" string="Assets"/>
+                </button>
+                <button name="action_open_athera_asset" type="object" class="oe_stat_button" icon="fa-cube"
+                        invisible="not athera_asset_id" groups="athera_asset.group_user">
+                    <div class="o_stat_info"><span class="o_stat_text">Asset</span></div>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>
