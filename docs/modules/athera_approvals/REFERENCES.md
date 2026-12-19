@@ -1,0 +1,7 @@
+# athera_approvals — references (T4: feature reference only; Enterprise code never read)
+
+| Checked | Reference | Feature taken |
+|---|---|---|
+| 2026-12-19 | Odoo 20.0 documentation *Approvals* (odoo.com/documentation/20.0/applications/hr/approvals.html), public page | Feature list only: approval types with fields Document/Contact/Date/Period/Product/Quantity/Amount/Reference/Location each Required/Optional/None (Document Required/Optional), automatic sequence; default approvers with *Required*, employee's manager option, minimum approval with warning; states New/Submitted/To Approve/Approved/Refused; Submit, Cancel, Back To Draft, Approve, Refuse, Withdraw, Force Approval (officer); activity per approver; dashboard card per type; *Create RFQ's* type with products when Purchase is installed. Approvers act in any order there; **levels and amount thresholds are Athera's own addition** |
+| 2026-12-19 | Odoo 20 CE `purchase` (image `20.0-0.14.0`): `purchase.order.state` `to approve`, `button_confirm` → `_approval_allowed()` / `button_approve()`, `res.company.po_double_validation(_amount)`; CE `account` `account.payment.state` draft/paid, `action_post()`; CE `hr` `hr.employee.parent_id` | PO and payment gates; manager option |
+| 2026-12-19 | CE `purchase` + `purchase_stock` tests on image `20.0-0.14.0`: DB `ce_purchase_b1`, `-i purchase,purchase_stock --test-tags /purchase,/purchase_stock` → 0 failed, 0 error(s) of 370 tests. CE `account` tests = A1.1 run (0 failed of 1242; CE `account` unchanged since) | B1.1 check |
