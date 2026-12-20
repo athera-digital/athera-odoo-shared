@@ -2,7 +2,7 @@
 
 Owner 2026-12-19: Phase 5 focuses on modules that fill Odoo Enterprise features missing in Community 20.
 The brief's original Phase 5 (hospitality, rental, plantation verticals + corporate environment, DECISIONS F)
-moves to Phase 6 *(default)*. Choices marked *(default)* wait for the owner's "ok default" or a change.
+moves to Phase 6 *(default)* — plan in `docs/PHASE6.md` (2026-12-20). Choices marked *(default)* wait for the owner's "ok default" or a change.
 
 ## Rules for this phase
 - T4 applies to Enterprise as well: Enterprise code is under the Odoo Enterprise licence, so it is **never read, copied
@@ -55,9 +55,9 @@ gets both managers. The existing Athera modules keep working; only their menus m
 |---|---|---|---|---|
 | B1 ✅ 2026-12-20 (B1.1 SPEC + CE purchase tests 0 failed of 370; B1.2 module + glues; B1.3 demo `approvals.py`; B1.4 `v0.15.0` on `demo_prod`; B1.5 onboarding PR #53) | Approvals (`approvals`) | `athera_approvals` (own app **Persetujuan**) + glues `athera_approvals_purchase`, `athera_approvals_account`, `athera_approvals_hr` | M | Multi-level approval for PO, payments, generic requests (onboarding already asks for PO approval levels) |
 | B2 ✅ 2026-12-20 (B2.1 SPEC, owner "ok default"; CE mail/portal/resource tests 0 failed of 598; B2.2 module; B2.3 demo `helpdesk.py`; B2.4 `v0.15.0` on `demo_prod`; B2.5 onboarding PR #53) | Helpdesk (`helpdesk`) | `athera_helpdesk` | M | Tickets with SLA per segment; Athera ERP itself needs it (DECISIONS F SLA) |
-| B3 🔄 2026-12-20 (B3.1 SPEC, CE stock/barcodes tests 0 failed of 730; owner "ok default"; B3.2 module PR #67; B3.3 demo `barcode.py` 41 `CHECK ok`; B3.4 `v0.16.0` on `demo_prod`) | Barcode app (`stock_barcode`) | `athera_stock_barcode` | M | Scan-driven receipts, pickings, stock count on a phone/scanner |
-| B4 🔄 2026-12-20 (B4.1 SPEC, owner "ok default", CE sale tests 0 failed of 341; B4.2 module; B4.3 demo `recurring.py` 29 `CHECK ok`; B4.4 `v0.16.0` on `demo_prod`) | Subscriptions (`sale_subscription`) | `athera_sale_recurring` (own app **Langganan**) | M | Recurring invoices for clients' own customers |
-| B5 🔄 2026-12-20 (B5.1 SPEC, owner "ok default", CE sale_stock/stock_account tests 0 failed of 442; B5.2 module, 0 failed of 14, `make test` 0/22 + 0/282; B5.3 demo `rental.py` 34 `CHECK ok`; B5.4 `v0.16.0` on `demo_prod`) | Rental (`sale_renting`) | `athera_rental` (own app **Sewa**) | M | Rental periods, availability per serial, pick-up/return, deposit, late fee |
+| B3 ✅ 2026-12-20 (B3.1 SPEC, CE stock/barcodes tests 0 failed of 730; owner "ok default"; B3.2 module PR #67; B3.3 demo `barcode.py` 41 `CHECK ok`; B3.4 `v0.16.0` on `demo_prod`; B3.5 onboarding PR #54) | Barcode app (`stock_barcode`) | `athera_stock_barcode` | M | Scan-driven receipts, pickings, stock count on a phone/scanner |
+| B4 ✅ 2026-12-20 (B4.1 SPEC, owner "ok default", CE sale tests 0 failed of 341; B4.2 module; B4.3 demo `recurring.py` 29 `CHECK ok`; B4.4 `v0.16.0` on `demo_prod`; B4.5 onboarding PR #54) | Subscriptions (`sale_subscription`) | `athera_sale_recurring` (own app **Langganan**) | M | Recurring invoices for clients' own customers |
+| B5 ✅ 2026-12-20 (B5.1 SPEC, owner "ok default", CE sale_stock/stock_account tests 0 failed of 442; B5.2 module, 0 failed of 14, `make test` 0/22 + 0/282; B5.3 demo `rental.py` 34 `CHECK ok`; B5.4 `v0.16.0` on `demo_prod`; B5.5 onboarding PR #54) | Rental (`sale_renting`) | `athera_rental` (own app **Sewa**) | M | Rental periods, availability per serial, pick-up/return, deposit, late fee |
 | B6 ✅ 2026-12-20 (B6.1 SPEC, owner "ok default": two modules; CE hr tests 0 failed of 786; B6.2 modules + glues, `make test` 0 failed of 304; B6.3 demo `payroll.py` (Konveksi Demo Athera) 35 `CHECK ok`; B6.4 `v0.17.0` on `demo_prod`; B6.5 onboarding rule `hr.payroll`, onboarding `v0.10.0`) | Payroll (`hr_payroll`) | `athera_payroll` (own app **Penggajian**) + `athera_l10n_id_payroll` (+ glues `_holidays`, `_attendance`) | L | PPh 21 TER, BPJS, THR = Release 2 (DECISIONS F); own track after B1–B5 |
 
 Not in Phase 5 *(default)*: Sign, Documents, Knowledge, Studio, Gantt/Planning, Field Service, Quality, PLM, MRP work-order
