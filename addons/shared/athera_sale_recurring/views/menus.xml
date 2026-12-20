@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Subscriptions" sequence="25"
+              groups="athera_sale_recurring.group_user"
+              web_icon="athera_sale_recurring,static/description/icon.png">
+        <menuitem id="menu_subscriptions_top" name="Subscriptions" sequence="10">
+            <menuitem id="menu_subscriptions" name="Subscriptions" action="action_subscriptions" sequence="10"/>
+            <menuitem id="menu_quotations" name="Quotations" action="action_subscription_quotations" sequence="20"/>
+            <menuitem id="menu_customers" name="Customers" action="account.res_partner_action_customer" sequence="30"/>
+        </menuitem>
+        <menuitem id="menu_reporting" name="Reporting" sequence="20" groups="athera_sale_recurring.group_manager">
+            <menuitem id="menu_overview" name="Overview" action="action_overview_company" sequence="5"/>
+            <menuitem id="menu_analysis" name="Subscriptions Analysis" action="action_subscription_analysis" sequence="10"/>
+            <menuitem id="menu_mrr" name="MRR Breakdown" action="action_log" sequence="20"/>
+            <menuitem id="menu_month" name="Churn per Month" action="action_month" sequence="30"/>
+            <menuitem id="menu_cohort" name="Retention" action="action_cohort" sequence="40"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_sale_recurring.group_manager">
+            <menuitem id="menu_plans" name="Recurring Plans" action="action_plan" sequence="10"/>
+            <menuitem id="menu_products" name="Recurring Products" action="action_recurring_products" sequence="20"/>
+            <menuitem id="menu_close_reasons" name="Close Reasons" action="action_close_reason" sequence="30"/>
+        </menuitem>
+    </menuitem>
+</odoo>

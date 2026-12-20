@@ -1,0 +1,7 @@
+# athera_sale_recurring — references (T4: feature reference only; Enterprise code never read)
+
+| Checked | Reference | Feature taken |
+|---|---|---|
+| 2026-12-20 | Odoo 20.0 documentation *Subscriptions* (odoo.com/documentation/20.0/applications/sales/subscriptions.html and `subscriptions/closing`, `renewals`, `automatic_payments`, `reports`, `upselling`), public pages | Feature list only: recurring plans (period in weeks / months / years, auto-close after unpaid days, self-service close, invoice e-mail template), recurring prices per plan on the product, states in progress / paused / churned, renewal quotation, upsell quotation with proration, close reasons list, MRR / ARR / retention reports. **Prepaid / postpaid timing, invoice modes, `athera.recurring.log` for MRR history, renewal N days before end, the churn-rate and cohort report and all names are Athera's own** |
+| 2026-12-20 | Odoo 20 CE `sale` (`_get_invoiceable_lines`, `_create_invoices`, `_prepare_invoice_line`), `sale_management` (`sale.order.template`), `account` (`auto_post` recurring copy, `account.move.send`) on image `20.0-0.15.0` | Everything the subscription reuses; `auto_post` checked and left alone |
+| 2026-12-20 | CE `sale` + `sale_management` tests on image `20.0-0.15.0`: DB `ce_recurring_b4`, `-i sale_management,account --test-tags /sale,/sale_management` → 0 failed, 0 error(s) of 341 tests | B4.1 check |

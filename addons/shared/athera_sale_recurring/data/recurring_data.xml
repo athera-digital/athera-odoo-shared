@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="close_reason_price" model="athera.recurring.close.reason">
+            <field name="name">Too Expensive</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="close_reason_unused" model="athera.recurring.close.reason">
+            <field name="name">No Longer Used</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="close_reason_competitor" model="athera.recurring.close.reason">
+            <field name="name">Moved to a Competitor</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="close_reason_unpaid" model="athera.recurring.close.reason">
+            <field name="name">Not Paid</field>
+            <field name="sequence">40</field>
+            <field name="portal_visible" eval="False"/>
+        </record>
+        <record id="close_reason_renewed" model="athera.recurring.close.reason">
+            <field name="name">Renewed</field>
+            <field name="sequence">50</field>
+            <field name="portal_visible" eval="False"/>
+        </record>
+        <record id="close_reason_ended" model="athera.recurring.close.reason">
+            <field name="name">Contract Ended</field>
+            <field name="sequence">60</field>
+            <field name="portal_visible" eval="False"/>
+        </record>
+        <record id="close_reason_other" model="athera.recurring.close.reason">
+            <field name="name">Other</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <record id="plan_monthly" model="athera.recurring.plan">
+            <field name="name">Monthly</field>
+            <field name="interval">1</field>
+            <field name="unit">month</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="plan_yearly" model="athera.recurring.plan">
+            <field name="name">Yearly</field>
+            <field name="interval">1</field>
+            <field name="unit">year</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="ir_cron_recurring" model="ir.cron">
+            <field name="name">Subscriptions: period invoices, renewals and closing</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_athera_recurring()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now().replace(hour=23, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>

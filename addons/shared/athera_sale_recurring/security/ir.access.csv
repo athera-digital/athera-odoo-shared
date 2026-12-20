@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+access_plan_user,athera.recurring.plan user,athera.recurring.plan,sales_team.group_sale_salesman,r,
+access_plan_manager,athera.recurring.plan manager,athera.recurring.plan,group_manager,crud,
+access_plan_comp_rule,Recurring plan multi-company,athera.recurring.plan,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_price_user,athera.recurring.price user,athera.recurring.price,sales_team.group_sale_salesman,r,
+access_price_manager,athera.recurring.price manager,athera.recurring.price,sales_team.group_sale_manager,crud,
+access_price_comp_rule,Recurring price multi-company,athera.recurring.price,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_reason_user,athera.recurring.close.reason user,athera.recurring.close.reason,base.group_user,r,
+access_reason_manager,athera.recurring.close.reason manager,athera.recurring.close.reason,group_manager,crud,
+access_log_user,MRR log own subscriptions,athera.recurring.log,group_user,r,"['|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_log_manager,MRR log all subscriptions,athera.recurring.log,group_manager,r,
+access_log_comp_rule,MRR log multi-company,athera.recurring.log,,crud,"[('company_id', 'in', company_ids)]"
+access_month_manager,athera.recurring.month manager,athera.recurring.month,group_manager,r,
+access_month_comp_rule,Monthly MRR multi-company,athera.recurring.month,,crud,"[('company_id', 'in', company_ids)]"
+access_cohort_manager,athera.recurring.cohort manager,athera.recurring.cohort,group_manager,r,
+access_cohort_comp_rule,Retention multi-company,athera.recurring.cohort,,crud,"[('company_id', 'in', company_ids)]"
+access_overview_manager,athera.recurring.overview manager,athera.recurring.overview,group_manager,r,
+access_overview_comp_rule,Subscriptions overview multi-company,athera.recurring.overview,,crud,"[('company_id', 'in', company_ids)]"
+access_close_wizard_user,athera.recurring.close.wizard user,athera.recurring.close.wizard,group_user,cru,"[('create_uid', '=', user.id)]"
