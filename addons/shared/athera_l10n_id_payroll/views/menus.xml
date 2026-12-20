@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_thr" name="Holiday Allowance" parent="athera_payroll.menu_process" sequence="30">
+        <menuitem id="menu_thr_wizard" name="Compute Holiday Allowance" action="action_thr_wizard" sequence="10"/>
+        <menuitem id="menu_thr_runs" name="Holiday Allowance Runs" action="action_thr_runs" sequence="20"/>
+    </menuitem>
+    <menuitem id="menu_rates" name="Rates" parent="athera_payroll.menu_config" action="action_rates" sequence="40"/>
+</odoo>

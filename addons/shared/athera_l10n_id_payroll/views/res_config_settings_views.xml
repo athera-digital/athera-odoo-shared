@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.athera.l10n.id.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="athera_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="athera_payroll_accounting" position="after">
+                <block title="Indonesia" name="athera_l10n_id_payroll">
+                    <setting id="athera_jkk" string="JKK Risk Class" company_dependent="1"
+                             help="BPJS work-accident rate of the company's business risk.">
+                        <field name="athera_jkk_class"/>
+                    </setting>
+                    <setting id="athera_kes_floor" string="Regional Minimum Wage" company_dependent="1"
+                             help="UMP/UMK: lowest wage base of BPJS Kesehatan.">
+                        <field name="athera_bpjs_kes_floor"/>
+                    </setting>
+                    <setting id="athera_dtp" string="PPh 21 DTP" company_dependent="1"
+                             help="Business line covered by the PPh 21 borne-by-the-government regulation in force.">
+                        <field name="athera_pph21_dtp"/>
+                    </setting>
+                    <setting id="athera_id_accounts" string="Indonesian Accounts" company_dependent="1"
+                             help="Put the Indonesian chart accounts on the payroll components.">
+                        <button name="action_athera_id_payroll_setup" type="object" string="Fill Accounts" class="btn-link"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

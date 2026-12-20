@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_rate_officer,athera.payroll.rate officer,athera.payroll.rate,athera_payroll.group_officer,r,
+access_rate_manager,athera.payroll.rate manager,athera.payroll.rate,athera_payroll.group_manager,crud,
+access_overtime_officer,athera.payslip.overtime officer,athera.payslip.overtime,athera_payroll.group_officer,crud,
+access_overtime_own,athera.payslip.overtime own,athera.payslip.overtime,base.group_user,r,"[('slip_id.user_id', '=', user.id), ('slip_id.state', 'in', ('confirmed', 'paid'))]"
+access_thr_wizard,athera.thr.wizard officer,athera.thr.wizard,athera_payroll.group_officer,crud,"[('create_uid', '=', user.id)]"

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="component_daily" model="athera.payroll.component">
+            <field name="name">Daily Wage</field>
+            <field name="code">DAILY</field>
+            <field name="sequence">11</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">daily_wage</field>
+            <field name="taxable" eval="True"/>
+            <field name="bpjs_base" eval="True"/>
+            <field name="fixed_allowance" eval="True"/>
+            <field name="prorate" eval="False"/>
+        </record>
+        <record id="component_t_tetap" model="athera.payroll.component">
+            <field name="name">Fixed Allowance</field>
+            <field name="code">T_TETAP</field>
+            <field name="sequence">20</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">fixed</field>
+            <field name="taxable" eval="True"/>
+            <field name="bpjs_base" eval="True"/>
+            <field name="fixed_allowance" eval="True"/>
+        </record>
+        <record id="component_t_tidak_tetap" model="athera.payroll.component">
+            <field name="name">Other Allowance (transport, meals)</field>
+            <field name="code">T_TIDAK_TETAP</field>
+            <field name="sequence">25</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">fixed</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_lembur" model="athera.payroll.component">
+            <field name="name">Overtime</field>
+            <field name="code">LEMBUR</field>
+            <field name="sequence">40</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">overtime</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_bonus" model="athera.payroll.component">
+            <field name="name">Bonus / Incentive</field>
+            <field name="code">BONUS</field>
+            <field name="sequence">45</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">input</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_thr" model="athera.payroll.component">
+            <field name="name">Holiday Allowance (THR)</field>
+            <field name="code">THR</field>
+            <field name="sequence">50</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">thr</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_jht_er" model="athera.payroll.component">
+            <field name="name">BPJS JHT (company 3.7 %)</field>
+            <field name="code">JHT_ER</field>
+            <field name="sequence">100</field>
+            <field name="kind">company</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jht_er</field>
+        </record>
+        <record id="component_jkk_er" model="athera.payroll.component">
+            <field name="name">BPJS JKK (company)</field>
+            <field name="code">JKK_ER</field>
+            <field name="sequence">101</field>
+            <field name="kind">company</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jkk_er</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_jkm_er" model="athera.payroll.component">
+            <field name="name">BPJS JKM (company 0.3 %)</field>
+            <field name="code">JKM_ER</field>
+            <field name="sequence">102</field>
+            <field name="kind">company</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jkm_er</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_jp_er" model="athera.payroll.component">
+            <field name="name">BPJS JP (company 2 %)</field>
+            <field name="code">JP_ER</field>
+            <field name="sequence">103</field>
+            <field name="kind">company</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jp_er</field>
+        </record>
+        <record id="component_kes_er" model="athera.payroll.component">
+            <field name="name">BPJS Kesehatan (company 4 %)</field>
+            <field name="code">KES_ER</field>
+            <field name="sequence">104</field>
+            <field name="kind">company</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">kes_er</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_jht_ee" model="athera.payroll.component">
+            <field name="name">BPJS JHT (employee 2 %)</field>
+            <field name="code">JHT_EE</field>
+            <field name="sequence">110</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jht_ee</field>
+            <field name="tax_deductible" eval="True"/>
+        </record>
+        <record id="component_jp_ee" model="athera.payroll.component">
+            <field name="name">BPJS JP (employee 1 %)</field>
+            <field name="code">JP_EE</field>
+            <field name="sequence">111</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">jp_ee</field>
+            <field name="tax_deductible" eval="True"/>
+        </record>
+        <record id="component_kes_ee" model="athera.payroll.component">
+            <field name="name">BPJS Kesehatan (employee 1 %)</field>
+            <field name="code">KES_EE</field>
+            <field name="sequence">112</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">kes_ee</field>
+        </record>
+        <record id="component_zakat" model="athera.payroll.component">
+            <field name="name">Zakat via Employer</field>
+            <field name="code">ZAKAT</field>
+            <field name="sequence">120</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">input</field>
+            <field name="tax_deductible" eval="True"/>
+        </record>
+        <record id="component_tunj_pph" model="athera.payroll.component">
+            <field name="name">Tax Allowance (gross-up)</field>
+            <field name="code">TUNJ_PPH</field>
+            <field name="sequence">140</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">tax_allowance</field>
+            <field name="taxable" eval="True"/>
+        </record>
+        <record id="component_pph21" model="athera.payroll.component">
+            <field name="name">PPh 21</field>
+            <field name="code">PPH21</field>
+            <field name="sequence">150</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">pph21</field>
+        </record>
+        <record id="component_dtp" model="athera.payroll.component">
+            <field name="name">PPh 21 Borne by the Government (DTP)</field>
+            <field name="code">DTP</field>
+            <field name="sequence">160</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">dtp</field>
+        </record>
+        <record id="component_kasbon" model="athera.payroll.component">
+            <field name="name">Cash Advance Repayment</field>
+            <field name="code">KASBON</field>
+            <field name="sequence">170</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">input</field>
+        </record>
+        <record id="structure_monthly" model="athera.payroll.structure">
+            <field name="name">Indonesia: Monthly Employee</field>
+            <field name="run_type">monthly</field>
+            <field name="component_ids" eval="[Command.set([ref('athera_payroll.component_basic'), ref('athera_payroll.component_unpaid_leave'), ref('component_t_tetap'), ref('component_t_tidak_tetap'), ref('component_lembur'), ref('component_bonus'), ref('component_jht_er'), ref('component_jkk_er'), ref('component_jkm_er'), ref('component_jp_er'), ref('component_kes_er'), ref('component_jht_ee'), ref('component_jp_ee'), ref('component_kes_ee'), ref('component_zakat'), ref('component_tunj_pph'), ref('component_pph21'), ref('component_dtp'), ref('component_kasbon')])]"/>
+        </record>
+        <record id="structure_daily" model="athera.payroll.structure">
+            <field name="name">Indonesia: Daily-paid Worker</field>
+            <field name="run_type">monthly</field>
+            <field name="component_ids" eval="[Command.set([ref('component_daily'), ref('athera_payroll.component_unpaid_leave'), ref('component_t_tidak_tetap'), ref('component_lembur'), ref('component_bonus'), ref('component_jht_er'), ref('component_jkk_er'), ref('component_jkm_er'), ref('component_jp_er'), ref('component_kes_er'), ref('component_jht_ee'), ref('component_jp_ee'), ref('component_kes_ee'), ref('component_tunj_pph'), ref('component_pph21'), ref('component_dtp'), ref('component_kasbon')])]"/>
+        </record>
+        <record id="structure_thr" model="athera.payroll.structure">
+            <field name="name">Indonesia: Holiday Allowance (THR)</field>
+            <field name="run_type">thr</field>
+            <field name="component_ids" eval="[Command.set([ref('component_thr'), ref('component_tunj_pph'), ref('component_pph21'), ref('component_dtp')])]"/>
+        </record>
+    </data>
+</odoo>
