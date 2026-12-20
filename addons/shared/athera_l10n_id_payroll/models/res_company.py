@@ -1,4 +1,6 @@
-from odoo import fields, models
+from odoo import Command, fields, models
+
+ADVANCE_ACCOUNT = "11210060"  # not in the l10n_id chart: created on setup
 
 ACCOUNTS = {
     "BASIC": ("61100010", False),
@@ -21,6 +23,7 @@ ACCOUNTS = {
     "PPH21": (False, "21210010"),
     "DTP": ("21210010", False),
     "ZAKAT": (False, "21100013"),
+    "KASBON": (False, ADVANCE_ACCOUNT),
 }
 
 
@@ -57,6 +60,15 @@ class ResCompany(models.Model):
                     [("code", "=", code), *Account._check_company_domain(company)], limit=1
                 )
 
+            if company.chart_template == "id" and not account(ADVANCE_ACCOUNT):
+                Account.create(
+                    {
+                        "code": ADVANCE_ACCOUNT,
+                        "name": self.env._("Employee Cash Advances"),
+                        "account_type": "asset_current",
+                        "company_ids": [Command.set(company.ids)],
+                    }
+                )
             for code, (debit, credit) in ACCOUNTS.items():
                 component = Component.search([("code", "=", code), ("company_id", "in", [company.id, False])], limit=1)
                 if not component:

@@ -1109,3 +1109,9 @@ msgstr "Perhitungan Tahunan"
 #: model:athera.payroll.component,name:athera_l10n_id_payroll.component_zakat
 msgid "Zakat via Employer"
 msgstr "Zakat melalui Pemberi Kerja"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/res_company.py:0
+msgid "Employee Cash Advances"
+msgstr "Piutang Kasbon Karyawan"
