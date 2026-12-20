@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_price_user,athera.rental.price user,athera.rental.price,sales_team.group_sale_salesman,r,
+access_price_manager,athera.rental.price manager,athera.rental.price,sales_team.group_sale_manager,crud,
+access_price_comp_rule,Rental price multi-company,athera.rental.price,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_schedule_user,athera.rental.schedule user,athera.rental.schedule,group_user,r,"['|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_schedule_manager,athera.rental.schedule manager,athera.rental.schedule,group_manager,r,
+access_schedule_comp_rule,Rental schedule multi-company,athera.rental.schedule,,crud,"[('company_id', 'in', company_ids)]"
+access_overview_manager,athera.rental.overview manager,athera.rental.overview,group_manager,r,
+access_overview_comp_rule,Rental overview multi-company,athera.rental.overview,,crud,"[('company_id', 'in', company_ids)]"
+access_wizard_user,athera.rental.wizard user,athera.rental.wizard,group_user,cru,"[('create_uid', '=', user.id)]"
+access_wizard_line_user,athera.rental.wizard.line user,athera.rental.wizard.line,group_user,crud,"[('create_uid', '=', user.id)]"

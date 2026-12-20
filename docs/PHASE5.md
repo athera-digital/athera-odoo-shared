@@ -57,7 +57,7 @@ gets both managers. The existing Athera modules keep working; only their menus m
 | B2 ✅ 2026-12-20 (B2.1 SPEC, owner "ok default"; CE mail/portal/resource tests 0 failed of 598; B2.2 module; B2.3 demo `helpdesk.py`; B2.4 `v0.15.0` on `demo_prod`; B2.5 onboarding PR #53) | Helpdesk (`helpdesk`) | `athera_helpdesk` | M | Tickets with SLA per segment; Athera ERP itself needs it (DECISIONS F SLA) |
 | B3 🔄 2026-12-20 (B3.1 SPEC, CE stock/barcodes tests 0 failed of 730; owner "ok default"; B3.2 module PR #67; B3.3 demo `barcode.py` 41 `CHECK ok`) | Barcode app (`stock_barcode`) | `athera_stock_barcode` | M | Scan-driven receipts, pickings, stock count on a phone/scanner |
 | B4 🔄 2026-12-20 (B4.1 SPEC, owner "ok default", CE sale tests 0 failed of 341; B4.2 module; B4.3 demo `recurring.py` 29 `CHECK ok`) | Subscriptions (`sale_subscription`) | `athera_sale_recurring` (own app **Langganan**) | M | Recurring invoices for clients' own customers |
-| B5 🔄 2026-12-20 (B5.1 SPEC, owner "ok default", CE sale_stock/stock_account tests 0 failed of 442) | Rental (`sale_renting`) | `athera_rental` (own app **Sewa**) | M | Rental periods, availability per serial, pick-up/return, deposit, late fee |
+| B5 🔄 2026-12-20 (B5.1 SPEC, owner "ok default", CE sale_stock/stock_account tests 0 failed of 442; B5.2 module, 0 failed of 14, `make test` 0/22 + 0/282) | Rental (`sale_renting`) | `athera_rental` (own app **Sewa**) | M | Rental periods, availability per serial, pick-up/return, deposit, late fee |
 | B6 | Payroll (`hr_payroll`) | `athera_l10n_id_payroll` | L | PPh 21 TER, BPJS, THR = Release 2 (DECISIONS F); own track after B1–B5 |
 
 Not in Phase 5 *(default)*: Sign, Documents, Knowledge, Studio, Gantt/Planning, Field Service, Quality, PLM, MRP work-order

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.athera.rental</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Rental" string="Rental" name="athera_rental" groups="athera_rental.group_manager">
+                    <block title="Rental" name="athera_rental_settings">
+                        <setting id="athera_rental_grace" string="Grace Time" company_dependent="1"
+                                 help="Hours after which a started day counts as a whole day, and after which a return is late.">
+                            <field name="athera_rental_grace_hours" widget="float_time"/>
+                        </setting>
+                        <setting id="athera_rental_overbooking" string="Allow Overbooking" company_dependent="1"
+                                 help="Managers may confirm rentals even when not enough units are free.">
+                            <field name="athera_rental_overbooking"/>
+                        </setting>
+                        <setting id="athera_rental_deposit" string="Deposit Account" company_dependent="1"
+                                 help="Liability account for security deposits (required when rental products have a deposit).">
+                            <field name="athera_rental_deposit_account_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="athera_rental_reminder" string="E-mail Return Reminder" company_dependent="1"
+                                 help="E-mail customers about one day before the return.">
+                            <field name="athera_rental_reminder"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_rental_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'athera_rental'}</field>
+    </record>
+</odoo>
