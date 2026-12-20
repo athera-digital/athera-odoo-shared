@@ -1,0 +1,1111 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_l10n_id_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 04:43+0000\n"
+"PO-Revision-Date: 2026-12-20 04:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/payslip.py:0
+msgid ""
+"%(name)s earns more than the daily TER limit per day: not supported, use a "
+"monthly category."
+msgstr "Upah harian %(name)s melebihi batas TER harian: belum didukung, gunakan kategori bulanan."
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/payslip.py:0
+msgid ""
+"%(name)s needs a 16-digit NIK (Identification No), or tick 'NIK Not "
+"Validated'."
+msgstr "%(name)s memerlukan NIK 16 digit (No. Identitas), atau centang 'NIK Belum Tervalidasi'."
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/payslip.py:0
+msgid "A holiday allowance run needs the holiday date."
+msgstr "Proses THR memerlukan tanggal hari raya."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.module.module,shortdesc:base.module_athera_l10n_id_payroll
+msgid "Athera Indonesia Payroll"
+msgstr "Athera Penggajian Indonesia"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_gross
+msgid "Athera Year Gross"
+msgstr "Bruto Setahun"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_employee_form
+msgid "BPJS"
+msgstr "BPJS"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_overview__bpjs_employer
+msgid "BPJS (Company)"
+msgstr "BPJS (Perusahaan)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_overview__bpjs_employee
+msgid "BPJS (Employees)"
+msgstr "BPJS (Karyawan)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jht_er
+msgid "BPJS JHT (company 3.7 %)"
+msgstr "BPJS JHT (perusahaan 3,7 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jht_ee
+msgid "BPJS JHT (employee 2 %)"
+msgstr "BPJS JHT (karyawan 2 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jkk_er
+msgid "BPJS JKK (company)"
+msgstr "BPJS JKK (perusahaan)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jkm_er
+msgid "BPJS JKM (company 0.3 %)"
+msgstr "BPJS JKM (perusahaan 0,3 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jp_er
+msgid "BPJS JP (company 2 %)"
+msgstr "BPJS JP (perusahaan 2 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_jp_ee
+msgid "BPJS JP (employee 1 %)"
+msgstr "BPJS JP (karyawan 1 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_bpjs_kes
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_bpjs_kes
+msgid "BPJS Kesehatan"
+msgstr "BPJS Kesehatan"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_kes_er
+msgid "BPJS Kesehatan (company 4 %)"
+msgstr "BPJS Kesehatan (perusahaan 4 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_kes_ee
+msgid "BPJS Kesehatan (employee 1 %)"
+msgstr "BPJS Kesehatan (karyawan 1 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_bpjs_kes_number
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_bpjs_kes_number
+msgid "BPJS Kesehatan Number"
+msgstr "Nomor BPJS Kesehatan"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_kes_ee_20240101
+msgid "BPJS Kesehatan employee (%)"
+msgstr "BPJS Kesehatan karyawan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_kes_er_20240101
+msgid "BPJS Kesehatan employer (%)"
+msgstr "BPJS Kesehatan perusahaan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_kes_extra_20240101
+msgid "BPJS Kesehatan per extra family member (%)"
+msgstr "BPJS Kesehatan per anggota keluarga tambahan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_kes_cap_20240101
+msgid "BPJS Kesehatan wage cap"
+msgstr "Batas upah BPJS Kesehatan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_bpjs_tk
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_bpjs_tk
+msgid "BPJS Ketenagakerjaan"
+msgstr "BPJS Ketenagakerjaan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_bpjs_tk_number
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_bpjs_tk_number
+msgid "BPJS TK Number"
+msgstr "Nomor BPJS TK"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "BPJS work-accident rate of the company's business risk."
+msgstr "Tarif JKK BPJS sesuai tingkat risiko usaha perusahaan."
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_biaya_jabatan_rate_20240101
+msgid "Biaya jabatan (%)"
+msgstr "Biaya jabatan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_biaya_jabatan_month_20240101
+msgid "Biaya jabatan maximum per month"
+msgstr "Biaya jabatan maksimal per bulan"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_bonus
+msgid "Bonus / Incentive"
+msgstr "Bonus / Insentif"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payroll_rate__amount_to
+msgid "Bracket upper bound; 0 = no limit."
+msgstr "Batas atas lapisan; 0 = tanpa batas."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__buddha
+msgid "Buddhist"
+msgstr "Buddha"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid ""
+"Business line covered by the PPh 21 borne-by-the-government regulation in "
+"force."
+msgstr "Bidang usaha yang termasuk peraturan PPh 21 DTP yang berlaku."
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_thr_wizard_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_kasbon
+msgid "Cash Advance Repayment"
+msgstr "Potongan Kasbon"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__katolik
+msgid "Catholic"
+msgstr "Katolik"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__kristen
+msgid "Christian (Protestant)"
+msgstr "Kristen"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_res_company
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.actions.act_window,name:athera_l10n_id_payroll.action_thr_wizard
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_thr_wizard
+#: model:ir.ui.menu,name:athera_l10n_id_payroll.menu_thr_wizard
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_thr_wizard_form
+msgid "Compute Holiday Allowance"
+msgstr "Hitung THR"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__konghucu
+msgid "Confucian"
+msgstr "Konghucu"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_thr_wizard_form
+msgid "Create THR Run"
+msgstr "Buat Proses THR"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__create_uid
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__create_uid
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__create_date
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__create_date
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_daily
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_daily_wage
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_daily_wage
+msgid "Daily Wage"
+msgstr "Upah Harian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__day_type
+msgid "Day Type"
+msgstr "Jenis Hari"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__department_ids
+msgid "Departments"
+msgstr "Departemen"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__name
+msgid "Description"
+msgstr "Keterangan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_overview__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_run__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_employee__athera_no_overtime
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_version__athera_no_overtime
+msgid "E.g. managerial positions."
+msgstr "Mis. jabatan manajerial."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_employee__athera_kes_extra_members
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_version__athera_kes_extra_members
+msgid "Each adds 1 % paid by the employee."
+msgstr "Masing-masing menambah 1 % yang dibayar karyawan."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_hr_employee
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_hr_version
+msgid "Employee Contract"
+msgstr "Kontrak Karyawan"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_thr_wizard__religion
+msgid "Empty: every employee."
+msgstr "Kosong: semua karyawan."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payroll_rate__date_to
+msgid "Empty: until replaced."
+msgstr "Kosong: berlaku sampai diganti."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_kes_extra_members
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_kes_extra_members
+msgid "Extra Family Members (BPJS Kesehatan)"
+msgstr "Anggota Keluarga Tambahan (BPJS Kesehatan)"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "Fill Accounts"
+msgstr "Isi Akun"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_t_tetap
+msgid "Fixed Allowance"
+msgstr "Tunjangan Tetap"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_tax_method__gross
+msgid "Gross (employee bears the tax)"
+msgstr "Gross (pajak ditanggung karyawan)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_tax_method__grossup
+msgid "Gross-up (company pays a tax allowance)"
+msgstr "Gross-up (perusahaan memberi tunjangan pajak)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__res_company__athera_jkk_class__4
+msgid "High (1.27 %)"
+msgstr "Tinggi (1,27 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_ter_daily_max_20240101
+msgid "Highest daily gross under the daily TER"
+msgstr "Bruto harian tertinggi untuk TER harian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__hindu
+msgid "Hindu"
+msgstr "Hindu"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.actions.act_window,name:athera_l10n_id_payroll.action_thr_runs
+#: model:ir.ui.menu,name:athera_l10n_id_payroll.menu_thr
+msgid "Holiday Allowance"
+msgstr "THR"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/run.py:0
+msgid "Holiday Allowance %s"
+msgstr "THR %s"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_thr
+msgid "Holiday Allowance (THR)"
+msgstr "Tunjangan Hari Raya (THR)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.ui.menu,name:athera_l10n_id_payroll.menu_thr_runs
+msgid "Holiday Allowance Runs"
+msgstr "Proses THR"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_run__athera_holiday_date
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__holiday_date
+msgid "Holiday Date"
+msgstr "Tanggal Hari Raya"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__hours
+msgid "Hours"
+msgstr "Jam"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_overview__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_run__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_company__id
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "Indonesia"
+msgstr "Indonesia"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.structure,name:athera_l10n_id_payroll.structure_daily
+msgid "Indonesia: Daily-paid Worker"
+msgstr "Indonesia: Pekerja Harian"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.structure,name:athera_l10n_id_payroll.structure_thr
+msgid "Indonesia: Holiday Allowance (THR)"
+msgstr "Indonesia: Tunjangan Hari Raya (THR)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.structure,name:athera_l10n_id_payroll.structure_monthly
+msgid "Indonesia: Monthly Employee"
+msgstr "Indonesia: Karyawan Bulanan"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "Indonesian Accounts"
+msgstr "Akun Indonesia"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.module.module,summary:base.module_athera_l10n_id_payroll
+msgid ""
+"Indonesian payroll: PPh 21 TER + December recalculation, BPJS, THR, "
+"overtime, Coretax withholding list"
+msgstr "Penggajian Indonesia: PPh 21 TER + perhitungan ulang Desember, BPJS, THR, lembur, daftar bupot Coretax"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.module.module,description:base.module_athera_l10n_id_payroll
+msgid ""
+"Indonesian rules for Athera Payroll: PTKP status, PPh 21 with the TER rate "
+"every month and the Pasal 17 recalculation in December or the last month of "
+"employment, gross and gross-up methods, PPh 21 borne by the government (DTP)"
+" while the regulation is in force, BPJS Ketenagakerjaan (JHT, JKK, JKM, JP) "
+"and BPJS Kesehatan with the wage caps, holiday allowance (THR) wizard, "
+"overtime per PP 35/2021, daily-paid workers, the withholding list for "
+"Coretax and Indonesian accounts. Every rate, cap and table is dated data."
+msgstr "Aturan Indonesia untuk Athera Penggajian: status PTKP, PPh 21 dengan tarif TER setiap bulan dan perhitungan ulang Pasal 17 pada Desember atau bulan terakhir bekerja, metode gross dan gross-up, PPh 21 ditanggung pemerintah (DTP) selama peraturannya berlaku, BPJS Ketenagakerjaan (JHT, JKK, JKM, JP) dan BPJS Kesehatan dengan batas upahnya, wizard THR, lembur menurut PP 35/2021, pekerja harian, daftar bupot untuk Coretax dan akun Indonesia. Setiap tarif, batas dan tabel adalah data bertanggal."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__islam
+msgid "Islam"
+msgstr "Islam"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jht_ee_20240101
+msgid "JHT employee (%)"
+msgstr "JHT karyawan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jht_er_20240101
+msgid "JHT employer (%)"
+msgstr "JHT perusahaan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_company__athera_jkk_class
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_config_settings__athera_jkk_class
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "JKK Risk Class"
+msgstr "Kelas Risiko JKK"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkk_4_20240101
+msgid "JKK high risk (%)"
+msgstr "JKK risiko tinggi (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkk_2_20240101
+msgid "JKK low risk (%)"
+msgstr "JKK risiko rendah (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkk_3_20240101
+msgid "JKK medium risk (%)"
+msgstr "JKK risiko sedang (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkk_5_20240101
+msgid "JKK very high risk (%)"
+msgstr "JKK risiko sangat tinggi (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkk_1_20240101
+msgid "JKK very low risk (%)"
+msgstr "JKK risiko sangat rendah (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jkm_er_20240101
+msgid "JKM employer (%)"
+msgstr "JKM perusahaan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jp_ee_20240101
+msgid "JP employee (%)"
+msgstr "JP karyawan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jp_er_20240101
+msgid "JP employer (%)"
+msgstr "JP perusahaan (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jp_cap_20250301
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_jp_cap_20260301
+msgid "JP wage cap"
+msgstr "Batas upah JP"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__k0
+msgid "K/0"
+msgstr "K/0"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__k1
+msgid "K/1"
+msgstr "K/1"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__k2
+msgid "K/2"
+msgstr "K/2"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__k3
+msgid "K/3"
+msgstr "K/3"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__key
+msgid "Key"
+msgstr "Kunci"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__write_uid
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__write_uid
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__write_date
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__write_date
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__res_company__athera_jkk_class__2
+msgid "Low (0.54 %)"
+msgstr "Rendah (0,54 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_res_company__athera_bpjs_kes_floor
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_res_config_settings__athera_bpjs_kes_floor
+msgid "Lowest wage base of BPJS Kesehatan."
+msgstr "Dasar upah terendah BPJS Kesehatan."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__res_company__athera_jkk_class__3
+msgid "Medium (0.89 %)"
+msgstr "Sedang (0,89 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_ot_divisor_20210202
+msgid "Monthly hours for the overtime hourly wage"
+msgstr "Jam sebulan untuk upah lembur per jam"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__multiplied_hours
+msgid "Multiplied Hours"
+msgstr "Jam Setelah Pengali"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_nik_invalid
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_nik_invalid
+msgid "NIK Not Validated"
+msgstr "NIK Belum Tervalidasi"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/rate.py:0
+msgid "No %(table)s table valid on %(day)s."
+msgstr "Tidak ada tabel %(table)s yang berlaku pada %(day)s."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_no_overtime
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_no_overtime
+msgid "No Overtime Pay"
+msgstr "Tanpa Upah Lembur"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/wizard/thr_wizard.py:0
+msgid "No employee has one month of service or more on the holiday date."
+msgstr "Tidak ada karyawan dengan masa kerja satu bulan atau lebih pada tanggal hari raya."
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/rate.py:0
+msgid "No payroll rate %(key)s valid on %(day)s."
+msgstr "Tidak ada tarif penggajian %(key)s yang berlaku pada %(day)s."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_tax_category__nonpermanent_daily
+msgid "Non-permanent, Paid Daily"
+msgstr "Tidak Tetap, Dibayar Harian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_tax_category__nonpermanent_monthly
+msgid "Non-permanent, Paid Monthly"
+msgstr "Tidak Tetap, Dibayar Bulanan"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_thr_wizard_form
+msgid ""
+"One month of wage and fixed allowances after 12 months of service, a share by months of service from\n"
+"                    one month; no THR under one month. Pay at least 7 days before the holiday."
+msgstr ""
+"Satu bulan upah dan tunjangan tetap setelah masa kerja 12 bulan, proporsional menurut bulan masa kerja mulai\n"
+"                    satu bulan; tanpa THR di bawah satu bulan. Bayar paling lambat 7 hari sebelum hari raya."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_employee__athera_religion
+msgid "Only used to pick the holiday of the holiday allowance (THR)."
+msgstr "Hanya dipakai untuk memilih hari raya THR."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_employee__athera_religion__other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_t_tidak_tetap
+msgid "Other Allowance (transport, meals)"
+msgstr "Tunjangan Lain (transport, makan)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_lembur
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_overtime_ids
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_payslip_form
+msgid "Overtime"
+msgstr "Lembur"
+
+#. module: athera_l10n_id_payroll
+#. odoo-python
+#: code:addons/athera_l10n_id_payroll/models/overtime.py:0
+msgid "Overtime hours must be positive."
+msgstr "Jam lembur harus lebih dari nol."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_pkp
+msgid "PKP"
+msgstr "PKP"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_pph21
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_overview__pph21
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_payslip_form
+msgid "PPh 21"
+msgstr "PPh 21"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_dtp
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_company__athera_pph21_dtp
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_config_settings__athera_pph21_dtp
+msgid "PPh 21 Borne by the Government (DTP)"
+msgstr "PPh 21 Ditanggung Pemerintah (DTP)"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "PPh 21 DTP"
+msgstr "PPh 21 DTP"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_dtp_cap_day_20260101
+msgid "PPh 21 DTP: highest average daily wage"
+msgstr "PPh 21 DTP: rata-rata upah harian tertinggi"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_dtp_cap_month_20260101
+msgid "PPh 21 DTP: highest monthly fixed gross"
+msgstr "PPh 21 DTP: bruto tetap bulanan tertinggi"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_tax_gross
+msgid "PPh 21 Gross"
+msgstr "Bruto PPh 21"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_withheld
+msgid "PPh 21 Withheld Before"
+msgstr "PPh 21 Dipotong Sebelumnya"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_run_form
+msgid "PPh 21 Withholding List"
+msgstr "Daftar Bupot PPh 21"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_ptkp
+msgid "PTKP"
+msgstr "PTKP"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_ptkp
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_ptkp
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_ptkp
+msgid "PTKP Status"
+msgstr "Status PTKP"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_ptkp_married_20160101
+msgid "PTKP married"
+msgstr "PTKP kawin"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_ptkp_dependant_20160101
+msgid "PTKP per dependant (max 3)"
+msgstr "PTKP per tanggungan (maks. 3)"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_ptkp_self_20160101
+msgid "PTKP taxpayer"
+msgstr "PTKP wajib pajak"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_run__athera_thr_late
+msgid "Paid Late"
+msgstr "Terlambat Dibayar"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__param
+msgid "Parameter"
+msgstr "Parameter"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payroll_rate__key
+msgid "Parameter name, e.g. jp_cap."
+msgstr "Nama parameter, mis. jp_cap."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payroll_rate__value
+msgid "Parameter value (amount or percentage)."
+msgstr "Nilai parameter (jumlah atau persen)."
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_rate_search
+msgid "Parameters"
+msgstr "Parameter"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__pasal17
+msgid "Pasal 17 (yearly)"
+msgstr "Pasal 17 (tahunan)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__payment_date
+msgid "Payment Date"
+msgstr "Tanggal Bayar"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_payroll_overview
+msgid "Payroll Overview"
+msgstr "Ringkasan Penggajian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_payroll_rate
+msgid "Payroll Rate"
+msgstr "Tarif Penggajian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_payroll_run
+msgid "Payroll Run"
+msgstr "Proses Gaji"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_payslip
+msgid "Payslip"
+msgstr "Slip Gaji"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model,name:athera_l10n_id_payroll.model_athera_payslip_overtime
+msgid "Payslip Overtime"
+msgstr "Lembur Slip"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_bpjs_jp
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_bpjs_jp
+msgid "Pension (JP)"
+msgstr "Jaminan Pensiun (JP)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_tax_category__permanent
+msgid "Permanent Employee"
+msgstr "Pegawai Tetap"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_employee__athera_ptkp
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_version__athera_ptkp
+msgid ""
+"Proposed from marital status and dependent children (max 3); the status at "
+"the start of the year counts."
+msgstr "Diusulkan dari status perkawinan dan jumlah anak (maks. 3); yang berlaku status awal tahun."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payslip_overtime__day_type__holiday
+msgid "Public Holiday"
+msgstr "Hari Libur Resmi"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "Put the Indonesian chart accounts on the payroll components."
+msgstr "Pasang akun bagan akun Indonesia pada komponen gaji."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__rate
+msgid "Rate (%)"
+msgstr "Tarif (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.actions.act_window,name:athera_l10n_id_payroll.action_rates
+#: model:ir.ui.menu,name:athera_l10n_id_payroll.menu_rates
+msgid "Rates"
+msgstr "Tarif"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "Regional Minimum Wage"
+msgstr "Upah Minimum"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_company__athera_bpjs_kes_floor
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_res_config_settings__athera_bpjs_kes_floor
+msgid "Regional Minimum Wage (UMP/UMK)"
+msgstr "Upah Minimum (UMP/UMK)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payroll_rate__source
+msgid "Regulation the figure comes from."
+msgstr "Peraturan sumber angka ini."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__religion
+msgid "Religion"
+msgstr "Agama"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_religion
+msgid "Religion (THR)"
+msgstr "Agama (THR)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payslip_overtime__day_type__rest
+msgid "Rest Day"
+msgstr "Hari Istirahat"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__slip_id
+msgid "Slip"
+msgstr "Slip"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__source
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__source
+msgid "Source"
+msgstr "Sumber"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_thr_wizard__structure_id
+msgid "Structure"
+msgstr "Struktur"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__ter_daily
+msgid "TER Daily"
+msgstr "TER Harian"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__ter_a
+msgid "TER Monthly A"
+msgstr "TER Bulanan A"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__ter_b
+msgid "TER Monthly B"
+msgstr "TER Bulanan B"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payroll_rate__table__ter_c
+msgid "TER Monthly C"
+msgstr "TER Bulanan C"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_ter_rate
+msgid "TER Rate (%)"
+msgstr "Tarif TER (%)"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_rate_search
+msgid "TER Tables"
+msgstr "Tabel TER"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_thr_days_before_20160308
+msgid "THR due days before the holiday"
+msgstr "Batas hari bayar THR sebelum hari raya"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__tk0
+msgid "TK/0"
+msgstr "TK/0"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__tk1
+msgid "TK/1"
+msgstr "TK/1"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__tk2
+msgid "TK/2"
+msgstr "TK/2"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__hr_version__athera_ptkp__tk3
+msgid "TK/3"
+msgstr "TK/3"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__table
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip_overtime__table
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_rate_search
+msgid "Table"
+msgstr "Tabel"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_employee_form
+msgid "Tax"
+msgstr "Pajak"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_tunj_pph
+msgid "Tax Allowance (gross-up)"
+msgstr "Tunjangan Pajak (gross-up)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_tax_category
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_tax_category
+msgid "Tax Category"
+msgstr "Kategori Pajak"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_employee__athera_tax_method
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_hr_version__athera_tax_method
+msgid "Tax Method"
+msgstr "Metode Pajak"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.actions.act_window,help:athera_l10n_id_payroll.action_rates
+msgid ""
+"Tax tables and BPJS parameters with their valid-from date. A new regulation: add a record with the new\n"
+"                date and close the old one; payslips use the record valid on the period's last day."
+msgstr ""
+"Tabel pajak dan parameter BPJS dengan tanggal mulai berlaku. Peraturan baru: tambahkan data dengan tanggal\n"
+"                baru dan tutup yang lama; slip memakai data yang berlaku pada hari terakhir periode."
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.rate,name:athera_l10n_id_payroll.param_no_nik_factor_20240101
+msgid "Tax without a valid NIK (%)"
+msgstr "Pajak tanpa NIK valid (%)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_employee__athera_nik_invalid
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_hr_version__athera_nik_invalid
+msgid "The NIK is not valid at the tax office: 20 % higher PPh 21."
+msgstr "NIK belum valid di DJP: PPh 21 20 % lebih tinggi."
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_run_form
+msgid ""
+"The payment date is later than 7 days before the holiday: THR must be paid "
+"in full by then."
+msgstr "Tanggal bayar lewat dari 7 hari sebelum hari raya: THR wajib dibayar penuh paling lambat saat itu."
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_payslip_form
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_res_company__athera_pph21_dtp
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_res_config_settings__athera_pph21_dtp
+msgid ""
+"Tick when the company's business line (KLU) is covered by the DTP regulation"
+" in force."
+msgstr "Centang bila bidang usaha (KLU) perusahaan termasuk peraturan DTP yang berlaku."
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_payslip_form
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.res_config_settings_view_form
+msgid "UMP/UMK: lowest wage base of BPJS Kesehatan."
+msgstr "UMP/UMK: dasar upah terendah BPJS Kesehatan."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__amount_to
+msgid "Up To (inclusive)"
+msgstr "Sampai Dengan"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.actions.act_window,help:athera_l10n_id_payroll.action_thr_runs
+msgid "Use Compute Holiday Allowance to create a THR run."
+msgstr "Gunakan Hitung THR untuk membuat proses THR."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__date_from
+msgid "Valid From"
+msgstr "Berlaku Mulai"
+
+#. module: athera_l10n_id_payroll
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_rate_search
+msgid "Valid Today"
+msgstr "Berlaku Hari Ini"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__date_to
+msgid "Valid Until"
+msgstr "Berlaku Sampai"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payroll_rate__value
+msgid "Value"
+msgstr "Nilai"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__res_company__athera_jkk_class__5
+msgid "Very high (1.74 %)"
+msgstr "Sangat tinggi (1,74 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__res_company__athera_jkk_class__1
+msgid "Very low (0.24 %)"
+msgstr "Sangat rendah (0,24 %)"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,help:athera_l10n_id_payroll.field_athera_payslip_overtime__source
+msgid "Where the hours come from, e.g. attendance."
+msgstr "Asal jam lembur, mis. absensi."
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_bupot_exported
+msgid "Withholding Exported"
+msgstr "Bupot Diekspor"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields.selection,name:athera_l10n_id_payroll.selection__athera_payslip_overtime__day_type__workday
+msgid "Working Day"
+msgstr "Hari Kerja"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_biaya_jabatan
+msgid "Year Biaya Jabatan"
+msgstr "Biaya Jabatan Setahun"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_tax
+msgid "Year PPh 21"
+msgstr "PPh 21 Setahun"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_year_deductible
+msgid "Year Pension / Zakat"
+msgstr "Iuran Pensiun / Zakat Setahun"
+
+#. module: athera_l10n_id_payroll
+#: model:ir.model.fields,field_description:athera_l10n_id_payroll.field_athera_payslip__athera_tax_annual
+#: model_terms:ir.ui.view,arch_db:athera_l10n_id_payroll.view_payslip_form
+msgid "Yearly Calculation"
+msgstr "Perhitungan Tahunan"
+
+#. module: athera_l10n_id_payroll
+#: model:athera.payroll.component,name:athera_l10n_id_payroll.component_zakat
+msgid "Zakat via Employer"
+msgstr "Zakat melalui Pemberi Kerja"

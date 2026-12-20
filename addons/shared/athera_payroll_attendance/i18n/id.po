@@ -1,0 +1,51 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_payroll_attendance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 04:44+0000\n"
+"PO-Revision-Date: 2026-12-20 04:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_payroll_attendance
+#: model:ir.module.module,summary:base.module_athera_payroll_attendance
+msgid "Approved attendance overtime proposed on the Indonesian payslip"
+msgstr "Lembur absensi yang disetujui masuk ke slip gaji Indonesia"
+
+#. module: athera_payroll_attendance
+#: model:ir.module.module,shortdesc:base.module_athera_payroll_attendance
+msgid "Athera Payroll - Attendances"
+msgstr "Athera Penggajian - Absensi"
+
+#. module: athera_payroll_attendance
+#: model:ir.module.module,description:base.module_athera_payroll_attendance
+msgid ""
+"Bridge between Athera Indonesia Payroll and Attendances: validated overtime "
+"from the attendance time rules is added per day to the payslip overtime "
+"lines (paid per PP 35/2021) every time the payslip is computed; manual lines"
+" stay as they are."
+msgstr "Penghubung Athera Penggajian Indonesia dan Absensi: lembur yang divalidasi dari aturan waktu absensi ditambahkan per hari ke baris lembur slip (dibayar menurut PP 35/2021) setiap kali slip dihitung; baris manual tetap."
+
+#. module: athera_payroll_attendance
+#: model:ir.model.fields,field_description:athera_payroll_attendance.field_athera_payslip__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_payroll_attendance
+#: model:ir.model.fields,field_description:athera_payroll_attendance.field_athera_payslip__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_payroll_attendance
+#: model:ir.model,name:athera_payroll_attendance.model_athera_payslip
+msgid "Payslip"
+msgstr "Slip Gaji"

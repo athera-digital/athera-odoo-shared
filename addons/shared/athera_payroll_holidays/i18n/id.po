@@ -1,0 +1,65 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_payroll_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 04:44+0000\n"
+"PO-Revision-Date: 2026-12-20 04:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_payroll_holidays
+#: model:ir.module.module,summary:base.module_athera_payroll_holidays
+msgid ""
+"Approved unpaid leave lowers the payslip; leave days linked to the payslip"
+msgstr "Cuti tanpa upah yang disetujui mengurangi gaji; hari cuti tertaut ke slip"
+
+#. module: athera_payroll_holidays
+#: model:ir.module.module,shortdesc:base.module_athera_payroll_holidays
+msgid "Athera Payroll - Time Off"
+msgstr "Athera Penggajian - Cuti"
+
+#. module: athera_payroll_holidays
+#: model:ir.module.module,description:base.module_athera_payroll_holidays
+msgid ""
+"Bridge between Athera Payroll and Time Off: approved leave of a type marked "
+"'Is Unpaid' counts as unpaid days on the payslip (working days of the leave "
+"within the period), with a smart button to the leaves."
+msgstr "Penghubung Athera Penggajian dan Cuti: cuti yang disetujui dengan jenis bertanda 'Tanpa Upah' dihitung sebagai hari tanpa upah di slip (hari kerja cuti dalam periode), dengan tombol ke cuti tersebut."
+
+#. module: athera_payroll_holidays
+#: model:ir.model.fields,field_description:athera_payroll_holidays.field_athera_payslip__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_payroll_holidays
+#: model:ir.model.fields,field_description:athera_payroll_holidays.field_athera_payslip__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_payroll_holidays
+#: model:ir.model,name:athera_payroll_holidays.model_athera_payslip
+msgid "Payslip"
+msgstr "Slip Gaji"
+
+#. module: athera_payroll_holidays
+#. odoo-python
+#: code:addons/athera_payroll_holidays/models/payslip.py:0
+#: model:ir.model.fields,field_description:athera_payroll_holidays.field_athera_payslip__athera_leave_count
+#: model_terms:ir.ui.view,arch_db:athera_payroll_holidays.view_payslip_form
+msgid "Unpaid Leaves"
+msgstr "Cuti Tanpa Upah"
+
+#. module: athera_payroll_holidays
+#. odoo-python
+#: code:addons/athera_payroll_holidays/models/payslip.py:0
+msgid "id"
+msgstr "id"

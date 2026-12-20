@@ -144,8 +144,8 @@ PPh articles (Release 2 separate item), multi-currency pay, piece-rate pay, time
 
 ## Checks (`make test`)
 TER: the rate for each category at bracket edges equals the table; monthly PPh 21 for a TK/0 and a K/2 employee;
-December recalculation = Pasal 17 annual tax − TER withheld (incl. negative = refund line); joiner in July annualises
-over months worked; leaver's last month does the annual calculation; gross-up allowance = tax; DTP only when sector +
+December recalculation = Pasal 17 annual tax − TER withheld (incl. negative = refund line); joiner in July: no annualisation
+(PMK 168), biaya jabatan max 500,000 × months worked; leaver's last month does the annual calculation; gross-up allowance = tax; DTP only when sector +
 cap + period apply; BPJS shares with base above JP cap and above Kesehatan cap and below the floor; employer JKK / JKM /
 Kesehatan premiums counted in gross for PPh 21, JHT / JP not; employee JHT / JP reduce the annual net; THR 12+ months
 = base, 6 months = base × 6 ÷ 12, under 1 month = 0, THR month's PPh 21 uses the month's total gross; overtime workday

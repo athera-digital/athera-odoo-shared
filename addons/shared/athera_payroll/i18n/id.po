@@ -1,0 +1,1695 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 04:43+0000\n"
+"PO-Revision-Date: 2026-12-20 04:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "%(name)s has no contract in this period."
+msgstr "%(name)s tidak punya kontrak pada periode ini."
+
+#. module: athera_payroll
+#: model:ir.actions.report,print_report_name:athera_payroll.action_report_payslip
+msgid "'Slip Gaji - %s' % (object.name)"
+msgstr "'Slip Gaji - %s' % (object.name)"
+
+#. module: athera_payroll
+#: model:mail.template,body_html:athera_payroll.mail_template_payslip
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.employee_id.name\"></t>,</p>\n"
+"    <p>Attached is your payslip for <t t-out=\"object.date_from.strftime('%m/%Y')\"></t>.</p>\n"
+"    <p>Regards,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"    <p>Yth. <t t-out=\"object.employee_id.name\"></t>,</p>\n"
+"    <p>Terlampir slip gaji Anda untuk <t t-out=\"object.date_from.strftime('%m/%Y')\"></t>.</p>\n"
+"    <p>Salam,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"</div>\n"
+"            "
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Department</strong>"
+msgstr "<strong>Departemen</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Employee</strong>"
+msgstr "<strong>Karyawan</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Payment date</strong>"
+msgstr "<strong>Tanggal bayar</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Period</strong>"
+msgstr "<strong>Periode</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Position</strong>"
+msgstr "<strong>Jabatan</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Total deductions</strong>"
+msgstr "<strong>Total potongan</strong>"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "<strong>Total earnings</strong>"
+msgstr "<strong>Total pendapatan</strong>"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/component.py:0
+msgid "A computed component needs a system code."
+msgstr "Komponen hitungan sistem memerlukan kode sistem."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "A confirmed payslip is reversed in the accounting. Continue?"
+msgstr "Slip yang sudah dikonfirmasi akan dibalik di akuntansi. Lanjutkan?"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/component.py:0
+msgid "A percentage needs a base."
+msgstr "Persentase memerlukan dasar."
+
+#. module: athera_payroll
+#: model:ir.module.module,description:base.module_athera_payroll
+msgid ""
+"A separate Payroll app on the CE employee contract (hr.version): salary "
+"components (contract wage, fixed amounts per employee, percentages, payslip "
+"inputs, localisation-computed lines), salary structures per structure type, "
+"monthly payroll runs per company with one payslip per employee (prorata for "
+"joiners, leavers and raises, unpaid leave deduction), one posted journal "
+"entry per run with net pay per employee on the salary payable, payment "
+"through the standard payment wizard, a transfer file, payslip PDF and "
+"e-mail, own payslips for employees, payroll register reports and an "
+"overview. Country rules come from a localisation module."
+msgstr "Aplikasi Penggajian tersendiri di atas versi kontrak karyawan CE (hr.version): komponen gaji (upah kontrak, jumlah tetap per karyawan, persentase, input slip, baris hitungan lokalisasi), struktur gaji per jenis struktur, proses gaji bulanan per perusahaan dengan satu slip per karyawan (prorata untuk karyawan masuk, keluar dan naik gaji, potongan cuti tanpa upah), satu jurnal terposting per proses dengan gaji bersih per karyawan di utang gaji, pembayaran lewat wizard pembayaran standar, file transfer, PDF dan e-mail slip, slip milik sendiri untuk karyawan, rekap gaji dan ringkasan. Aturan negara berasal dari modul lokalisasi."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_needaction
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__active
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_exception_decoration
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_plans_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_state
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_type_icon
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_payroll
+#: model:res.groups,comment:athera_payroll.group_manager
+msgid ""
+"Also confirm and post payroll runs, cancel payslips, register payments, "
+"components, structures, rates and settings."
+msgstr "Juga mengonfirmasi dan memposting proses gaji, membatalkan slip, mencatat pembayaran, komponen, struktur, tarif dan pengaturan."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__amount
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__amount
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__amount
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "Amounts"
+msgstr "Jumlah"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_structure_form
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_payroll
+#: model:ir.module.module,shortdesc:base.module_athera_payroll
+msgid "Athera Payroll"
+msgstr "Athera Penggajian"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__athera_payslip_ids
+msgid "Athera Payslip"
+msgstr "Slip Gaji Athera"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__athera_payslip_count
+msgid "Athera Payslip Count"
+msgstr "Jumlah Slip Gaji"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_attachment_count
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Back to Draft"
+msgstr "Kembali ke Draf"
+
+#. module: athera_payroll
+#: model:athera.payroll.component,name:athera_payroll.component_basic
+msgid "Basic Wage"
+msgstr "Gaji Pokok"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_structure__structure_type_id
+msgid "CE salary structure type of the contracts."
+msgstr "Jenis struktur gaji CE pada kontrak."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Cancel Payslip"
+msgstr "Batalkan Slip"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Cancellation of %s"
+msgstr "Pembatalan %s"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__stage__cancel
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__state__cancel
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__stage__cancel
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__state__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__code
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__code
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_res_company
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__company_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__company_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__company_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__company_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__company_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__kind__company
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip_line__kind__company
+msgid "Company Contribution"
+msgstr "Kontribusi Perusahaan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+msgid "Company Contributions"
+msgstr "Kontribusi Perusahaan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__component_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__component_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__component_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+msgid "Component"
+msgstr "Komponen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__component_count
+msgid "Component Count"
+msgstr "Jumlah Komponen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__component_ids
+msgid "Components"
+msgstr "Komponen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_allowance__sequence
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__sequence
+msgid "Components are computed in this order."
+msgstr "Komponen dihitung dengan urutan ini."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__compute_mode
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+msgid "Computation"
+msgstr "Perhitungan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Compute"
+msgstr "Hitung"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Compute the run before confirming it."
+msgstr "Hitung proses gaji sebelum mengonfirmasi."
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__stage__computed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__state__computed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__stage__computed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__state__computed
+msgid "Computed"
+msgstr "Dihitung"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__compute_mode__system
+msgid "Computed By The System"
+msgstr "Dihitung Sistem"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan"
+
+#. module: athera_payroll
+#: model:ir.ui.menu,name:athera_payroll.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__stage__confirmed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__state__confirmed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__stage__confirmed
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__state__confirmed
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Confirmed payslips cannot be deleted; cancel them."
+msgstr "Slip yang sudah dikonfirmasi tidak bisa dihapus; batalkan saja."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Confirmed runs cannot be deleted; cancel them."
+msgstr "Proses gaji yang sudah dikonfirmasi tidak bisa dihapus; batalkan saja."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid ""
+"Confirming locks the payslips and posts the salary journal entry. Continue?"
+msgstr "Konfirmasi mengunci slip dan memposting jurnal gaji. Lanjutkan?"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payroll_allowance
+msgid "Contract Allowance"
+msgstr "Tunjangan Kontrak"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__version_id
+msgid "Contract Version"
+msgstr "Versi Kontrak"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__compute_mode__wage
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__percent_base__wage
+msgid "Contract Wage"
+msgstr "Upah Kontrak"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_cost_department
+#: model:ir.ui.menu,name:athera_payroll.menu_cost_department
+msgid "Cost per Department"
+msgstr "Biaya per Departemen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__bpjs_base
+msgid "Counts in the wage for social security."
+msgstr "Masuk dalam upah dasar BPJS."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__create_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__create_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__credit_account_id
+msgid "Credit Account"
+msgstr "Akun Kredit"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__currency_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__currency_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__currency_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__currency_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__currency_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__days
+msgid "Days"
+msgstr "Hari"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__debit_account_id
+msgid "Debit Account"
+msgstr "Akun Debit"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__tax_deductible
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip_line__tax_deductible
+msgid "Deducted from the yearly gross income for income tax (e.g. pension)."
+msgstr "Mengurangi penghasilan bruto setahun untuk PPh (mis. iuran pensiun)."
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__kind__deduction
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip_line__kind__deduction
+msgid "Deduction"
+msgstr "Potongan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__deduction
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+msgid "Deductions"
+msgstr "Potongan"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_hr_department
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__department_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__department_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Department"
+msgstr "Departemen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__department_ids
+msgid "Departments"
+msgstr "Departemen"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__description
+msgid "Description"
+msgstr "Keterangan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_department__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_version__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_payroll.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__stage__draft
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__state__draft
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__stage__draft
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__state__draft
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Draft"
+msgstr "Draf"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__kind__earning
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip_line__kind__earning
+msgid "Earning"
+msgstr "Pendapatan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+msgid "Earnings"
+msgstr "Pendapatan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__employer_cost
+msgid "Earnings + company contributions."
+msgstr "Pendapatan + kontribusi perusahaan."
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__percent_base__gross
+msgid "Earnings So Far"
+msgstr "Pendapatan Sejauh Ini"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__taxable
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip_line__taxable
+msgid ""
+"Earnings and company contributions: count in the gross income for income "
+"tax. Deductions: lower it."
+msgstr "Pendapatan dan kontribusi perusahaan: masuk penghasilan bruto PPh. Potongan: menguranginya."
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_hr_employee
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__employee_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__employee_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_hr_version
+msgid "Employee Contract"
+msgstr "Kontrak Karyawan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__user_id
+msgid "Employee User"
+msgstr "Pengguna Karyawan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__slip_count
+msgid "Employees"
+msgstr "Karyawan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__employees_paid
+msgid "Employees Paid"
+msgstr "Karyawan Dibayar"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__employer_cost
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__employer_cost
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__employer_cost
+msgid "Employer Cost"
+msgstr "Biaya Perusahaan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_kanban
+msgid "Employer cost"
+msgstr "Biaya perusahaan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__department_ids
+msgid "Empty: every department."
+msgstr "Kosong: semua departemen."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__company_id
+msgid "Empty: shared by every company."
+msgstr "Kosong: dipakai semua perusahaan."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__structure_id
+msgid "Empty: the structure of each contract."
+msgstr "Kosong: struktur dari masing-masing kontrak."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__fixed_allowance
+msgid "Fixed Allowance"
+msgstr "Tunjangan Tetap"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__athera_allowance_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_version__athera_allowance_ids
+msgid "Fixed Allowances"
+msgstr "Tunjangan Tetap"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__compute_mode__fixed
+msgid "Fixed Amount From Contract"
+msgstr "Jumlah Tetap dari Kontrak"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__fixed_allowance
+msgid ""
+"Fixed pay: counts for the overtime, holiday allowance and unpaid leave base."
+msgstr "Upah tetap: dasar lembur, THR dan potongan cuti tanpa upah."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+msgid "Flags"
+msgstr "Penanda"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_follower_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_partner_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Kontak)"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Generate Payslips"
+msgstr "Buat Slip"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__gross
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__gross
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__gross
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "Gross"
+msgstr "Bruto"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__has_message
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__run_type__thr
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_structure__run_type__thr
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_structure_search
+msgid "Holiday Allowance"
+msgstr "THR"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+msgid "How this component is computed..."
+msgstr "Cara komponen ini dihitung..."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_account_move__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__id
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_department__id
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_version__id
+#: model:ir.model.fields,field_description:athera_payroll.field_res_company__id
+#: model:ir.model.fields,field_description:athera_payroll.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_exception_icon
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__activity_exception_icon
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__message_needaction
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__message_has_error
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__message_has_sms_error
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__message_has_error
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, sebagian pesan gagal terkirim."
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__kind__info
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip_line__kind__info
+msgid "Information"
+msgstr "Informasi"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__input_ids
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Inputs"
+msgstr "Input"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_is_follower
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_is_follower
+msgid "Is Follower"
+msgstr "Pengikut"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__is_paid
+msgid "Is Paid"
+msgstr "Sudah Dibayar"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__job_id
+msgid "Job"
+msgstr "Jabatan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__prorate
+msgid "Joiners, leavers and raises in the month pay a share by working days."
+msgstr "Karyawan masuk, keluar atau naik gaji di tengah bulan dibayar sebagian menurut hari kerja."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Journal Entries"
+msgstr "Jurnal"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_account_move
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__move_id
+msgid "Journal Entry"
+msgstr "Jurnal"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+msgid ""
+"Journal of the salary entries (created as GAJI on the first run when empty)."
+msgstr "Jurnal untuk entri gaji (dibuat sebagai GAJI pada proses pertama bila kosong)."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__kind
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__kind
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+msgid "Kind"
+msgstr "Jenis"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__run_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "Last Run"
+msgstr "Proses Terakhir"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__write_uid
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__write_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__line_ids
+msgid "Lines"
+msgstr "Baris"
+
+#. module: athera_payroll
+#: model:res.groups,name:athera_payroll.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__activity_type_icon
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols, mis. checklist"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_has_error
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_has_error
+msgid "Message Delivery error"
+msgstr "Pesan Gagal Terkirim"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_ids
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__run_type__monthly
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_structure__run_type__monthly
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_structure_search
+msgid "Monthly"
+msgstr "Bulanan"
+
+#. module: athera_payroll
+#: model:athera.payroll.structure,name:athera_payroll.structure_default
+msgid "Monthly Salary"
+msgstr "Gaji Bulanan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__move_count
+msgid "Move Count"
+msgstr "Jumlah Jurnal"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__my_activity_date_deadline
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_my_payslips
+#: model:ir.ui.menu,name:athera_payroll.menu_my_payslips
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "My Payslips"
+msgstr "Slip Saya"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__name
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__system_code
+msgid "Name of the rule a localisation module computes, e.g. pph21."
+msgstr "Nama aturan yang dihitung modul lokalisasi, mis. pph21."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_kanban
+msgid "Net"
+msgstr "Neto"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__net
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__net
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__net
+msgid "Net Pay"
+msgstr "Gaji Bersih"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "Net pay"
+msgstr "Gaji bersih"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Net pay %s"
+msgstr "Gaji bersih %s"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+msgid ""
+"Net pay per employee is credited here and cleared by the salary payments."
+msgstr "Gaji bersih per karyawan dikreditkan di sini dan dilunasi oleh pembayaran gaji."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_res_company__athera_payroll_payable_account_id
+#: model:ir.model.fields,help:athera_payroll.field_res_config_settings__athera_payroll_payable_account_id
+msgid "Net pay per employee is credited here."
+msgstr "Gaji bersih per karyawan dikreditkan di sini."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_calendar_event_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Acara Kalender Aktivitas Berikutnya"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_date_deadline
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_summary
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_type_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_payroll
+#: model:res.groups.privilege,placeholder:athera_payroll.res_groups_privilege_athera_payroll
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid ""
+"No rule computes the component %(name)s (%(code)s). Install the localisation"
+" module that provides it."
+msgstr "Tidak ada aturan yang menghitung komponen %(name)s (%(code)s). Pasang modul lokalisasi yang menyediakannya."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Not Paid"
+msgstr "Belum Dibayar"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__note
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Note on this payslip..."
+msgstr "Catatan pada slip ini..."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Nothing left to pay in this run."
+msgstr "Tidak ada lagi yang perlu dibayar pada proses ini."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__number
+msgid "Number"
+msgstr "Nomor"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__message_needaction_counter
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang perlu tindakan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__message_has_error_counter
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan gagal terkirim"
+
+#. module: athera_payroll
+#: model:res.groups,name:athera_payroll.group_officer
+msgid "Officer"
+msgstr "Petugas"
+
+#. module: athera_payroll
+#: model:ir.model.constraint,message:athera_payroll.constraint_athera_payroll_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ringkasan per perusahaan."
+
+#. module: athera_payroll
+#: model:ir.model.constraint,message:athera_payroll.constraint_athera_payslip_employee_run_unique
+msgid "One payslip per employee and run."
+msgstr "Satu slip per karyawan per proses."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Only a computed run goes back to draft."
+msgstr "Hanya proses yang sudah dihitung yang bisa kembali ke draf."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Only draft or computed payslips can be computed."
+msgstr "Hanya slip draf atau yang sudah dihitung yang bisa dihitung."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Only draft or computed runs can be computed."
+msgstr "Hanya proses draf atau yang sudah dihitung yang bisa dihitung."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Only payroll managers can do this."
+msgstr "Hanya manajer penggajian yang bisa melakukan ini."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+msgid "Open"
+msgstr "Terbuka"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "Open run"
+msgstr "Buka proses"
+
+#. module: athera_payroll
+#: model:ir.actions.server,name:athera_payroll.action_overview_company
+#: model:ir.ui.menu,name:athera_payroll.menu_overview
+msgid "Overview"
+msgstr "Ringkasan"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_run__state__paid
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payslip__state__paid
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Paid"
+msgstr "Dibayar"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+msgid "Paid by the company on top of your pay:"
+msgstr "Dibayar perusahaan di luar gaji Anda:"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Paid runs cannot be cancelled; unreconcile the payments first."
+msgstr "Proses yang sudah dibayar tidak bisa dibatalkan; batalkan rekonsiliasi pembayaran terlebih dahulu."
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__partner_id
+msgid "Partner on the credit line, e.g. the tax office."
+msgstr "Kontak pada baris kredit, mis. kantor pajak."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__payable_line_id
+msgid "Payable Line"
+msgstr "Baris Utang"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__partner_id
+msgid "Payable To"
+msgstr "Dibayar Kepada"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__payment_count
+msgid "Payment Count"
+msgstr "Jumlah Pembayaran"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__payment_date
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__payment_date
+msgid "Payment Date"
+msgstr "Tanggal Bayar"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Payments"
+msgstr "Pembayaran"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/res_company.py:0
+#: code:addons/athera_payroll/models/run.py:0
+#: model:ir.ui.menu,name:athera_payroll.menu_process
+#: model:ir.ui.menu,name:athera_payroll.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+msgid "Payroll"
+msgstr "Penggajian"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_department__athera_analytic_account_id
+msgid "Payroll Analytic Account"
+msgstr "Akun Analitik Penggajian"
+
+#. module: athera_payroll
+#: model:res.groups.privilege,name:athera_payroll.res_groups_privilege_athera_payroll
+msgid "Payroll App"
+msgstr "Aplikasi Penggajian"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_res_company__athera_payroll_journal_id
+#: model:ir.model.fields,field_description:athera_payroll.field_res_config_settings__athera_payroll_journal_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+msgid "Payroll Journal"
+msgstr "Jurnal Gaji"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payroll_overview
+msgid "Payroll Overview"
+msgstr "Ringkasan Penggajian"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_payroll_register
+#: model:ir.ui.menu,name:athera_payroll.menu_register
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_graph
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_pivot
+msgid "Payroll Register"
+msgstr "Rekap Gaji"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payroll_run
+#: model:ir.model.fields,field_description:athera_payroll.field_account_bank_statement_line__athera_payroll_run_id
+#: model:ir.model.fields,field_description:athera_payroll.field_account_move__athera_payroll_run_id
+msgid "Payroll Run"
+msgstr "Proses Gaji"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_runs
+#: model:ir.ui.menu,name:athera_payroll.menu_runs
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_graph
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_pivot
+msgid "Payroll Runs"
+msgstr "Proses Gaji"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/overview.py:0
+msgid "Payroll by Company"
+msgstr "Penggajian per Perusahaan"
+
+#. module: athera_payroll
+#: model:ir.module.module,summary:base.module_athera_payroll
+msgid ""
+"Payroll engine: salary components, monthly payroll runs, payslips, salary "
+"journal entry and payment"
+msgstr "Mesin penggajian: komponen gaji, proses gaji bulanan, slip gaji, jurnal gaji dan pembayaran"
+
+#. module: athera_payroll
+#: model:mail.template,name:athera_payroll.mail_template_payslip
+msgid "Payroll: payslip"
+msgstr "Penggajian: slip gaji"
+
+#. module: athera_payroll
+#: model:res.groups,comment:athera_payroll.group_officer
+msgid ""
+"Payroll: prepare and compute payroll runs, see every payslip of the allowed "
+"companies."
+msgstr "Penggajian: menyiapkan dan menghitung proses gaji, melihat semua slip di perusahaan yang diizinkan."
+
+#. module: athera_payroll
+#: model:ir.actions.report,name:athera_payroll.action_report_payslip
+#: model:ir.model,name:athera_payroll.model_athera_payslip
+#: model_terms:ir.ui.view,arch_db:athera_payroll.report_payslip_document
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Payslip"
+msgstr "Slip Gaji"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payslip_input
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__compute_mode__input
+msgid "Payslip Input"
+msgstr "Input Slip"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payslip_line
+msgid "Payslip Line"
+msgstr "Baris Slip"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payslip_worked
+msgid "Payslip Worked Days"
+msgstr "Hari Kerja Slip"
+
+#. module: athera_payroll
+#: model:mail.template,subject:athera_payroll.mail_template_payslip
+msgid ""
+"Payslip {{ object.date_from.strftime('%m/%Y') }} – {{ object.company_id.name"
+" }}"
+msgstr "Slip Gaji {{ object.date_from.strftime('%m/%Y') }} – {{ object.company_id.name }}"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_payslips
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__slip_ids
+#: model:ir.ui.menu,name:athera_payroll.menu_payslips
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_employee_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_graph
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_pivot
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Payslips"
+msgstr "Slip Gaji"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__unpaid_count
+msgid "Payslips Not Paid"
+msgstr "Slip Belum Dibayar"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Payslips are generated on a draft run."
+msgstr "Slip dibuat pada proses gaji berstatus draf."
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__compute_mode__percent
+msgid "Percentage"
+msgstr "Persentase"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__percent
+msgid "Percentage (%)"
+msgstr "Persentase (%)"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__percent_base
+msgid "Percentage Of"
+msgstr "Persentase Dari"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_overview__period
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__date_from
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_list
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_list
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+msgid "Period"
+msgstr "Periode"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__date_to
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__date_to
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Period End"
+msgstr "Akhir Periode"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__date_from
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__date_from
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Period Start"
+msgstr "Awal Periode"
+
+#. module: athera_payroll
+#: model_terms:ir.actions.act_window,help:athera_payroll.action_runs
+msgid ""
+"Pick a month, generate the payslips of every employee in contract, compute, "
+"check and confirm."
+msgstr "Pilih bulan, buat slip untuk setiap karyawan yang terikat kontrak, hitung, periksa lalu konfirmasi."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Print"
+msgstr "Cetak"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__prorate
+msgid "Prorate"
+msgstr "Prorata"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__quantity
+msgid "Quantity"
+msgstr "Kuantitas"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__rate
+msgid "Rate"
+msgstr "Tarif"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Recompute"
+msgstr "Hitung Ulang"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Register Payment"
+msgstr "Catat Pembayaran"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__user_id
+msgid "Related user name for the resource to manage its access."
+msgstr "Pengguna terkait untuk mengatur akses."
+
+#. module: athera_payroll
+#: model:ir.ui.menu,name:athera_payroll.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__activity_user_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__activity_user_id
+msgid "Responsible User"
+msgstr "Penanggung Jawab"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Reversal of %s"
+msgstr "Pembalikan %s"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__run_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__run_id
+msgid "Run"
+msgstr "Proses"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__run_type
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__run_type
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__run_type
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__run_type
+msgid "Run Type"
+msgstr "Jenis Proses"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Gagal Terkirim"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_employee_form
+msgid "Salary"
+msgstr "Gaji"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payroll_component
+msgid "Salary Component"
+msgstr "Komponen Gaji"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_components
+#: model:ir.ui.menu,name:athera_payroll.menu_components
+msgid "Salary Components"
+msgstr "Komponen Gaji"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_res_company__athera_payroll_payable_account_id
+#: model:ir.model.fields,field_description:athera_payroll.field_res_config_settings__athera_payroll_payable_account_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.res_config_settings_view_form
+msgid "Salary Payable Account"
+msgstr "Akun Utang Gaji"
+
+#. module: athera_payroll
+#: model:ir.model,name:athera_payroll.model_athera_payroll_structure
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_employee__athera_structure_id
+#: model:ir.model.fields,field_description:athera_payroll.field_hr_version__athera_structure_id
+msgid "Salary Structure"
+msgstr "Struktur Gaji"
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_structures
+#: model:ir.ui.menu,name:athera_payroll.menu_structures
+msgid "Salary Structures"
+msgstr "Struktur Gaji"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_hr_department__athera_analytic_account_id
+msgid "Salary costs of this department are booked on this analytic account."
+msgstr "Biaya gaji departemen ini dicatat pada akun analitik ini."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Send Payslips"
+msgstr "Kirim Slip"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__sequence
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__sequence
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Set a salary structure on the contract of %(name)s."
+msgstr "Isi struktur gaji pada kontrak %(name)s."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Set the credit account of the component %s."
+msgstr "Isi akun kredit komponen %s."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Set the debit account of the component %s."
+msgstr "Isi akun debit komponen %s."
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "Set the salary payable account in the payroll settings."
+msgstr "Isi akun utang gaji di pengaturan penggajian."
+
+#. module: athera_payroll
+#: model:ir.actions.act_window,name:athera_payroll.action_payroll_settings
+#: model:ir.ui.menu,name:athera_payroll.menu_settings
+msgid "Settings"
+msgstr "Pengaturan"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_component__code
+msgid "Short unique code, used by the localisation and in reports."
+msgstr "Kode singkat yang unik, dipakai lokalisasi dan laporan."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__show_on_slip
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__show_on_slip
+msgid "Show On Payslip"
+msgstr "Tampil di Slip"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_input__slip_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__slip_id
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_worked__slip_id
+msgid "Slip"
+msgstr "Slip"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__bpjs_base
+msgid "Social Security Base"
+msgstr "Dasar BPJS"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__stage
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__stage
+msgid "Stage"
+msgstr "Tahap"
+
+#. module: athera_payroll
+#: model_terms:ir.actions.act_window,help:athera_payroll.action_runs
+msgid "Start the first payroll run"
+msgstr "Mulai proses gaji pertama"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__state
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__state
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__activity_state
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: tenggat sudah lewat\n"
+"Hari ini: aktivitas hari ini\n"
+"Direncanakan: aktivitas mendatang."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__structure_id
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "Structure"
+msgstr "Struktur"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__structure_id
+msgid "Structure (all payslips)"
+msgstr "Struktur (semua slip)"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_structure__structure_type_id
+msgid "Structure Type"
+msgstr "Jenis Struktur"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_run__structure_type_ids
+msgid "Structure Types"
+msgstr "Jenis Struktur"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__gross
+msgid "Sum of the earnings."
+msgstr "Jumlah pendapatan."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__system_code
+msgid "System Code"
+msgstr "Kode Sistem"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__tax_deductible
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__tax_deductible
+msgid "Tax Deductible"
+msgstr "Pengurang Pajak"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_search
+msgid "Taxable"
+msgstr "Objek Pajak"
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_component__taxable
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip_line__taxable
+msgid "Taxable Income"
+msgstr "Objek PPh"
+
+#. module: athera_payroll
+#: model:ir.model.constraint,message:athera_payroll.constraint_athera_payroll_component_code_company_unique
+msgid "The code must be unique."
+msgstr "Kode harus unik."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid ""
+"The salary journal entry is reversed and every payslip cancelled. Continue?"
+msgstr "Jurnal gaji dibalik dan semua slip dibatalkan. Lanjutkan?"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "There is no computed payslip to confirm."
+msgstr "Tidak ada slip terhitung untuk dikonfirmasi."
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_search
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "To Do"
+msgstr "Perlu Dikerjakan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_employee_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_line_list
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_list
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_form
+msgid "Transfer File"
+msgstr "File Transfer"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: athera_payroll
+#: model:ir.model.fields,help:athera_payroll.field_athera_payroll_run__activity_exception_decoration
+#: model:ir.model.fields,help:athera_payroll.field_athera_payslip__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada data."
+
+#. module: athera_payroll
+#: model:athera.payroll.component,name:athera_payroll.component_unpaid_leave
+msgid "Unpaid Leave"
+msgstr "Cuti Tanpa Upah"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Unpaid leave"
+msgstr "Cuti tanpa upah"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Unreconcile the payment of %(name)s first."
+msgstr "Batalkan rekonsiliasi pembayaran %(name)s terlebih dahulu."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payroll_allowance__version_id
+msgid "Version"
+msgstr "Versi"
+
+#. module: athera_payroll
+#: model:ir.model.fields.selection,name:athera_payroll.selection__athera_payroll_component__percent_base__fixed_pay
+msgid "Wage + Fixed Allowances"
+msgstr "Upah + Tunjangan Tetap"
+
+#. module: athera_payroll
+#: model:athera.payroll.component,note:athera_payroll.component_unpaid_leave
+msgid ""
+"Wage + fixed allowances ÷ working days in the month × unpaid leave days. "
+"Lowers taxable income."
+msgstr "Upah + tunjangan tetap ÷ hari kerja sebulan × hari cuti tanpa upah. Mengurangi objek PPh."
+
+#. module: athera_payroll
+#: model:ir.model.fields,field_description:athera_payroll.field_athera_payslip__worked_ids
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_payslip_form
+msgid "Worked Days"
+msgstr "Hari Kerja"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Working days in contract"
+msgstr "Hari kerja dalam kontrak"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/payslip.py:0
+msgid "Working days in the month"
+msgstr "Hari kerja dalam sebulan"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "athera_payroll_run_id"
+msgstr "athera_payroll_run_id"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_component_form
+msgid "e.g. Position Allowance"
+msgstr "mis. Tunjangan Jabatan"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_run_kanban
+msgid "employees"
+msgstr "karyawan"
+
+#. module: athera_payroll
+#. odoo-python
+#: code:addons/athera_payroll/models/run.py:0
+msgid "id"
+msgstr "id"
+
+#. module: athera_payroll
+#: model_terms:ir.ui.view,arch_db:athera_payroll.view_overview_kanban
+msgid "payslips not paid"
+msgstr "slip belum dibayar"
