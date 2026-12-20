@@ -1,0 +1,7 @@
+# athera_rental — references (T4: feature reference only; Enterprise code never read)
+
+| Checked | Reference | Feature taken |
+|---|---|---|
+| 2026-12-20 | Odoo 20.0 documentation *Rental* (odoo.com/documentation/20.0/applications/sales/rental.html and `rental/configure_products/products`, `rental/rental_orders/create_rental_order`, `pickup_return`, `manage_deposits`), public pages | Feature list only: rental products with a base rate per period and extra price lines (cheapest applies), padding time in hours, serial tracking, one rental period per order, statuses reserved / picked-up / returned, pick-up and return windows with serials, optional transfers through an internal rental location, pick-up and return receipt, deposit as a separate service line refunded by credit note. **Price breakdown over several units, availability check and overbooking option, late fee per hour / day, damaged location and damage fee, deposit on a liability account, schedule SQL view, utilisation report and all names are Athera's own** |
+| 2026-12-20 | Odoo 20 CE `sale_stock` (`_action_launch_stock_rule`), `stock` (locations, picking types, lots, quants), `sale_management`, `account` (credit notes), `calendar` views on image `20.0-0.15.0` | Everything the rental reuses; CE has no rental module |
+| 2026-12-20 | CE `sale_stock` + `stock_account` tests on image `20.0-0.15.0`: DB `ce_rental_b5`, `-i sale_stock,sale_management --test-tags /sale_stock,/stock_account` → 0 failed, 0 error(s) of 442 tests | B5.1 check |
