@@ -1,0 +1,22 @@
+id,name,model_id,group_id/id,operation,domain
+access_component_officer,athera.payroll.component officer,athera.payroll.component,group_officer,r,
+access_component_manager,athera.payroll.component manager,athera.payroll.component,group_manager,crud,
+access_component_comp_rule,Component multi-company,athera.payroll.component,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_structure_officer,athera.payroll.structure officer,athera.payroll.structure,group_officer,r,
+access_structure_manager,athera.payroll.structure manager,athera.payroll.structure,group_manager,crud,
+access_structure_comp_rule,Structure multi-company,athera.payroll.structure,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_allowance_officer,athera.payroll.allowance officer,athera.payroll.allowance,group_officer,crud,
+access_run_officer,athera.payroll.run officer,athera.payroll.run,group_officer,cru,
+access_run_manager,athera.payroll.run manager,athera.payroll.run,group_manager,crud,
+access_run_comp_rule,Run multi-company,athera.payroll.run,,crud,"[('company_id', 'in', company_ids)]"
+access_slip_own,athera.payslip own,athera.payslip,base.group_user,r,"[('user_id', '=', user.id), ('state', 'in', ('confirmed', 'paid'))]"
+access_slip_officer,athera.payslip officer,athera.payslip,group_officer,crud,
+access_slip_comp_rule,Payslip multi-company,athera.payslip,,crud,"[('company_id', 'in', company_ids)]"
+access_line_own,athera.payslip.line own,athera.payslip.line,base.group_user,r,"[('slip_id.user_id', '=', user.id), ('slip_id.state', 'in', ('confirmed', 'paid'))]"
+access_line_officer,athera.payslip.line officer,athera.payslip.line,group_officer,crud,
+access_line_comp_rule,Payslip line multi-company,athera.payslip.line,,crud,"[('company_id', 'in', company_ids)]"
+access_worked_own,athera.payslip.worked own,athera.payslip.worked,base.group_user,r,"[('slip_id.user_id', '=', user.id), ('slip_id.state', 'in', ('confirmed', 'paid'))]"
+access_worked_officer,athera.payslip.worked officer,athera.payslip.worked,group_officer,crud,
+access_input_officer,athera.payslip.input officer,athera.payslip.input,group_officer,crud,
+access_overview_officer,athera.payroll.overview officer,athera.payroll.overview,group_officer,r,
+access_overview_comp_rule,Payroll overview multi-company,athera.payroll.overview,,crud,"[('company_id', 'in', company_ids)]"

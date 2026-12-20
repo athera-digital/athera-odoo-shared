@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">athera.payslip.form.athera.l10n.id</field>
+        <field name="model">athera.payslip</field>
+        <field name="inherit_id" ref="athera_payroll.view_payslip_form"/>
+        <field name="arch" type="xml">
+            <page name="inputs" position="after">
+                <page name="overtime" string="Overtime">
+                    <field name="athera_overtime_ids" readonly="stage not in ('draft', 'computed')">
+                        <list editable="bottom">
+                            <field name="date"/>
+                            <field name="day_type"/>
+                            <field name="hours" sum="Total"/>
+                            <field name="multiplied_hours" optional="show"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="source" optional="hide"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="pph21" string="PPh 21">
+                    <group>
+                        <group string="This Month">
+                            <field name="athera_ptkp"/>
+                            <field name="athera_tax_gross"/>
+                            <field name="athera_ter_rate" invisible="athera_tax_annual"/>
+                            <field name="athera_tax_annual"/>
+                            <field name="athera_bupot_exported"/>
+                        </group>
+                        <group string="Yearly Calculation" invisible="not athera_tax_annual">
+                            <field name="athera_year_gross"/>
+                            <field name="athera_year_biaya_jabatan"/>
+                            <field name="athera_year_deductible"/>
+                            <field name="athera_year_ptkp"/>
+                            <field name="athera_year_pkp"/>
+                            <field name="athera_year_tax"/>
+                            <field name="athera_year_withheld"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_run_form" model="ir.ui.view">
+        <field name="name">athera.payroll.run.form.athera.l10n.id</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="inherit_id" ref="athera_payroll.view_run_form"/>
+        <field name="arch" type="xml">
+            <button name="action_send_payslips" position="after">
+                <button name="action_export_withholding" type="object" string="PPh 21 Withholding List"
+                        invisible="state not in ('confirmed', 'paid')" groups="athera_payroll.group_manager"/>
+            </button>
+            <field name="payment_date" position="after">
+                <field name="athera_holiday_date" invisible="run_type != 'thr'" readonly="stage != 'draft'"/>
+                <field name="athera_thr_late" invisible="1"/>
+            </field>
+            <sheet position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not athera_thr_late">
+                    The payment date is later than 7 days before the holiday: THR must be paid in full by then.
+                </div>
+            </sheet>
+        </field>
+    </record>
+
+    <record id="action_thr_runs" model="ir.actions.act_window">
+        <field name="name">Holiday Allowance</field>
+        <field name="res_model">athera.payroll.run</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="domain">[('run_type', '=', 'thr')]</field>
+        <field name="context">{'default_run_type': 'thr', 'create': False}</field>
+        <field name="help" type="html">
+            <p>Use Compute Holiday Allowance to create a THR run.</p>
+        </field>
+    </record>
+</odoo>

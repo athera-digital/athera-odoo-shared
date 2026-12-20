@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">athera.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_payroll.report_payslip</field>
+        <field name="print_report_name">'Slip Gaji - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_athera_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payslip_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.employee_id.sudo().work_contact_id.lang or o.env.lang)"/>
+            <div class="page">
+                <h3>Payslip <span t-field="o.number"/></h3>
+                <table class="table table-sm table-borderless mb-3">
+                    <tr>
+                        <td><strong>Employee</strong></td><td><span t-field="o.employee_id"/></td>
+                        <td><strong>Period</strong></td>
+                        <td><span t-field="o.date_from"/> – <span t-field="o.date_to"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Department</strong></td><td><span t-field="o.department_id"/></td>
+                        <td><strong>Position</strong></td><td><span t-field="o.job_id"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payment date</strong></td><td><span t-field="o.payment_date"/></td>
+                        <td/><td/>
+                    </tr>
+                </table>
+                <t t-foreach="[('earning', 'Earnings'), ('deduction', 'Deductions')]" t-as="part">
+                    <t t-set="part_lines" t-value="o.line_ids.filtered(lambda l: l.kind == part[0] and l.show_on_slip)"/>
+                    <table class="table table-sm" t-if="part_lines">
+                        <thead><tr><th t-out="part[1]"/><th class="text-end">Amount</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="part_lines" t-as="line">
+                                <td>
+                                    <span t-field="line.name"/>
+                                    <span t-if="line.quantity" class="text-muted"> (<span t-out="line.quantity"/>)</span>
+                                </td>
+                                <td class="text-end"><span t-field="line.amount"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <table class="table table-sm">
+                    <tr><td><strong>Total earnings</strong></td><td class="text-end"><span t-field="o.gross"/></td></tr>
+                    <tr><td><strong>Total deductions</strong></td><td class="text-end"><span t-field="o.deduction"/></td></tr>
+                    <tr class="fw-bold fs-5"><td>Net pay</td><td class="text-end"><span t-field="o.net"/></td></tr>
+                </table>
+                <t t-set="company_lines" t-value="o.line_ids.filtered(lambda l: l.kind == 'company' and l.show_on_slip)"/>
+                <p t-if="company_lines" class="text-muted small">
+                    Paid by the company on top of your pay:
+                    <t t-foreach="company_lines" t-as="line"><span t-field="line.name"/> <span t-field="line.amount"/><t t-if="not line_last">; </t></t>
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="athera_payroll.report_payslip_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

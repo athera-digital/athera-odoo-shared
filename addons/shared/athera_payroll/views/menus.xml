@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Payroll" sequence="72"
+              web_icon="athera_payroll,static/description/icon.png">
+        <menuitem id="menu_process" name="Payroll" sequence="10" groups="athera_payroll.group_officer">
+            <menuitem id="menu_runs" name="Payroll Runs" action="action_runs" sequence="10"/>
+            <menuitem id="menu_payslips" name="Payslips" action="action_payslips" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_my_payslips" name="My Payslips" action="action_my_payslips" sequence="15"/>
+        <menuitem id="menu_reporting" name="Reporting" sequence="20" groups="athera_payroll.group_officer">
+            <menuitem id="menu_overview" name="Overview" action="action_overview_company" sequence="5"/>
+            <menuitem id="menu_register" name="Payroll Register" action="action_payroll_register" sequence="10"/>
+            <menuitem id="menu_cost_department" name="Cost per Department" action="action_cost_department" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_payroll.group_manager">
+            <menuitem id="menu_settings" name="Settings" action="action_payroll_settings" sequence="10"/>
+            <menuitem id="menu_components" name="Salary Components" action="action_components" sequence="20"/>
+            <menuitem id="menu_structures" name="Salary Structures" action="action_structures" sequence="30"/>
+        </menuitem>
+    </menuitem>
+</odoo>

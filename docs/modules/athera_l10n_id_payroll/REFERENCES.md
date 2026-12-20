@@ -10,7 +10,7 @@ docs only. Rules below were checked 2026-12-20 for the rules **in force on that 
 | Labour law | UU 27/2026 *Pelindungan Ketenagakerjaan* (in force 28-10-2026, revokes UU 13/2003); Pasal 310 keeps PP 35/2021 and Permenaker 6/2016 where not in conflict; new PPs due by 28-10-2027 — re-check overtime / THR / severance then | https://parikesit.law/id/insights/uu-27-2026-labour-protection-law-employer-obligations-9ed3cf (secondary; official text not reachable) |
 | PPh 21 method | PP 58/2023 + PMK 168/2023, not amended (PP 20/2026 amends PP 55/2022 only) | https://perpajakan.ddtc.co.id/id/sumber-hukum/peraturan-pusat/peraturan-pemerintah-58-tahun-2023 · https://perpajakan.ddtc.co.id/id/sumber-hukum/peraturan-pusat/peraturan-menteri-keuangan-168-tahun-2023 |
 | TER categories | A = TK/0, TK/1, K/0 · B = TK/2, TK/3, K/1, K/2 · C = K/3 (PP 58 Pasal 2(4)); PTKP status as at the start of the year | PP 58/2023 |
-| TER tables | Monthly A (44 rows), B (40), C (41), daily (≤ 450,000 → 0 %, 450,001–2,500,000 → 0.5 %) — full tables in `data/athera_payroll_rate_ter.xml`, from the Ortax extraction of the PP 58 Lampiran (official Lampiran is scanned) | https://betta.ortax.org/storage/splash/2024/02/Tabel-Tarif-dan-TER-PPh-Pasal-21-Tahun-2024-1.pdf · https://jdih.kemenkeu.go.id/download/e47c3fc4-a912-4bf1-bcad-335fee3f71f8/2023pp058.pdf |
+| TER tables | Monthly A (44 rows), B (40), C (41), daily (≤ 450,000 → 0 %, 450,001–2,500,000 → 0.5 %) — full tables in `athera_l10n_id_payroll/data/rate_data.xml`; every bound machine-checked against an OCR of the official scanned PP 58 Lampiran (jdih PDF pp. 11–25) and the Ortax extraction (all match), rates from the OCR plus an image spot check (2026-12-20) | https://betta.ortax.org/storage/splash/2024/02/Tabel-Tarif-dan-TER-PPh-Pasal-21-Tahun-2024-1.pdf · https://jdih.kemenkeu.go.id/download/e47c3fc4-a912-4bf1-bcad-335fee3f71f8/2023pp058.pdf |
 | Last period | Pasal 17 on annual PKP − PPh 21 withheld Jan–(n−1); December or the month employment ends | PMK 168/2023 |
 | Pasal 17 (UU HPP) | ≤ 60 jt 5 % · ≤ 250 jt 15 % · ≤ 500 jt 25 % · ≤ 5 M 30 % · > 5 M 35 % | UU 7/2021 |
 | Biaya jabatan | 5 % of gross, max 6,000,000 / year (500,000 / month) | PMK 168 Pasal 10(2) |
@@ -28,9 +28,8 @@ docs only. Rules below were checked 2026-12-20 for the rules **in force on that 
 | Overtime | Hourly = 1/173 × monthly wage (base + fixed allowances); max 4 h / day, 18 h / week; workday 1st hour 1.5×, next 2×; rest day / holiday 6-day week h1–7 2×, h8 3×, h9–11 4× (shortest day h1–5 2×, h6 3×, h7–9 4×); 5-day week h1–8 2×, h9 3×, h10–12 4×; UU 27/2026 keeps these and adds written / digital order + consent | PP 35/2021 Pasal 26, 31, 32 · https://www.hukumonline.com/klinik/a/cara-hitung-upah-lembur-per-jam-ini-rumusnya!-lt4b7e3965556d3/ |
 | Demo data | UMP DKI 2026 = 5,729,876 | https://ekonomi.bisnis.com/read/20251224/12/1939424/ |
 
-Not verified from official text (official sites refused automated fetches): scanned PP 58 Lampiran (tables cross-checked by
-row count), Coretax XML schema, full BPJS JP letter, Perpres BPJS Kesehatan, PP 35/2021 and UU 27/2026 full text. B6.2
-re-checks the TER tables against the official Lampiran by hand before the data file is final.
+Not verified from official text (official sites refused automated fetches): Coretax XML schema, full BPJS JP letter, Perpres BPJS Kesehatan, PP 35/2021 and UU 27/2026 full text.
+The TER tables were checked against the official Lampiran in B6.2 (see the TER tables row).
 
 ## Odoo
 | Checked | Reference | Taken |

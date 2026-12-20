@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rate_list" model="ir.ui.view">
+        <field name="name">athera.payroll.rate.list</field>
+        <field name="model">athera.payroll.rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="table"/>
+                <field name="key"/>
+                <field name="name" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="amount_to"/>
+                <field name="rate"/>
+                <field name="value"/>
+                <field name="source" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rate_search" model="ir.ui.view">
+        <field name="name">athera.payroll.rate.search</field>
+        <field name="model">athera.payroll.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="key"/>
+                <field name="source"/>
+                <filter name="current" string="Valid Today"
+                        domain="[('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')), '|', ('date_to', '=', False), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="params" string="Parameters" domain="[('table', '=', 'param')]"/>
+                <filter name="ter" string="TER Tables" domain="[('table', 'like', 'ter_')]"/>
+                <group>
+                    <filter name="group_table" string="Table" context="{'group_by': 'table'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rates" model="ir.actions.act_window">
+        <field name="name">Rates</field>
+        <field name="res_model">athera.payroll.rate</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_current': 1, 'search_default_group_table': 1}</field>
+        <field name="help" type="html">
+            <p>Tax tables and BPJS parameters with their valid-from date. A new regulation: add a record with the new
+                date and close the old one; payslips use the record valid on the period's last day.</p>
+        </field>
+    </record>
+</odoo>

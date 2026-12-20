@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.athera.l10n.id.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="athera_payroll.view_employee_form"/>
+        <field name="arch" type="xml">
+            <group name="athera_payroll_main" position="inside">
+                <group string="Tax">
+                    <field name="athera_tax_category"/>
+                    <field name="athera_ptkp"/>
+                    <field name="athera_tax_method"/>
+                    <field name="athera_nik_invalid"/>
+                    <field name="athera_daily_wage" invisible="athera_tax_category != 'nonpermanent_daily'"/>
+                    <field name="athera_no_overtime"/>
+                </group>
+                <group string="BPJS">
+                    <field name="athera_bpjs_tk"/>
+                    <field name="athera_bpjs_tk_number" invisible="not athera_bpjs_tk"/>
+                    <field name="athera_bpjs_jp" invisible="not athera_bpjs_tk"/>
+                    <field name="athera_bpjs_kes"/>
+                    <field name="athera_bpjs_kes_number" invisible="not athera_bpjs_kes"/>
+                    <field name="athera_kes_extra_members" invisible="not athera_bpjs_kes"/>
+                    <field name="athera_religion"/>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

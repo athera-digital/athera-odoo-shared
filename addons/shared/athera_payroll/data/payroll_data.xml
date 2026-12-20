@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_payslip" model="ir.sequence">
+            <field name="name">Payslip</field>
+            <field name="code">athera.payslip</field>
+            <field name="prefix">SLIP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="component_basic" model="athera.payroll.component">
+            <field name="name">Basic Wage</field>
+            <field name="code">BASIC</field>
+            <field name="sequence">10</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">wage</field>
+            <field name="taxable" eval="True"/>
+            <field name="bpjs_base" eval="True"/>
+            <field name="fixed_allowance" eval="True"/>
+        </record>
+
+        <record id="component_unpaid_leave" model="athera.payroll.component">
+            <field name="name">Unpaid Leave</field>
+            <field name="code">UNPAID</field>
+            <field name="sequence">60</field>
+            <field name="kind">deduction</field>
+            <field name="compute_mode">system</field>
+            <field name="system_code">unpaid_leave</field>
+            <field name="taxable" eval="True"/>
+            <field name="note">Wage + fixed allowances ÷ working days in the month × unpaid leave days. Lowers taxable income.</field>
+        </record>
+
+        <record id="structure_default" model="athera.payroll.structure">
+            <field name="name">Monthly Salary</field>
+            <field name="run_type">monthly</field>
+            <field name="component_ids" eval="[(4, ref('component_basic')), (4, ref('component_unpaid_leave'))]"/>
+        </record>
+    </data>
+</odoo>

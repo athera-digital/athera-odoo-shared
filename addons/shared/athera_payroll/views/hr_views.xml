@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.athera.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_athera_payslips" type="object" class="oe_stat_button" icon="fa-money"
+                        groups="athera_payroll.group_officer">
+                    <field name="athera_payslip_count" widget="statinfo" string="Payslips"/>
+                </button>
+            </div>
+            <page name="payroll_information" position="after">
+                <page name="athera_payroll" string="Salary" groups="athera_payroll.group_officer">
+                    <group name="athera_payroll_main">
+                        <group>
+                            <field name="athera_structure_id"/>
+                        </group>
+                    </group>
+                    <field name="athera_allowance_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="component_id" options="{'no_create': True}"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_department_form" model="ir.ui.view">
+        <field name="name">hr.department.form.athera.payroll</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <field name="manager_id" position="after">
+                <field name="athera_analytic_account_id" groups="athera_payroll.group_manager"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_run_list" model="ir.ui.view">
+        <field name="name">athera.payroll.run.list</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="run_type" optional="show"/>
+                <field name="date_from" string="Period"/>
+                <field name="payment_date" optional="show"/>
+                <field name="slip_count"/>
+                <field name="gross" sum="Total"/>
+                <field name="net" sum="Total"/>
+                <field name="employer_cost" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_run_kanban" model="ir.ui.view">
+        <field name="name">athera.payroll.run.kanban</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="0" group_delete="0" group_edit="0" records_draggable="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div><field name="payment_date"/> · <field name="slip_count"/> employees</div>
+                        <div>Net <field name="net"/></div>
+                        <div class="text-muted">Employer cost <field name="employer_cost"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_run_form" model="ir.ui.view">
+        <field name="name">athera.payroll.run.form</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate Payslips" invisible="stage != 'draft'"/>
+                    <button name="action_compute" type="object" string="Compute" class="btn-primary"
+                            invisible="stage not in ('draft', 'computed')"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="stage != 'computed'" groups="athera_payroll.group_manager"
+                            confirm="Confirming locks the payslips and posts the salary journal entry. Continue?"/>
+                    <button name="action_draft" type="object" string="Back to Draft" invisible="stage != 'computed'"/>
+                    <button name="action_register_payment" type="object" string="Register Payment" class="btn-primary"
+                            invisible="state != 'confirmed'" groups="athera_payroll.group_manager"/>
+                    <button name="action_transfer_file" type="object" string="Transfer File"
+                            invisible="state not in ('confirmed', 'paid')" groups="athera_payroll.group_manager"/>
+                    <button name="action_send_payslips" type="object" string="Send Payslips"
+                            invisible="state not in ('confirmed', 'paid')"/>
+                    <button name="action_cancel" type="object" string="Cancel" groups="athera_payroll.group_manager"
+                            invisible="state in ('paid', 'cancel')"
+                            confirm="The salary journal entry is reversed and every payslip cancelled. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,computed,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_payslips" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="slip_count" widget="statinfo" string="Payslips"/>
+                        </button>
+                        <button name="action_open_moves" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="not move_count" groups="account.group_account_invoice">
+                            <field name="move_count" widget="statinfo" string="Journal Entries"/>
+                        </button>
+                        <button name="action_open_payments" type="object" class="oe_stat_button" icon="fa-money"
+                                invisible="not payment_count" groups="account.group_account_invoice">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="stage != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="run_type" invisible="1"/>
+                            <field name="date_from" readonly="stage != 'draft'"/>
+                            <field name="date_to" readonly="stage != 'draft'"/>
+                            <field name="payment_date" readonly="stage in ('confirmed', 'cancel')"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="stage != 'draft'"/>
+                            <field name="structure_id" readonly="stage != 'draft'"/>
+                            <field name="department_ids" widget="many2many_tags" readonly="stage != 'draft'"/>
+                            <field name="structure_type_ids" widget="many2many_tags" readonly="stage != 'draft'"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="stage" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="slip_ids" readonly="stage not in ('draft', 'computed')">
+                        <list create="0" decoration-muted="state == 'cancel'">
+                            <field name="employee_id"/>
+                            <field name="department_id" optional="show"/>
+                            <field name="gross" sum="Total"/>
+                            <field name="deduction" sum="Total"/>
+                            <field name="net" sum="Total"/>
+                            <field name="employer_cost" sum="Total" optional="hide"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="gross"/>
+                        <field name="net" class="oe_subtotal_footer_separator"/>
+                        <field name="employer_cost"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_run_search" model="ir.ui.view">
+        <field name="name">athera.payroll.run.search</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="monthly" string="Monthly" domain="[('run_type', '=', 'monthly')]"/>
+                <filter name="thr" string="Holiday Allowance" domain="[('run_type', '=', 'thr')]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'computed', 'confirmed'))]"/>
+                <filter name="date_from" string="Period" date="date_from"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date_from:year'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'run_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_run_pivot" model="ir.ui.view">
+        <field name="name">athera.payroll.run.pivot</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <pivot string="Payroll Runs">
+                <field name="date_from" interval="month" type="row"/>
+                <field name="gross" type="measure"/>
+                <field name="net" type="measure"/>
+                <field name="employer_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_run_graph" model="ir.ui.view">
+        <field name="name">athera.payroll.run.graph</field>
+        <field name="model">athera.payroll.run</field>
+        <field name="arch" type="xml">
+            <graph string="Payroll Runs" type="line">
+                <field name="date_from" interval="month"/>
+                <field name="employer_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_runs" model="ir.actions.act_window">
+        <field name="name">Payroll Runs</field>
+        <field name="res_model">athera.payroll.run</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="domain">[('run_type', '=', 'monthly')]</field>
+        <field name="context">{'default_run_type': 'monthly'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start the first payroll run</p>
+            <p>Pick a month, generate the payslips of every employee in contract, compute, check and confirm.</p>
+        </field>
+    </record>
+</odoo>

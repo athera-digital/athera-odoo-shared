@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_thr_wizard_form" model="ir.ui.view">
+        <field name="name">athera.thr.wizard.form</field>
+        <field name="model">athera.thr.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Compute Holiday Allowance">
+                <group>
+                    <group>
+                        <field name="holiday_date"/>
+                        <field name="payment_date"/>
+                        <field name="structure_id"/>
+                    </group>
+                    <group>
+                        <field name="religion"/>
+                        <field name="department_ids" widget="many2many_tags"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    One month of wage and fixed allowances after 12 months of service, a share by months of service from
+                    one month; no THR under one month. Pay at least 7 days before the holiday.
+                </p>
+                <footer>
+                    <button name="action_create" type="object" string="Create THR Run" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_thr_wizard" model="ir.actions.act_window">
+        <field name="name">Compute Holiday Allowance</field>
+        <field name="res_model">athera.thr.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
