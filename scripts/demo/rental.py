@@ -371,9 +371,10 @@ def verify(env, company, now):
         check(a.name in html.decode(), f"report {xmlid.split('.')[1]} renders for {a.name}")
     env["athera.rental.overview"].action_open()
     [figures] = env["athera.rental.overview"].search([("company_id", "=", company.id)]).overview_figures()
+    ran_today = fields.Date.context_today(company, company.create_date) == fields.Date.context_today(company)
     check(
         figures["active_count"] == 2
-        and figures["pickup_today"] == 1
+        and figures["pickup_today"] == (1 if ran_today else 0)  # D is picked up on the day the scenario ran
         and figures["late_count"] == 1
         and figures["deposit_held"] == 1_000_000
         and figures["utilisation_month"] > 0

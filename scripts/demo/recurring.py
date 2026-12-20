@@ -329,6 +329,8 @@ def main(env):
     env = env(context=dict(env.context, allowed_company_ids=[company.id]))
     if created:
         scenario(env, company, today)
+    else:  # the scenario is dated relative to the day it ran
+        today = fields.Date.context_today(env["res.users"], company.create_date)
     verify(env, company, today)
     env.cr.commit()
     print(f"DEMO ok company {company.name} (id {company.id}){' created' if created else ''}")
