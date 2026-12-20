@@ -4,7 +4,8 @@ Adds the Indonesian rules to *Penggajian* (`athera_payroll`, guide in `docs/modu
 
 1. **Settings** (*Penggajian → Konfigurasi → Pengaturan → Indonesia*): *Kelas Risiko JKK*, *Upah Minimum (UMP/UMK)*
    (floor of the BPJS Kesehatan base), *PPh 21 DTP* (tick only when the company's KLU is covered by the DTP regulation
-   in force), *Isi Akun* (puts the l10n_id accounts on every component; done automatically at install).
+   in force), *Isi Akun* (puts the l10n_id accounts on every component and creates *Piutang Kasbon Karyawan* 11210060 for
+   cash-advance repayments, which the l10n_id chart lacks; done automatically at install).
 2. **Employee** (tab *Gaji*): structure *Indonesia: Karyawan Bulanan* (or *Pekerja Harian* with a daily wage), *Kategori
    Pajak*, *Status PTKP* (proposed from marital status + children, max 3; the status at the start of the year counts),
    *Metode Pajak* gross / gross-up, BPJS participation and numbers, extra BPJS Kesehatan family members, *Tanpa Upah

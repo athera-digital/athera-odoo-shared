@@ -97,6 +97,18 @@ class TestIdPayroll(IdPayrollCase):
         self.assertEqual(budi.athera_ptkp, "K3")
         self.assertEqual(budi.version_id._athera_ter_table(), "ter_c")
 
+    def test_cash_advance_account(self):
+        kasbon = self.env.ref("athera_l10n_id_payroll.component_kasbon").with_company(self.company)
+        self.assertEqual(kasbon.credit_account_id.code, "11210060")
+        self.assertEqual(kasbon.credit_account_id.account_type, "asset_current")
+        ani = self._employee("KasbonAni", 10_000_000, date(2025, 1, 1))
+        run = self._run(ani, NOV, confirm=False)
+        self._slip(run, ani).input_ids = [Command.create({"component_id": kasbon.id, "amount": 500_000})]
+        run.action_compute()
+        run.action_confirm()
+        line = run.move_id.line_ids.filtered(lambda line: line.account_id == kasbon.credit_account_id)
+        self.assertEqual(-sum(line.mapped("balance")), 500_000)
+
     def test_monthly_ter_and_bpjs(self):
         ani = self._employee("Ani", 10_000_000, date(2025, 1, 1))
         budi = self._employee("Budi", 20_000_000, date(2025, 1, 1), marital="married", children=2)
