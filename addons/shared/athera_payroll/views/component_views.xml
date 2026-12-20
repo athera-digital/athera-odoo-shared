@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_component_list" model="ir.ui.view">
+        <field name="name">athera.payroll.component.list</field>
+        <field name="model">athera.payroll.component</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="compute_mode"/>
+                <field name="taxable" optional="show"/>
+                <field name="bpjs_base" optional="show"/>
+                <field name="fixed_allowance" optional="hide"/>
+                <field name="debit_account_id" optional="show"/>
+                <field name="credit_account_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_component_form" model="ir.ui.view">
+        <field name="name">athera.payroll.component.form</field>
+        <field name="model">athera.payroll.component</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Position Allowance"/></h1>
+                    </div>
+                    <group>
+                        <group string="Computation">
+                            <field name="code"/>
+                            <field name="kind"/>
+                            <field name="compute_mode"/>
+                            <field name="percent" invisible="compute_mode != 'percent'"/>
+                            <field name="percent_base" invisible="compute_mode != 'percent'"/>
+                            <field name="system_code" invisible="compute_mode != 'system'"/>
+                            <field name="sequence"/>
+                            <field name="prorate" invisible="compute_mode not in ('wage', 'fixed')"/>
+                        </group>
+                        <group string="Flags">
+                            <field name="taxable"/>
+                            <field name="tax_deductible"/>
+                            <field name="bpjs_base"/>
+                            <field name="fixed_allowance"/>
+                            <field name="show_on_slip"/>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Accounting">
+                            <field name="debit_account_id" invisible="kind in ('deduction', 'info')"/>
+                            <field name="credit_account_id" invisible="kind in ('earning', 'info')"/>
+                            <field name="partner_id" invisible="kind in ('earning', 'info')"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="How this component is computed..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_component_search" model="ir.ui.view">
+        <field name="name">athera.payroll.component.search</field>
+        <field name="model">athera.payroll.component</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <filter name="earning" string="Earnings" domain="[('kind', '=', 'earning')]"/>
+                <filter name="deduction" string="Deductions" domain="[('kind', '=', 'deduction')]"/>
+                <filter name="company" string="Company Contributions" domain="[('kind', '=', 'company')]"/>
+                <separator/>
+                <filter name="taxable" string="Taxable" domain="[('taxable', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                    <filter name="group_mode" string="Computation" context="{'group_by': 'compute_mode'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_components" model="ir.actions.act_window">
+        <field name="name">Salary Components</field>
+        <field name="res_model">athera.payroll.component</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_structure_list" model="ir.ui.view">
+        <field name="name">athera.payroll.structure.list</field>
+        <field name="model">athera.payroll.structure</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="run_type"/>
+                <field name="structure_type_id"/>
+                <field name="component_count"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_structure_form" model="ir.ui.view">
+        <field name="name">athera.payroll.structure.form</field>
+        <field name="model">athera.payroll.structure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="run_type"/>
+                            <field name="structure_type_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="component_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="compute_mode"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_structure_search" model="ir.ui.view">
+        <field name="name">athera.payroll.structure.search</field>
+        <field name="model">athera.payroll.structure</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="structure_type_id"/>
+                <filter name="monthly" string="Monthly" domain="[('run_type', '=', 'monthly')]"/>
+                <filter name="thr" string="Holiday Allowance" domain="[('run_type', '=', 'thr')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_structures" model="ir.actions.act_window">
+        <field name="name">Salary Structures</field>
+        <field name="res_model">athera.payroll.structure</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

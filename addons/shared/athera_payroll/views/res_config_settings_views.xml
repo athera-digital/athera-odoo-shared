@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.athera.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="45"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Payroll" string="Payroll" name="athera_payroll" groups="athera_payroll.group_manager">
+                    <block title="Accounting" name="athera_payroll_accounting">
+                        <setting id="athera_payroll_journal" string="Payroll Journal" company_dependent="1"
+                                 help="Journal of the salary entries (created as GAJI on the first run when empty).">
+                            <field name="athera_payroll_journal_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="athera_payroll_payable" string="Salary Payable Account" company_dependent="1"
+                                 help="Net pay per employee is credited here and cleared by the salary payments.">
+                            <field name="athera_payroll_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_payroll_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'athera_payroll'}</field>
+    </record>
+</odoo>

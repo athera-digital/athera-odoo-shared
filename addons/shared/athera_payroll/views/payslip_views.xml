@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_list" model="ir.ui.view">
+        <field name="name">athera.payslip.list</field>
+        <field name="model">athera.payslip</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'" create="0">
+                <field name="number" optional="show"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="date_from" string="Period" widget="date"/>
+                <field name="run_id" optional="hide"/>
+                <field name="gross" sum="Total"/>
+                <field name="deduction" sum="Total" optional="show"/>
+                <field name="net" sum="Total"/>
+                <field name="employer_cost" sum="Total" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payslip_form" model="ir.ui.view">
+        <field name="name">athera.payslip.form</field>
+        <field name="model">athera.payslip</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_compute" type="object" string="Recompute" class="btn-primary"
+                            invisible="stage not in ('draft', 'computed')" groups="athera_payroll.group_officer"/>
+                    <button name="action_print" type="object" string="Print" invisible="state in ('draft', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel Payslip" groups="athera_payroll.group_manager"
+                            invisible="state not in ('confirmed', 'computed', 'draft')"
+                            confirm="A confirmed payslip is reversed in the accounting. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,computed,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="stage != 'draft'"/></h1>
+                        <h3><field name="number" invisible="not number"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="run_id" readonly="1"/>
+                            <field name="date_from" string="Period Start"/>
+                            <field name="date_to" string="Period End"/>
+                            <field name="payment_date"/>
+                        </group>
+                        <group>
+                            <field name="version_id"/>
+                            <field name="structure_id"/>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="stage" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Payslip">
+                            <field name="line_ids">
+                                <list>
+                                    <field name="code" optional="hide"/>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="quantity" optional="show"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="gross"/>
+                                <field name="deduction"/>
+                                <field name="net" class="oe_subtotal_footer_separator"/>
+                                <field name="employer_cost"/>
+                            </group>
+                        </page>
+                        <page name="inputs" string="Inputs">
+                            <field name="input_ids" readonly="stage not in ('draft', 'computed')">
+                                <list editable="bottom">
+                                    <field name="component_id" options="{'no_create': True}"/>
+                                    <field name="description"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="worked" string="Worked Days">
+                            <field name="worked_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="days"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="accounting" string="Accounting" groups="athera_payroll.group_manager">
+                            <group>
+                                <field name="payable_line_id"/>
+                                <field name="is_paid"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <field name="note" placeholder="Note on this payslip..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payslip_search" model="ir.ui.view">
+        <field name="name">athera.payslip.search</field>
+        <field name="model">athera.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="number"/>
+                <field name="department_id"/>
+                <field name="run_id"/>
+                <filter name="this_month" string="This Month"
+                        domain="[('date_from', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')), ('date_from', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <filter name="date_from" string="Period" date="date_from"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', 'in', ('draft', 'computed'))]"/>
+                <filter name="not_paid" string="Not Paid" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <filter name="mine" string="My Payslips" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date_from:month'}"/>
+                    <filter name="group_structure" string="Structure" context="{'group_by': 'structure_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_payslip_pivot" model="ir.ui.view">
+        <field name="name">athera.payslip.pivot</field>
+        <field name="model">athera.payslip</field>
+        <field name="arch" type="xml">
+            <pivot string="Payslips">
+                <field name="department_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="net" type="measure"/>
+                <field name="employer_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_payslip_graph" model="ir.ui.view">
+        <field name="name">athera.payslip.graph</field>
+        <field name="model">athera.payslip</field>
+        <field name="arch" type="xml">
+            <graph string="Payslips" type="bar">
+                <field name="date_from" interval="month"/>
+                <field name="employer_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_payslips" model="ir.actions.act_window">
+        <field name="name">Payslips</field>
+        <field name="res_model">athera.payslip</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{'search_default_this_month': 0}</field>
+    </record>
+
+    <record id="action_my_payslips" model="ir.actions.act_window">
+        <field name="name">My Payslips</field>
+        <field name="res_model">athera.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid), ('state', 'in', ('confirmed', 'paid'))]</field>
+    </record>
+
+    <record id="view_line_list" model="ir.ui.view">
+        <field name="name">athera.payslip.line.list</field>
+        <field name="model">athera.payslip.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date_from" widget="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="code" optional="show"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_line_form" model="ir.ui.view">
+        <field name="name">athera.payslip.line.form</field>
+        <field name="model">athera.payslip.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="slip_id"/>
+                            <field name="employee_id"/>
+                            <field name="component_id"/>
+                        </group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="quantity"/>
+                            <field name="rate"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_line_search" model="ir.ui.view">
+        <field name="name">athera.payslip.line.search</field>
+        <field name="model">athera.payslip.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="component_id"/>
+                <field name="department_id"/>
+                <filter name="posted" string="Confirmed" domain="[('state', 'in', ('confirmed', 'paid'))]"/>
+                <filter name="date_from" string="Period" date="date_from"/>
+                <separator/>
+                <filter name="earning" string="Earnings" domain="[('kind', '=', 'earning')]"/>
+                <filter name="deduction" string="Deductions" domain="[('kind', '=', 'deduction')]"/>
+                <filter name="company" string="Company Contributions" domain="[('kind', '=', 'company')]"/>
+                <group>
+                    <filter name="group_component" string="Component" context="{'group_by': 'component_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_line_pivot" model="ir.ui.view">
+        <field name="name">athera.payslip.line.pivot</field>
+        <field name="model">athera.payslip.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Payroll Register">
+                <field name="component_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_line_graph" model="ir.ui.view">
+        <field name="name">athera.payslip.line.graph</field>
+        <field name="model">athera.payslip.line</field>
+        <field name="arch" type="xml">
+            <graph string="Payroll Register" type="bar" stacked="1">
+                <field name="date_from" interval="month"/>
+                <field name="component_id"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_payroll_register" model="ir.actions.act_window">
+        <field name="name">Payroll Register</field>
+        <field name="res_model">athera.payslip.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_posted': 1}</field>
+    </record>
+
+    <record id="action_cost_department" model="ir.actions.act_window">
+        <field name="name">Cost per Department</field>
+        <field name="res_model">athera.payslip.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('kind', 'in', ('earning', 'company'))]</field>
+        <field name="context">{'search_default_posted': 1, 'pivot_row_groupby': ['department_id'], 'pivot_column_groupby': ['date_from:month'], 'graph_groupbys': ['date_from:month', 'department_id']}</field>
+    </record>
+</odoo>
