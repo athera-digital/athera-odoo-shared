@@ -239,7 +239,8 @@ class SaleOrder(models.Model):
                 order.athera_period_count += 1
             order._athera_finish_invoices(moves)
 
-    def _athera_period_label(self, name, start, end):
+    def _athera_period_label(self, line, start, end):
+        name = line.name or line.product_id.display_name
         return self.env._(
             "%(name)s — %(start)s to %(end)s", name=name, start=start.strftime("%d/%m/%Y"), end=end.strftime("%d/%m/%Y")
         )
@@ -274,7 +275,7 @@ class SaleOrder(models.Model):
             Command.create(
                 line._prepare_invoice_line(
                     quantity=line.product_uom_qty,
-                    name=self._athera_period_label(line.name, start, end),
+                    name=self._athera_period_label(line, start, end),
                     **period,
                     **self._athera_deferred_values(start, end),
                 )
@@ -528,7 +529,7 @@ class SaleOrder(models.Model):
                     price_unit=line.price_unit * ratio,
                     name=self.env._(
                         "%(label)s (prorated %(days)s of %(total)s days)",
-                        label=self._athera_period_label(line.name, day, end),
+                        label=self._athera_period_label(line, day, end),
                         days=(end - day).days + 1,
                         total=(end - start).days + 1,
                     ),

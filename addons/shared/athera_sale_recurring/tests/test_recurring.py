@@ -100,6 +100,7 @@ class TestRecurring(RecurringCase):
         self.assertEqual(invoice.invoice_date, date(2026, 3, 10))
         recurring = invoice.invoice_line_ids.filtered("athera_period_start")
         self.assertEqual(recurring.athera_period_end, date(2026, 4, 9))
+        self.assertTrue(recurring.name.startswith("Maintenance"), recurring.name)
         self.assertIn("10/03/2026", recurring.name)
         self.assertIn("09/04/2026", recurring.name)
         self.assertIn(
