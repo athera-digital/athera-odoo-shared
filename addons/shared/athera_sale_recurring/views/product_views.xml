@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.athera.recurring</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="invoice_policy" position="after">
+                <field name="athera_recurring" invisible="not sale_ok or type == 'combo'"
+                       groups="athera_sale_recurring.group_user"/>
+            </field>
+            <notebook position="inside">
+                <page string="Recurring Prices" name="athera_recurring_prices" invisible="not athera_recurring"
+                      groups="athera_sale_recurring.group_user">
+                    <field name="athera_recurring_price_ids">
+                        <list editable="bottom">
+                            <field name="plan_id"/>
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="price"/>
+                        </list>
+                    </field>
+                    <div class="text-muted">Price for one period of the plan, before taxes. Plans without a line use
+                        the sales price for each period.</div>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.athera.recurring</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="filter_to_sell" position="after">
+                <filter name="athera_recurring" string="Recurring" domain="[('athera_recurring', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_recurring_products" model="ir.actions.act_window">
+        <field name="name">Recurring Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_athera_recurring': 1, 'default_athera_recurring': True, 'default_type': 'service', 'default_sale_ok': True}</field>
+    </record>
+</odoo>

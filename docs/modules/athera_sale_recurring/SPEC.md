@@ -15,7 +15,7 @@ yearly), with no plan, no customer contract, no renewal and no MRR. Defaults mar
 | `account.move` (`invoice_date`, `invoice_date_due`, payment terms, `action_post`, `action_send_and_print` / `account.move.send`), payments, `payment_state` | Period invoices, draft or posted per plan; unpaid status for the auto-close rule |
 | `account.move.auto_post` (monthly / quarterly / yearly copy of one invoice) | Not used: it copies one invoice without a contract; left as is for one-off repeats |
 | `mail` (chatter, activities, templates), `portal` (`/my/orders`) | Log of every period, renewal and close; customer sees the subscription in the portal |
-| `athera_account_deferred` (Athera, optional) | Invoice lines get the period start / end dates when it is installed (soft check, no dependency) |
+| `athera_account_deferred` (Athera, optional) | Invoice lines get the period start / end dates when it is installed and its accounts are set (soft check, no dependency) |
 
 New models and reason: `athera.recurring.plan` (period + rules; CE has nothing alike), `athera.recurring.price` (price per
 product per plan), `athera.recurring.close.reason`, `athera.recurring.log` (one row per MRR change: start, upsell, downsell,
@@ -62,8 +62,9 @@ A plan price replaces the pricelist price; line discounts still apply.
   old subscription closes on its end date with reason *Diperpanjang* and the new one starts the next day; without a
   confirmed renewal it closes on its end date with reason *Kontrak berakhir*.
 - Upsell / downsell: button *Ubah langganan* → quotation linked to the subscription with its recurring lines; on confirm the
-  lines are added / changed on the subscription; the price difference for the rest of the current period is prorated by
-  days on a one-off invoice (prepaid only) *(default)*; MRR change logged.
+  lines are added / changed on the subscription; added quantities are prorated by days for the rest of the current period
+  on a one-off invoice (prepaid only) *(default)*; removed quantities count from the next period (no credit note); MRR
+  change logged.
 - Reminder before each period invoice *(default: off)*; overdue follow-up stays with `athera_account_followup` when
   installed.
 
@@ -92,7 +93,7 @@ payment-token auto charge.
   *Ubah langganan*, *Buat tagihan periode ini*.
 - Plans, prices, close reasons: list + form + search.
 - Menus: *Langganan → Langganan* (all / quotations), *Pelanggan*, *Laporan* (Analisis, MRR, Churn & retensi),
-  *Konfigurasi* (Paket berulang, Produk berulang, Alasan berhenti, settings block).
+  *Konfigurasi* (Paket berulang, Produk berulang, Alasan berhenti). No settings block: every option lives on the plan.
 
 ## 6. Dashboard
 App home = subscription kanban with header figures. `overview_figures()` per company for Insight: active subscriptions,

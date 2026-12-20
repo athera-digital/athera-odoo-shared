@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <field name="athera_is_subscription" invisible="1"/>
+                <field name="athera_state" invisible="1"/>
+                <button name="action_athera_invoice_now" type="object" string="Invoice This Period"
+                        invisible="athera_state != 'in_progress'" groups="athera_sale_recurring.group_user"/>
+                <button name="action_athera_change" type="object" string="Change Subscription"
+                        invisible="athera_state != 'in_progress'" groups="athera_sale_recurring.group_user"/>
+                <button name="action_athera_renew" type="object" string="Renew"
+                        invisible="athera_state not in ('in_progress', 'paused') or not athera_end_date"
+                        groups="athera_sale_recurring.group_user"/>
+                <button name="action_athera_pause" type="object" string="Pause"
+                        invisible="athera_state != 'in_progress'" groups="athera_sale_recurring.group_user"/>
+                <button name="action_athera_resume" type="object" string="Resume" class="btn-primary"
+                        invisible="athera_state != 'paused'" groups="athera_sale_recurring.group_user"/>
+                <button name="action_athera_close_wizard" type="object" string="Close"
+                        invisible="athera_state not in ('in_progress', 'paused') or athera_close_date"
+                        groups="athera_sale_recurring.group_user"/>
+            </header>
+            <div name="button_box" position="inside">
+                <button name="action_athera_view_changes" type="object" class="oe_stat_button" icon="fa-exchange"
+                        invisible="athera_change_count == 0">
+                    <field name="athera_change_count" widget="statinfo" string="Changes"/>
+                </button>
+            </div>
+            <sheet position="before">
+                <div class="alert alert-warning mb-0 text-center" role="alert"
+                     invisible="athera_state != 'paused'">This subscription is paused: no period invoices.</div>
+                <div class="alert alert-danger mb-0 text-center" role="alert"
+                     invisible="athera_state != 'closed'">
+                    Closed on <field name="athera_close_date" readonly="1"/>: <field name="athera_close_reason_id" readonly="1"/>
+                </div>
+            </sheet>
+            <field name="payment_term_id" position="after">
+                <field name="athera_plan_id" readonly="state in ['cancel', 'sale']"
+                       options="{'no_create': True}" groups="athera_sale_recurring.group_user"/>
+            </field>
+            <page name="order_lines" position="after">
+                <page string="Subscription" name="athera_subscription" invisible="not athera_plan_id"
+                      groups="athera_sale_recurring.group_user">
+                    <group>
+                        <group string="Period">
+                            <field name="athera_start_date" readonly="state == 'sale'"/>
+                            <field name="athera_end_date"/>
+                            <field name="athera_next_invoice_date" invisible="athera_state not in ('in_progress', 'paused')"/>
+                            <field name="athera_anchor_date" groups="base.group_no_one"/>
+                            <field name="athera_period_count" groups="base.group_no_one"/>
+                            <field name="athera_change_type" invisible="not athera_change_type"/>
+                            <field name="athera_origin_id" invisible="not athera_origin_id"/>
+                            <field name="athera_renewed" invisible="not athera_renewed"/>
+                        </group>
+                        <group string="Value">
+                            <field name="athera_company_currency_id" invisible="1"/>
+                            <field name="athera_mrr"/>
+                            <field name="athera_arr"/>
+                            <field name="athera_close_date" invisible="not athera_close_date"/>
+                            <field name="athera_close_reason_id" invisible="not athera_close_reason_id"/>
+                            <field name="athera_close_note" invisible="not athera_close_note"/>
+                        </group>
+                    </group>
+                    <field name="athera_log_ids" readonly="1">
+                        <list>
+                            <field name="date"/>
+                            <field name="event" widget="badge" decoration-success="event in ('new', 'expansion')"
+                                   decoration-danger="event in ('churn', 'contraction')"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="mrr_change" sum="Total"/>
+                            <field name="mrr_after"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_subscription_list" model="ir.ui.view">
+        <field name="name">sale.order.list.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Subscriptions" decoration-muted="athera_state == 'closed'"
+                  decoration-warning="athera_state == 'paused'" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="athera_plan_id"/>
+                <field name="athera_start_date"/>
+                <field name="athera_next_invoice_date"/>
+                <field name="athera_end_date" optional="show"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="athera_company_currency_id" column_invisible="1"/>
+                <field name="athera_mrr" sum="Total MRR"/>
+                <field name="athera_state" widget="badge" decoration-success="athera_state == 'in_progress'"
+                       decoration-warning="athera_state == 'paused'" decoration-info="athera_state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_subscription_kanban" model="ir.ui.view">
+        <field name="name">sale.order.kanban.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="athera_state" group_create="0" group_delete="0" group_edit="0"
+                    records_draggable="0" sample="1">
+                <field name="athera_company_currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <field name="athera_mrr" class="ms-auto fw-bold"/>
+                        </div>
+                        <div class="text-muted"><field name="name"/> · <field name="athera_plan_id"/></div>
+                        <div>Next invoice: <field name="athera_next_invoice_date"/></div>
+                        <footer>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_subscription_pivot" model="ir.ui.view">
+        <field name="name">sale.order.pivot.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Subscriptions Analysis" sample="1">
+                <field name="athera_plan_id" type="row"/>
+                <field name="athera_state" type="col"/>
+                <field name="athera_mrr" type="measure"/>
+                <field name="athera_arr" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_subscription_graph" model="ir.ui.view">
+        <field name="name">sale.order.graph.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Subscriptions Analysis" type="bar" sample="1">
+                <field name="athera_start_date" interval="month"/>
+                <field name="athera_mrr" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_subscription_search" model="ir.ui.view">
+        <field name="name">sale.order.search.athera.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Subscriptions">
+                <field name="name"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="athera_plan_id"/>
+                <field name="user_id"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                <filter name="my" string="My Subscriptions" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="quotations" string="Quotations" domain="[('athera_state', '=', 'draft')]"/>
+                <filter name="in_progress" string="In Progress" domain="[('athera_state', '=', 'in_progress')]"/>
+                <filter name="paused" string="Paused" domain="[('athera_state', '=', 'paused')]"/>
+                <filter name="closed" string="Closed" domain="[('athera_state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="renewal_soon" string="Renews in 30 Days" domain="[('athera_renewal_soon', '=', True)]"/>
+                <filter name="unpaid" string="Unpaid Invoices" domain="[('athera_has_unpaid', '=', True)]"/>
+                <separator/>
+                <filter name="start_date" string="Start Date" date="athera_start_date"/>
+                <group>
+                    <filter name="group_plan" string="Plan" context="{'group_by': 'athera_plan_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'athera_state'}"/>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_start" string="Start Month" context="{'group_by': 'athera_start_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_subscriptions" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,activity</field>
+        <field name="domain">[('athera_is_subscription', '=', True)]</field>
+        <field name="context">{'default_athera_plan_id': ref('athera_sale_recurring.plan_monthly'), 'search_default_in_progress': 1, 'search_default_paused': 1}</field>
+        <field name="search_view_id" ref="view_subscription_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('view_subscription_kanban')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_subscription_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_subscription_pivot')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_subscription_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a subscription</p>
+            <p>A quotation with a recurring plan becomes a subscription when it is confirmed.</p>
+        </field>
+    </record>
+
+    <record id="action_subscription_quotations" model="ir.actions.act_window">
+        <field name="name">Quotations</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('athera_is_subscription', '=', True), ('athera_state', '=', 'draft')]</field>
+        <field name="context">{'default_athera_plan_id': ref('athera_sale_recurring.plan_monthly')}</field>
+        <field name="search_view_id" ref="view_subscription_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_subscription_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+    </record>
+
+    <record id="action_subscription_analysis" model="ir.actions.act_window">
+        <field name="name">Subscriptions Analysis</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('athera_is_subscription', '=', True), ('state', '=', 'sale')]</field>
+        <field name="context">{'search_default_in_progress': 1, 'search_default_paused': 1}</field>
+        <field name="search_view_id" ref="view_subscription_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_subscription_pivot')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_subscription_graph')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_subscription_list')})]"/>
+    </record>
+</odoo>

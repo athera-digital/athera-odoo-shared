@@ -1,0 +1,1342 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_sale_recurring
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 00:47+0000\n"
+"PO-Revision-Date: 2026-12-20 00:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "%(label)s (prorated %(days)s of %(total)s days)"
+msgstr "%(label)s (prorata %(days)s dari %(total)s hari)"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "%(name)s — %(start)s to %(end)s"
+msgstr "%(name)s — %(start)s s.d. %(end)s"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid ""
+"%(order)s has a minimum term until %(end)s. Only a Subscriptions manager can"
+" close it earlier."
+msgstr "%(order)s memiliki masa kontrak minimum sampai %(end)s. Hanya manajer Langganan yang dapat menghentikannya lebih awal."
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "%s is not a running subscription."
+msgstr "%s bukan langganan yang sedang berjalan."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_plan__min_periods
+msgid "0 = open-ended: no end date, no renewal."
+msgstr "0 = tanpa batas: tanpa tanggal akhir, tanpa perpanjangan."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.res_partner_view_buttons
+msgid "<span class=\"o_stat_text\">Subscriptions</span>"
+msgstr "<span class=\"o_stat_text\">Langganan</span>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>Closes on:</strong>"
+msgstr "<strong>Berhenti pada:</strong>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>End:</strong>"
+msgstr "<strong>Berakhir:</strong>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>Next invoice:</strong>"
+msgstr "<strong>Tagihan berikutnya:</strong>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>Plan:</strong>"
+msgstr "<strong>Paket:</strong>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>Start:</strong>"
+msgstr "<strong>Mulai:</strong>"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Status:</strong>"
+
+#. module: athera_sale_recurring
+#: model:ir.model.constraint,message:athera_sale_recurring.constraint_athera_recurring_price_plan_unique
+msgid "A product has one price per plan."
+msgstr "Satu produk hanya punya satu harga per paket."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.actions.act_window,help:athera_sale_recurring.action_subscriptions
+msgid ""
+"A quotation with a recurring plan becomes a subscription when it is "
+"confirmed."
+msgstr "Penawaran dengan paket berulang menjadi langganan saat dikonfirmasi."
+
+#. module: athera_sale_recurring
+#: model:ir.module.module,description:base.module_athera_sale_recurring
+msgid ""
+"A separate Subscriptions app: recurring plans (weeks, months or years; "
+"prepaid or postpaid; draft, posted or posted and e-mailed invoices; minimum "
+"term; automatic or manual renewal; auto-close when unpaid), recurring prices"
+" per plan on products, subscriptions as confirmed sales orders with period "
+"invoices made by a daily job, pause and resume, closing with reasons (also "
+"by the customer in the portal), upsell and downsell with prorated invoices, "
+"and MRR, churn and retention reports."
+msgstr "Aplikasi Langganan tersendiri: paket berulang (mingguan, bulanan atau tahunan; di muka atau di akhir periode; tagihan draft, diposting, atau diposting dan dikirim lewat e-mail; masa kontrak minimum; perpanjangan otomatis atau manual; berhenti otomatis bila tidak dibayar), harga berulang per paket pada produk, langganan sebagai sales order terkonfirmasi dengan tagihan per periode yang dibuat oleh tugas harian, jeda dan lanjutkan, penghentian dengan alasan (juga oleh pelanggan di portal), penambahan dan pengurangan langganan dengan tagihan prorata, serta laporan MRR, churn dan retensi."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__arr
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_arr
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "ARR"
+msgstr "ARR"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__active
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__active_count
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__active_count
+msgid "Active Subscriptions"
+msgstr "Langganan Aktif"
+
+#. module: athera_sale_recurring
+#: model:res.groups,comment:athera_sale_recurring.group_manager
+msgid ""
+"Also see every subscription, close inside the minimum term, configure plans,"
+" prices and close reasons."
+msgstr "Juga melihat semua langganan, menghentikan di dalam masa kontrak minimum, mengatur paket, harga dan alasan berhenti."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_close_reason_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__invoice_timing__postpaid
+msgid "At Period End (postpaid)"
+msgstr "Di Akhir Periode (postpaid)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_change_count
+msgid "Athera Change Count"
+msgstr "Jumlah Perubahan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_partner__athera_mrr_currency_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_users__athera_mrr_currency_id
+msgid "Athera Mrr Currency"
+msgstr "Mata Uang MRR"
+
+#. module: athera_sale_recurring
+#: model:ir.module.module,shortdesc:base.module_athera_sale_recurring
+msgid "Athera Subscriptions"
+msgstr "Athera Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__renewal__auto
+msgid "Automatic"
+msgstr "Otomatis"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_close_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_change_type__change
+msgid "Change"
+msgstr "Perubahan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Change Subscription"
+msgstr "Ubah Langganan"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "Changed by %s."
+msgstr "Diubah oleh %s."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Changes"
+msgstr "Perubahan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_change_order_ids
+msgid "Changes and Renewals"
+msgstr "Perubahan dan Perpanjangan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__churn
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "Churn"
+msgstr "Churn"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_month_graph
+msgid "Churn Rate"
+msgstr "Tingkat Churn"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__churn_rate
+msgid "Churn Rate (%)"
+msgstr "Tingkat Churn (%)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__churn_rate_last_month
+msgid "Churn Rate Last Month (%)"
+msgstr "Tingkat Churn Bulan Lalu (%)"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "Churn last month"
+msgstr "Churn bulan lalu"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_month
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_month
+msgid "Churn per Month"
+msgstr "Churn per Bulan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__churn_mrr
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "Churned MRR"
+msgstr "MRR Berhenti"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__churn_mrr_month
+msgid "Churned MRR This Month"
+msgstr "MRR Berhenti Bulan Ini"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Close"
+msgstr "Hentikan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__auto_close_days
+msgid "Close After Unpaid (days)"
+msgstr "Hentikan Bila Belum Dibayar (hari)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__close_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_close_date
+msgid "Close Date"
+msgstr "Tanggal Berhenti"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_close_note
+msgid "Close Note"
+msgstr "Catatan Berhenti"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_close_reason_id
+msgid "Close Reason"
+msgstr "Alasan Berhenti"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_close_reason
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_close_reasons
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_close_reason_list
+msgid "Close Reasons"
+msgstr "Alasan Berhenti"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_close_wizard
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_close_wizard_form
+msgid "Close Subscription"
+msgstr "Hentikan Langganan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid ""
+"Close at the end of the period\n"
+"                        ("
+msgstr "Hentikan di akhir periode\n                        ("
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_plan__auto_close_days
+msgid "Close when an invoice is overdue this many days. 0 = never."
+msgstr "Hentikan bila sebuah tagihan lewat jatuh tempo selama sekian hari. 0 = tidak pernah."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_state__closed
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Closed"
+msgstr "Berhenti"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Closed on"
+msgstr "Berhenti pada"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "Closes on %(date)s: %(reason)s"
+msgstr "Berhenti pada %(date)s: %(reason)s"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__closing_mrr
+msgid "Closing MRR"
+msgstr "MRR Akhir"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__company_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__company_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__company_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__company_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__company_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_company_currency_id
+msgid "Company Currency"
+msgstr "Mata Uang Perusahaan"
+
+#. module: athera_sale_recurring
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_ended
+msgid "Contract Ended"
+msgstr "Kontrak Berakhir"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__contraction
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "Contraction"
+msgstr "Pengurangan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__contraction_mrr
+msgid "Contraction MRR"
+msgstr "MRR Pengurangan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.actions.act_window,help:athera_sale_recurring.action_subscriptions
+msgid "Create a subscription"
+msgstr "Buat langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__create_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__create_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__create_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__create_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__create_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__create_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__create_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__create_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__create_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__currency_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__currency_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__currency_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__portal_visible
+msgid "Customer Can Pick"
+msgstr "Bisa Dipilih Pelanggan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__portal_closable
+msgid "Customer May Close in Portal"
+msgstr "Pelanggan Boleh Menghentikan di Portal"
+
+#. module: athera_sale_recurring
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_customers
+msgid "Customers"
+msgstr "Pelanggan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__date
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_template__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_partner__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__invoice_mode__draft
+msgid "Draft"
+msgstr "Draft"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_end_date
+msgid "End Date"
+msgstr "Tanggal Akhir"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_close_wizard__when__period_end
+msgid "End of the Current Period"
+msgstr "Akhir Periode Berjalan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__event
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "Event"
+msgstr "Kejadian"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__interval
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Every"
+msgstr "Setiap"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__expansion
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "Expansion"
+msgstr "Penambahan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__expansion_mrr
+msgid "Expansion MRR"
+msgstr "MRR Penambahan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_has_unpaid
+msgid "Has Unpaid Invoices"
+msgstr "Ada Tagihan Belum Dibayar"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move_line__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_template__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_partner__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__invoice_timing__prepaid
+msgid "In Advance (prepaid)"
+msgstr "Di Muka (prepaid)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_state__in_progress
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "In Progress"
+msgstr "Berjalan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__invoice_mail_template_id
+msgid "Invoice E-mail"
+msgstr "E-mail Tagihan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__invoice_mode
+msgid "Invoice Mode"
+msgstr "Mode Tagihan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Invoice This Period"
+msgstr "Buat Tagihan Periode Ini"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__invoice_timing
+msgid "Invoice Timing"
+msgstr "Waktu Tagihan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_product_product__athera_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_product_template__athera_recurring
+msgid "Invoiced once per period on subscriptions instead of once."
+msgstr "Ditagih sekali per periode pada langganan, bukan hanya sekali."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_sale_order_line__athera_is_recurring
+msgid "Invoiced once per period."
+msgstr "Ditagih sekali per periode."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_is_subscription
+msgid "Is Subscription"
+msgstr "Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_account_move
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_account_move_line
+msgid "Journal Item"
+msgstr "Item Jurnal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__write_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__write_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__write_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__write_uid
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__write_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__write_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__write_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__write_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__write_date
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_plan__company_id
+msgid "Leave empty to use the plan in every company."
+msgstr "Kosongkan agar paket dapat dipakai di semua perusahaan."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_plan__invoice_mail_template_id
+msgid "Leave empty to use the standard invoice e-mail."
+msgstr "Kosongkan untuk memakai e-mail tagihan standar."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__mrr
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_mrr
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_graph
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "MRR"
+msgstr "MRR"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__mrr_after
+msgid "MRR After"
+msgstr "MRR Setelah"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_log
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_mrr
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_pivot
+msgid "MRR Breakdown"
+msgstr "Rincian MRR"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__mrr_change
+msgid "MRR Change"
+msgstr "Perubahan MRR"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_log_ids
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_list
+msgid "MRR Log"
+msgstr "Log MRR"
+
+#. module: athera_sale_recurring
+#: model:res.groups,name:athera_sale_recurring.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__renewal__manual
+msgid "Manual (renewal quotation)"
+msgstr "Manual (penawaran perpanjangan)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__min_periods
+msgid "Minimum Term (periods)"
+msgstr "Masa Kontrak Minimum (periode)"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__month
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_month_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.plan,name:athera_sale_recurring.plan_monthly
+msgid "Monthly"
+msgstr "Bulanan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_month
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_month_list
+msgid "Monthly MRR"
+msgstr "MRR Bulanan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__unit__month
+msgid "Months"
+msgstr "Bulan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__month_number
+msgid "Months Since Start"
+msgstr "Bulan Sejak Mulai"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_competitor
+msgid "Moved to a Competitor"
+msgstr "Pindah ke Pesaing"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "My Subscriptions"
+msgstr "Langganan Saya"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__name
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__net_mrr
+msgid "Net MRR Change"
+msgstr "Perubahan MRR Bersih"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__new
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+msgid "New"
+msgstr "Baru"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__new_mrr
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "New MRR"
+msgstr "MRR Baru"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__new_mrr_month
+msgid "New MRR This Month"
+msgstr "MRR Baru Bulan Ini"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_next_invoice_date
+msgid "Next Invoice"
+msgstr "Tagihan Berikutnya"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_kanban
+msgid "Next invoice:"
+msgstr "Tagihan berikutnya:"
+
+#. module: athera_sale_recurring
+#: model:res.groups.privilege,placeholder:athera_sale_recurring.res_groups_privilege_athera_recurring
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_unused
+msgid "No Longer Used"
+msgstr "Tidak Dipakai Lagi"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_unpaid
+msgid "Not Paid"
+msgstr "Tidak Bayar"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_close_wizard__when__date
+msgid "On a Date"
+msgstr "Pada Tanggal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.constraint,message:athera_sale_recurring.constraint_athera_recurring_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ringkasan per perusahaan."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__opening_mrr
+msgid "Opening MRR"
+msgstr "MRR Awal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__order_id
+msgid "Order"
+msgstr "Order"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_origin_id
+msgid "Original Subscription"
+msgstr "Langganan Asal"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_other
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.server,name:athera_sale_recurring.action_overview_company
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_overview
+msgid "Overview"
+msgstr "Ringkasan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Pause"
+msgstr "Jeda"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__pause
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_state__paused
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Paused"
+msgstr "Dijeda"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_list
+msgid "Period"
+msgstr "Periode"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move_line__athera_period_end
+msgid "Period End"
+msgstr "Akhir Periode"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__period_label
+msgid "Period Label"
+msgstr "Label Periode"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move_line__athera_period_start
+msgid "Period Start"
+msgstr "Awal Periode"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_search
+msgid "Period Unit"
+msgstr "Satuan Periode"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Period and Invoices"
+msgstr "Periode dan Tagihan"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "Period invoices created: %s"
+msgstr "Tagihan periode dibuat: %s"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_anchor_date
+msgid "Periods Counted From"
+msgstr "Periode Dihitung Sejak"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_period_count
+msgid "Periods Invoiced Since Anchor"
+msgstr "Periode Ditagih Sejak Titik Awal"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__plan_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__plan_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__plan_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_cohort_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Plan"
+msgstr "Paket"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__invoice_mode__post
+msgid "Post"
+msgstr "Posting"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__invoice_mode__send
+msgid "Post and Send by E-mail"
+msgstr "Posting dan Kirim lewat E-mail"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_search
+msgid "Postpaid"
+msgstr "Postpaid"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_search
+msgid "Prepaid"
+msgstr "Prepaid"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_plan__invoice_timing
+msgid ""
+"Prepaid: each period is invoiced on its first day. Postpaid: on its last "
+"day."
+msgstr "Prepaid: tiap periode ditagih pada hari pertamanya. Postpaid: pada hari terakhirnya."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__price
+msgid "Price"
+msgstr "Harga"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_price__price
+msgid "Price for one period of the plan, before taxes."
+msgstr "Harga untuk satu periode paket, sebelum pajak."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.product_template_form_view
+msgid ""
+"Price for one period of the plan, before taxes. Plans without a line use\n"
+"                        the sales price for each period."
+msgstr "Harga untuk satu periode paket, sebelum pajak. Paket tanpa baris memakai\n                        harga jual untuk tiap periode."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__price_ids
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Prices"
+msgstr "Harga"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_product_template
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_price__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__product_count
+msgid "Product Count"
+msgstr "Jumlah Produk"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Products"
+msgstr "Produk"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_state__draft
+msgid "Quotation"
+msgstr "Penawaran"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__sale_order_template_id
+msgid "Quotation Template"
+msgstr "Template Penawaran"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_subscription_quotations
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_quotations
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Quotations"
+msgstr "Penawaran"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__reason_id
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+msgid "Reason…"
+msgstr "Alasan…"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order_line__athera_is_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.product_template_search_view
+msgid "Recurring"
+msgstr "Berulang"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_plan
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_plan_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Recurring Plan"
+msgstr "Paket Berulang"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_plan
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_plans
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_list
+msgid "Recurring Plans"
+msgstr "Paket Berulang"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_price
+msgid "Recurring Price"
+msgstr "Harga Berulang"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_product__athera_recurring_price_ids
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_template__athera_recurring_price_ids
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.product_template_form_view
+msgid "Recurring Prices"
+msgstr "Harga Berulang"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_product__athera_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_product_template__athera_recurring
+msgid "Recurring Product"
+msgstr "Produk Berulang"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/plan.py:0
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_recurring_products
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_products
+msgid "Recurring Products"
+msgstr "Produk Berulang"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "Recurring Revenue"
+msgstr "Pendapatan Berulang"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/product.py:0
+msgid "Recurring goods must be invoiced on ordered quantities (%s)."
+msgstr "Barang berulang harus ditagih berdasarkan jumlah yang dipesan (%s)."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_sale_order__athera_mrr
+msgid "Recurring lines, untaxed, converted to one month in company currency."
+msgstr "Baris berulang, sebelum pajak, dikonversi ke satu bulan dalam mata uang perusahaan."
+
+#. module: athera_sale_recurring
+#: model:ir.module.module,summary:base.module_athera_sale_recurring
+msgid ""
+"Recurring sales on the sales order: plans, period invoices, renewals, "
+"upsells, MRR and churn"
+msgstr "Penjualan berulang di sales order: paket, tagihan per periode, perpanjangan, penambahan, MRR dan churn"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Renew"
+msgstr "Perpanjang"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__renewal
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__renewal
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__sale_order__athera_change_type__renewal
+msgid "Renewal"
+msgstr "Perpanjangan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_month__renewal_mrr
+msgid "Renewal Change"
+msgstr "Perubahan Perpanjangan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_renewed
+msgid "Renewal Confirmed"
+msgstr "Perpanjangan Dikonfirmasi"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__renewal_notice_days
+msgid "Renewal Quotation (days before end)"
+msgstr "Penawaran Perpanjangan (hari sebelum berakhir)"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "Renewal quotation %s created."
+msgstr "Penawaran perpanjangan %s dibuat."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__renewal_count
+msgid "Renewals in 30 Days"
+msgstr "Perpanjangan dalam 30 Hari"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_renewed
+msgid "Renewed"
+msgstr "Diperpanjang"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/sale_order.py:0
+msgid "Renewed by %s."
+msgstr "Diperpanjang oleh %s."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_renewal_soon
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Renews in 30 Days"
+msgstr "Diperpanjang dalam 30 Hari"
+
+#. module: athera_sale_recurring
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Resume"
+msgstr "Lanjutkan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_log__event__resume
+msgid "Resumed"
+msgstr "Dilanjutkan"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_cohort
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_cohort
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_cohort_pivot
+msgid "Retention"
+msgstr "Retensi"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_sale_order
+msgid "Sales Order"
+msgstr "Sales Order"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Sales Order"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__user_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Salesperson"
+msgstr "Tenaga Penjual"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_reason__sequence
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/wizard/close_wizard.py:0
+msgid "Set the close date."
+msgstr "Isi tanggal berhenti."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,help:athera_sale_recurring.field_athera_recurring_close_reason__portal_visible
+msgid "Shown in the portal when a customer closes a subscription."
+msgstr "Ditampilkan di portal saat pelanggan menghentikan langganan."
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_start_date
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__cohort_month
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_cohort_search
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Start Month"
+msgstr "Bulan Mulai"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_bank_statement_line__athera_subscription_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move__athera_subscription_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_account_move_line__athera_subscription_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_cohort__order_id
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_log__order_id
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_move_form
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Subscription"
+msgstr "Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_change_type
+msgid "Subscription Change"
+msgstr "Perubahan Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_close_reason
+msgid "Subscription Close Reason"
+msgstr "Alasan Berhenti Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__subscription_count
+msgid "Subscription Count"
+msgstr "Jumlah Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_partner__athera_subscription_mrr
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_users__athera_subscription_mrr
+msgid "Subscription MRR"
+msgstr "MRR Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_log
+msgid "Subscription MRR Log"
+msgstr "Log MRR Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_cohort
+msgid "Subscription Retention"
+msgstr "Retensi Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_sale_order__athera_state
+msgid "Subscription Status"
+msgstr "Status Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_subscriptions
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__subscription_ids
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_partner__athera_subscription_count
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_res_users__athera_subscription_count
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_root
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_subscriptions
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_subscriptions_top
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_list
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Subscriptions"
+msgstr "Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.act_window,name:athera_sale_recurring.action_subscription_analysis
+#: model:ir.ui.menu,name:athera_sale_recurring.menu_analysis
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_graph
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_pivot
+msgid "Subscriptions Analysis"
+msgstr "Analisis Langganan"
+
+#. module: athera_sale_recurring
+#: model:res.groups.privilege,name:athera_sale_recurring.res_groups_privilege_athera_recurring
+msgid "Subscriptions App"
+msgstr "Aplikasi Langganan"
+
+#. module: athera_sale_recurring
+#: model:ir.model,name:athera_sale_recurring.model_athera_recurring_overview
+msgid "Subscriptions Overview"
+msgstr "Ringkasan Langganan"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/overview.py:0
+msgid "Subscriptions by Company"
+msgstr "Langganan per Perusahaan"
+
+#. module: athera_sale_recurring
+#: model:ir.actions.server,name:athera_sale_recurring.ir_cron_recurring_ir_actions_server
+msgid "Subscriptions: period invoices, renewals and closing"
+msgstr "Langganan: tagihan periode, perpanjangan dan penghentian"
+
+#. module: athera_sale_recurring
+#: model:res.groups,comment:athera_sale_recurring.group_user
+msgid "Subscriptions: work on their own subscriptions."
+msgstr "Langganan: mengelola langganan miliknya sendiri."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "Term and Renewal"
+msgstr "Kontrak dan Perpanjangan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.constraint,message:athera_sale_recurring.constraint_athera_recurring_plan_min_periods_positive
+msgid "The minimum term cannot be negative."
+msgstr "Masa kontrak minimum tidak boleh negatif."
+
+#. module: athera_sale_recurring
+#: model:ir.model.constraint,message:athera_sale_recurring.constraint_athera_recurring_plan_interval_positive
+msgid "The period must be at least 1."
+msgstr "Periode minimal 1."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "This subscription is paused: no period invoices."
+msgstr "Langganan ini dijeda: tidak ada tagihan periode."
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "To Follow Up"
+msgstr "Perlu Ditindaklanjuti"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_close_wizard__when__today
+msgid "Today"
+msgstr "Hari Ini"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.close.reason,name:athera_sale_recurring.close_reason_price
+msgid "Too Expensive"
+msgstr "Terlalu Mahal"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_log_list
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_month_list
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_list
+msgid "Total MRR"
+msgstr "Total MRR"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_plan__unit
+msgid "Unit"
+msgstr "Satuan"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_subscription_search
+msgid "Unpaid Invoices"
+msgstr "Tagihan Belum Dibayar"
+
+#. module: athera_sale_recurring
+#: model:res.groups,name:athera_sale_recurring.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_order_form
+msgid "Value"
+msgstr "Nilai"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__unit__week
+msgid "Weeks"
+msgstr "Minggu"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_close_wizard__when
+msgid "When"
+msgstr "Kapan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields,field_description:athera_sale_recurring.field_athera_recurring_overview__unpaid_count
+msgid "With Unpaid Invoices"
+msgstr "Dengan Tagihan Belum Dibayar"
+
+#. module: athera_sale_recurring
+#: model:athera.recurring.plan,name:athera_sale_recurring.plan_yearly
+msgid "Yearly"
+msgstr "Tahunan"
+
+#. module: athera_sale_recurring
+#: model:ir.model.fields.selection,name:athera_sale_recurring.selection__athera_recurring_plan__unit__year
+msgid "Years"
+msgstr "Tahun"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "active subscriptions"
+msgstr "langganan aktif"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_plan_form
+msgid "e.g. Monthly"
+msgstr "mis. Bulanan"
+
+#. module: athera_sale_recurring
+#. odoo-python
+#: code:addons/athera_sale_recurring/models/plan.py:0
+msgid "id"
+msgstr "id"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "renewals in 30 days"
+msgstr "perpanjangan dalam 30 hari"
+
+#. module: athera_sale_recurring
+#: model_terms:ir.ui.view,arch_db:athera_sale_recurring.view_overview_kanban
+msgid "with unpaid invoices"
+msgstr "dengan tagihan belum dibayar"
