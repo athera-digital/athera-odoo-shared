@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <field name="athera_has_pickup" invisible="1"/>
+                <field name="athera_has_return" invisible="1"/>
+                <button name="action_athera_pickup" type="object" string="Pick-up" class="btn-primary"
+                        invisible="not athera_is_rental or not athera_has_pickup" groups="athera_rental.group_user"/>
+                <button name="action_athera_return" type="object" string="Return" class="btn-primary"
+                        invisible="not athera_is_rental or not athera_has_return" groups="athera_rental.group_user"/>
+                <button name="action_athera_update_prices" type="object" string="Update Rental Prices"
+                        invisible="not athera_is_rental or state not in ('draft', 'sent')" groups="athera_rental.group_user"/>
+                <button name="action_athera_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp"
+                        invisible="not athera_is_rental or not athera_has_return" groups="athera_rental.group_user"/>
+            </header>
+            <div name="button_box" position="inside">
+                <button name="action_athera_view_pickings" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="athera_picking_count == 0" groups="athera_rental.group_user">
+                    <field name="athera_picking_count" widget="statinfo" string="Rental Transfers"/>
+                </button>
+            </div>
+            <sheet position="before">
+                <div class="alert alert-danger mb-0 text-center" role="alert" invisible="athera_rental_status != 'late'">
+                    Late return: due <field name="athera_return_date" readonly="1"/>
+                </div>
+            </sheet>
+            <field name="payment_term_id" position="after">
+                <field name="athera_is_rental" readonly="state != 'draft'" groups="athera_rental.group_user"/>
+                <label for="athera_pickup_date" string="Rental Period" invisible="not athera_is_rental" groups="athera_rental.group_user"/>
+                <div class="o_row" invisible="not athera_is_rental" groups="athera_rental.group_user">
+                    <field name="athera_pickup_date" required="athera_is_rental" readonly="state == 'sale'"/>
+                    <span>to</span>
+                    <field name="athera_return_date" required="athera_is_rental" readonly="state == 'sale' and athera_rental_status == 'returned'"/>
+                </div>
+                <field name="athera_duration_label" invisible="not athera_is_rental"/>
+                <field name="athera_rental_status" widget="badge" invisible="not athera_is_rental"
+                       decoration-info="athera_rental_status == 'booked'" decoration-warning="athera_rental_status == 'picked'"
+                       decoration-danger="athera_rental_status == 'late'" decoration-success="athera_rental_status == 'returned'"/>
+                <field name="athera_deposit_amount" invisible="not athera_is_rental or not athera_deposit_amount"/>
+                <field name="athera_deposit_refund_id" invisible="not athera_deposit_refund_id"/>
+            </field>
+            <xpath expr="//field[@name='order_line']/list/column[@name='sol_qty']" position="after">
+                <field name="athera_is_rental" column_invisible="1"/>
+                <field name="athera_rental_kind" column_invisible="1"/>
+                <field name="athera_qty_picked" string="Out" optional="show"
+                       column_invisible="not parent.athera_is_rental or parent.state != 'sale'"/>
+                <field name="athera_qty_returned" string="Back" optional="show"
+                       column_invisible="not parent.athera_is_rental or parent.state != 'sale'"/>
+                <field name="athera_availability_warning" string="Availability" optional="show"
+                       column_invisible="not parent.athera_is_rental or parent.state == 'sale'"
+                       decoration-danger="athera_availability_warning"/>
+                <field name="athera_lot_ids" widget="many2many_tags" optional="hide"
+                       column_invisible="not parent.athera_is_rental" invisible="not athera_is_rental"/>
+                <field name="athera_price_breakdown" optional="hide" column_invisible="not parent.athera_is_rental"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_rental_list" model="ir.ui.view">
+        <field name="name">sale.order.list.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list string="Rental Orders" decoration-danger="athera_rental_status == 'late'"
+                  decoration-muted="athera_rental_status in ('returned', 'cancel')" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="athera_pickup_date"/>
+                <field name="athera_return_date"/>
+                <field name="athera_duration_label" optional="show"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="athera_deposit_amount" optional="hide" sum="Deposits"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="athera_rental_status" widget="badge" decoration-info="athera_rental_status == 'booked'"
+                       decoration-warning="athera_rental_status == 'picked'" decoration-danger="athera_rental_status == 'late'"
+                       decoration-success="athera_rental_status == 'returned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rental_kanban" model="ir.ui.view">
+        <field name="name">sale.order.kanban.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="athera_rental_status" group_create="0" group_delete="0" group_edit="0"
+                    records_draggable="0" sample="1">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <field name="amount_total" class="ms-auto fw-bold" widget="monetary"/>
+                        </div>
+                        <div class="text-muted"><field name="name"/></div>
+                        <div><field name="athera_pickup_date"/> → <field name="athera_return_date"/></div>
+                        <footer>
+                            <field name="athera_duration_label"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_rental_pivot" model="ir.ui.view">
+        <field name="name">sale.order.pivot.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <pivot string="Rental Analysis" sample="1">
+                <field name="athera_pickup_date" interval="month" type="row"/>
+                <field name="athera_rental_status" type="col"/>
+                <field name="amount_untaxed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_rental_graph" model="ir.ui.view">
+        <field name="name">sale.order.graph.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <graph string="Rental Analysis" type="bar" sample="1">
+                <field name="athera_pickup_date" interval="month"/>
+                <field name="amount_untaxed" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_rental_search" model="ir.ui.view">
+        <field name="name">sale.order.search.athera.rental</field>
+        <field name="model">sale.order</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <search string="Rental Orders">
+                <field name="name"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="user_id"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                <filter name="my" string="My Rentals" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="quotations" string="Quotations" domain="[('athera_rental_status', '=', 'draft')]"/>
+                <filter name="booked" string="Booked" domain="[('athera_rental_status', '=', 'booked')]"/>
+                <filter name="picked" string="Picked Up" domain="[('athera_rental_status', '=', 'picked')]"/>
+                <filter name="late" string="Late" domain="[('athera_rental_status', '=', 'late')]"/>
+                <filter name="returned" string="Returned" domain="[('athera_rental_status', '=', 'returned')]"/>
+                <separator/>
+                <filter name="pickup_today" string="Pick-up Today" domain="[('athera_rental_status', '=', 'booked'), ('athera_pickup_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')), ('athera_pickup_date', '&lt;', datetime.datetime.combine(context_today() + relativedelta(days=1), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="return_today" string="Return Today" domain="[('athera_rental_status', 'in', ('picked', 'late')), ('athera_return_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')), ('athera_return_date', '&lt;', datetime.datetime.combine(context_today() + relativedelta(days=1), datetime.time(0,0,0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <separator/>
+                <filter name="pickup_date" string="Pick-up Date" date="athera_pickup_date"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'athera_rental_status'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_pickup" string="Pick-up Month" context="{'group_by': 'athera_pickup_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rental_orders" model="ir.actions.act_window">
+        <field name="name">Rental Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,activity</field>
+        <field name="domain">[('athera_is_rental', '=', True)]</field>
+        <field name="context">{'default_athera_is_rental': True}</field>
+        <field name="search_view_id" ref="view_rental_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('view_rental_kanban')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_rental_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_rental_pivot')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_rental_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a rental order</p>
+            <p>Set the pick-up and return, add rental products, confirm, then pick up and return the items.</p>
+        </field>
+    </record>
+
+    <record id="action_rental_quotations" model="ir.actions.act_window">
+        <field name="name">Quotations</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('athera_is_rental', '=', True), ('state', 'in', ('draft', 'sent'))]</field>
+        <field name="context">{'default_athera_is_rental': True}</field>
+        <field name="search_view_id" ref="view_rental_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_rental_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+    </record>
+
+    <record id="action_rental_analysis" model="ir.actions.act_window">
+        <field name="name">Rental Analysis</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('athera_is_rental', '=', True), ('state', '=', 'sale')]</field>
+        <field name="search_view_id" ref="view_rental_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_rental_pivot')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_rental_graph')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_rental_list')})]"/>
+    </record>
+</odoo>

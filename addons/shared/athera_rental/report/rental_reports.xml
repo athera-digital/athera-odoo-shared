@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_rental_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <h2 t-if="mode == 'pickup'">Rental Pick-up Receipt <span t-field="o.name"/></h2>
+                <h2 t-else="">Rental Return Receipt <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Customer</strong>
+                        <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name', 'phone'], 'no_marker': True}"/>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Pick-up:</strong> <span t-field="o.athera_pickup_date"/></div>
+                        <div><strong>Return:</strong> <span t-field="o.athera_return_date"/></div>
+                        <div><strong>Duration:</strong> <span t-out="o.athera_duration_label"/></div>
+                        <div t-if="o.athera_deposit_amount"><strong>Deposit:</strong>
+                            <span t-out="o.athera_deposit_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></div>
+                    </div>
+                </div>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th class="text-end">Ordered</th>
+                            <th class="text-end">Picked Up</th>
+                            <th class="text-end" t-if="mode == 'return'">Returned</th>
+                            <th>Serials</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.order_line.filtered('athera_is_rental')" t-as="line">
+                            <td><span t-out="line.product_id.display_name"/></td>
+                            <td class="text-end"><span t-out="line.product_uom_qty" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                            <td class="text-end"><span t-out="line.athera_qty_picked" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                            <td class="text-end" t-if="mode == 'return'"><span t-out="line.athera_qty_returned" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                            <td><span t-out="', '.join((line.athera_returned_lot_ids if mode == 'return' else line.athera_picked_lot_ids).mapped('name'))"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mt-3">Condition of the items checked by both parties at the time of this receipt.</p>
+                <div class="row mt-5">
+                    <div class="col-6 text-center">
+                        <div style="height: 80px;"/>
+                        <div class="border-top">Customer</div>
+                    </div>
+                    <div class="col-6 text-center">
+                        <div style="height: 80px;"/>
+                        <div class="border-top"><span t-field="o.company_id.name"/></div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_rental_pickup">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="athera_rental.report_rental_receipt_document" t-lang="o.partner_id.lang">
+                    <t t-set="mode" t-value="'pickup'"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_rental_return">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="athera_rental.report_rental_receipt_document" t-lang="o.partner_id.lang">
+                    <t t-set="mode" t-value="'return'"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_rental_pickup" model="ir.actions.report">
+        <field name="name">Rental Pick-up Receipt</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_rental.report_rental_pickup</field>
+        <field name="print_report_name">'Pick-up - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('athera_rental.group_user'))]"/>
+    </record>
+
+    <record id="action_report_rental_return" model="ir.actions.report">
+        <field name="name">Rental Return Receipt</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_rental.report_rental_return</field>
+        <field name="print_report_name">'Return - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('athera_rental.group_user'))]"/>
+    </record>
+</odoo>

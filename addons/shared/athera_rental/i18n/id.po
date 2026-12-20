@@ -1,0 +1,1375 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_rental
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 01:33+0000\n"
+"PO-Revision-Date: 2026-12-20 01:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "%(days)s day(s) %(hours)s hour(s)"
+msgstr "%(days)s hari %(hours)s jam"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "%(product)s: at most %(qty)s."
+msgstr "%(product)s: paling banyak %(qty)s."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "%(product)s: only %(free)s unit(s) free from %(start)s to %(end)s."
+msgstr "%(product)s: hanya %(free)s unit tersedia dari %(start)s s.d. %(end)s."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "%s day(s)"
+msgstr "%s hari"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "%s has no usable phone number."
+msgstr "%s tidak punya nomor telepon yang bisa dipakai."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "%s: more damaged than returned."
+msgstr "%s: jumlah rusak melebihi jumlah kembali."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "%s: pick one serial per damaged unit."
+msgstr "%s: pilih satu nomor seri per unit rusak."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "%s: pick one serial per unit."
+msgstr "%s: pilih satu nomor seri per unit."
+
+#. module: athera_rental
+#: model:ir.actions.report,print_report_name:athera_rental.action_report_rental_pickup
+msgid "'Pick-up - %s' % object.name"
+msgstr "'Ambil - %s' % object.name"
+
+#. module: athera_rental
+#: model:ir.actions.report,print_report_name:athera_rental.action_report_rental_return
+msgid "'Return - %s' % object.name"
+msgstr "'Kembali - %s' % object.name"
+
+#. module: athera_rental
+#: model:mail.template,body_html:athera_rental.mail_template_return_reminder
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Customer</t>,</p>\n"
+"    <p>A reminder from <t t-out=\"object.company_id.name or ''\">Company</t>: rental\n"
+"        <strong t-out=\"object.name or ''\">S00001</strong> is due back on\n"
+"        <strong t-out=\"format_datetime(object.athera_return_date, tz=object.company_id.partner_id.tz or 'Asia/Jakarta') or ''\">date</strong>.</p>\n"
+"    <p>Thank you.</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"    <p>Halo <t t-out=\"object.partner_id.name or ''\">Pelanggan</t>,</p>\n"
+"    <p>Pengingat dari <t t-out=\"object.company_id.name or ''\">Perusahaan</t>: sewa\n"
+"        <strong t-out=\"object.name or ''\">S00001</strong> harus dikembalikan pada\n"
+"        <strong t-out=\"format_datetime(object.athera_return_date, tz=object.company_id.partner_id.tz or 'Asia/Jakarta') or ''\">tanggal</strong>.</p>\n"
+"    <p>Terima kasih.</p>\n"
+"</div>\n"
+"            "
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_partner_view_buttons
+msgid "<span class=\"o_stat_text\">Rentals</span>"
+msgstr "<span class=\"o_stat_text\">Sewa</span>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "<span>to</span>"
+msgstr "<span>s.d.</span>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "<strong>Customer</strong>"
+msgstr "<strong>Pelanggan</strong>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "<strong>Deposit:</strong>"
+msgstr "<strong>Deposit:</strong>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.sale_order_portal_content
+msgid "<strong>Duration:</strong>"
+msgstr "<strong>Durasi:</strong>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.sale_order_portal_content
+msgid "<strong>Pick-up:</strong>"
+msgstr "<strong>Ambil:</strong>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.sale_order_portal_content
+msgid "<strong>Return:</strong>"
+msgstr "<strong>Kembali:</strong>"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.sale_order_portal_content
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Status:</strong>"
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_sale_order_line__athera_is_rental
+msgid "A rented product on a rental order."
+msgstr "Produk yang disewakan pada pesanan sewa."
+
+#. module: athera_rental
+#: model:ir.module.module,description:base.module_athera_rental
+msgid ""
+"A separate Rental app on the sales order: rental products with prices per "
+"hour, day, week or month (cheapest combination), preparation time, "
+"availability per product and serial number, pick-up and return wizards with "
+"internal stock moves (items stay company assets), security deposit on a "
+"liability account refunded by credit note, automatic late fees, damage fees "
+"and a damaged location, receipts, a schedule calendar, late reminders and "
+"reports."
+msgstr "Aplikasi Sewa tersendiri di atas sales order: produk sewa dengan harga per jam, hari, minggu atau bulan (kombinasi termurah), waktu persiapan, ketersediaan per produk dan nomor seri, wizard pengambilan dan pengembalian dengan perpindahan stok internal (barang tetap aset perusahaan), deposit jaminan di akun kewajiban yang dikembalikan lewat nota kredit, denda keterlambatan otomatis, biaya kerusakan dan lokasi barang rusak, tanda terima, kalender jadwal, pengingat keterlambatan dan laporan."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__active_count
+msgid "Active Rentals"
+msgstr "Sewa Aktif"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_rental_overbooking
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__athera_rental_overbooking
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "Allow Overbooking"
+msgstr "Izinkan Overbooking"
+
+#. module: athera_rental
+#: model:res.groups,comment:athera_rental.group_manager
+msgid ""
+"Also every rental order, rental products and prices, settings, reports, "
+"waive late fees, overbooking."
+msgstr "Juga semua pesanan sewa, produk dan harga sewa, pengaturan, laporan, membebaskan denda, overbooking."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_availability_warning
+msgid "Athera Availability Warning"
+msgstr "Peringatan Ketersediaan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_has_pickup
+msgid "Athera Has Pickup"
+msgstr "Ada Pengambilan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_has_return
+msgid "Athera Has Return"
+msgstr "Ada Pengembalian"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_picking_count
+msgid "Athera Picking Count"
+msgstr "Jumlah Transfer"
+
+#. module: athera_rental
+#: model:ir.module.module,shortdesc:base.module_athera_rental
+msgid "Athera Rental"
+msgstr "Athera Sewa"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Availability"
+msgstr "Ketersediaan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Back"
+msgstr "Kembali"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_schedule__status__booked
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__booked
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Booked"
+msgstr "Dipesan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_rent_ok
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_rent_ok
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_search_view
+msgid "Can Be Rented"
+msgstr "Dapat Disewakan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__charge_late_fee
+msgid "Charge Late Fee"
+msgstr "Kenakan Denda"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_res_company
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__company_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__company_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__company_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__condition_note
+msgid "Condition Note"
+msgstr "Catatan Kondisi"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid ""
+"Condition of the items checked by both parties at the time of this receipt."
+msgstr "Kondisi barang telah diperiksa kedua pihak pada saat tanda terima ini."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_wizard_form
+msgid "Condition of the items, accessories, remarks..."
+msgstr "Kondisi barang, aksesori, catatan..."
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan"
+
+#. module: athera_rental
+#: model:ir.ui.menu,name:athera_rental.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_rental
+#: model_terms:ir.actions.act_window,help:athera_rental.action_rental_orders
+msgid "Create a rental order"
+msgstr "Buat pesanan sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__create_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__create_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__create_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__create_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__create_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__currency_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__currency_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__currency_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Damage %(product)s: %(note)s"
+msgstr "Kerusakan %(product)s: %(note)s"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__damage_fee
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order_line__athera_rental_kind__damage
+msgid "Damage Fee"
+msgstr "Biaya Kerusakan"
+
+#. module: athera_rental
+#: model:product.template,name:athera_rental.product_damage
+msgid "Damage Fee (rental)"
+msgstr "Biaya Kerusakan (sewa)"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__damage_note
+msgid "Damage Note"
+msgstr "Catatan Kerusakan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/res_company.py:0
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__qty_damaged
+msgid "Damaged"
+msgstr "Rusak"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_damaged_location_id
+msgid "Damaged Location"
+msgstr "Lokasi Barang Rusak"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__damaged_lot_ids
+msgid "Damaged Serials"
+msgstr "Nomor Seri Rusak"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__done_at
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_price__unit__day
+msgid "Days"
+msgstr "Hari"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_deposit_amount
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order_line__athera_rental_kind__deposit
+msgid "Deposit"
+msgstr "Deposit"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_rental_deposit_account_id
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__athera_rental_deposit_account_id
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "Deposit Account"
+msgstr "Akun Deposit"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_deposit_refund_id
+msgid "Deposit Refund"
+msgstr "Pengembalian Deposit"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Deposit refund %s"
+msgstr "Pengembalian deposit %s"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Deposit refunded: %s"
+msgstr "Deposit dikembalikan: %s"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_list
+msgid "Deposits"
+msgstr "Deposit"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__deposit_held
+msgid "Deposits Held"
+msgstr "Deposit Ditahan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "Deposits held"
+msgstr "Deposit ditahan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_res_partner__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:athera_rental.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__duration
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_duration_label
+msgid "Duration"
+msgstr "Durasi"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_rental_reminder
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__athera_rental_reminder
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "E-mail Return Reminder"
+msgstr "Pengingat Pengembalian lewat E-mail"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "E-mail customers about one day before the return."
+msgstr "Kirim e-mail ke pelanggan sekitar satu hari sebelum pengembalian."
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_product_product__athera_late_fee_day
+#: model:ir.model.fields,help:athera_rental.field_product_template__athera_late_fee_day
+msgid "Empty: the price of one day."
+msgstr "Kosong: harga satu hari."
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_product_product__athera_late_fee_hour
+#: model:ir.model.fields,help:athera_rental.field_product_template__athera_late_fee_hour
+msgid "Empty: the price of one hour."
+msgstr "Kosong: harga satu jam."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Enter at least one quantity."
+msgstr "Isi minimal satu jumlah."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__date_stop
+msgid "Free Again"
+msgstr "Tersedia Lagi"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_available_qty
+msgid "Free Units"
+msgstr "Unit Tersedia"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "Grace Time"
+msgstr "Masa Toleransi"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__has_deposit
+msgid "Has Deposit"
+msgstr "Ada Deposit"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid ""
+"Hello %(name)s, a reminder from %(company)s: rental %(order)s is due back on"
+" %(date)s. Thank you."
+msgstr "Halo %(name)s, pengingat dari %(company)s: sewa %(order)s harus dikembalikan pada %(date)s. Terima kasih."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__hours
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_price__unit__hour
+msgid "Hours"
+msgstr "Jam"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid ""
+"Hours after which a started day counts as a whole day, and after which a "
+"return is late."
+msgstr "Jumlah jam setelah hari yang sudah berjalan dihitung satu hari penuh, dan setelah pengembalian dianggap terlambat."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__id
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__id
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__id
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__id
+#: model:ir.model.fields,field_description:athera_rental.field_res_partner__id
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__id
+#: model:ir.model.fields,field_description:athera_rental.field_stock_lot__id
+#: model:ir.model.fields,field_description:athera_rental.field_stock_picking__id
+#: model:ir.model.fields,field_description:athera_rental.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__is_late
+msgid "Is Late"
+msgstr "Terlambat"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "Item"
+msgstr "Barang"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_last_return_date
+msgid "Last Return"
+msgstr "Pengembalian Terakhir"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__write_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__write_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__write_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__write_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__write_date
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__late_count
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_schedule__status__late
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__late
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Late"
+msgstr "Terlambat"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order_line__athera_rental_kind__late
+msgid "Late Fee"
+msgstr "Denda Keterlambatan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_late_fee_day
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_late_fee_day
+msgid "Late Fee per Day"
+msgstr "Denda per Hari"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_late_fee_hour
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_late_fee_hour
+msgid "Late Fee per Hour"
+msgstr "Denda per Jam"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_late
+msgid "Late Return"
+msgstr "Terlambat Kembali"
+
+#. module: athera_rental
+#: model:product.template,name:athera_rental.product_late
+msgid "Late Return Fee (rental)"
+msgstr "Denda Keterlambatan (sewa)"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Late rental return"
+msgstr "Sewa terlambat dikembalikan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Late return %(product)s: %(count)s %(unit)s × %(qty)s unit(s)"
+msgstr "Keterlambatan %(product)s: %(count)s %(unit)s × %(qty)s unit"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_wizard_form
+msgid "Late return: a late fee is added."
+msgstr "Terlambat kembali: denda keterlambatan ditambahkan."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Late return: due"
+msgstr "Terlambat kembali: jatuh tempo"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid ""
+"Liability account for security deposits (required when rental products have "
+"a deposit)."
+msgstr "Akun kewajiban untuk deposit jaminan (wajib bila produk sewa memakai deposit)."
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_res_company__athera_rental_deposit_account_id
+#: model:ir.model.fields,help:athera_rental.field_res_config_settings__athera_rental_deposit_account_id
+msgid "Liability account for security deposits received."
+msgstr "Akun kewajiban untuk deposit jaminan yang diterima."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__line_ids
+msgid "Lines"
+msgstr "Baris"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Nomor Seri"
+
+#. module: athera_rental
+#: model:res.groups,name:athera_rental.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+msgid "Managers may confirm rentals even when not enough units are free."
+msgstr "Manajer boleh mengonfirmasi sewa meski unit yang tersedia tidak cukup."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__mode
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__mode
+msgid "Mode"
+msgstr "Mode"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_price__unit__month
+msgid "Months (30 days)"
+msgstr "Bulan (30 hari)"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "My Rentals"
+msgstr "Sewa Saya"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_rental
+#: model:res.groups.privilege,placeholder:athera_rental.res_groups_privilege_athera_rental
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Not Returned"
+msgstr "Belum Kembali"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Nothing to pick up."
+msgstr "Tidak ada yang perlu diambil."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Nothing to return."
+msgstr "Tidak ada yang perlu dikembalikan."
+
+#. module: athera_rental
+#: model:ir.model.constraint,message:athera_rental.constraint_athera_rental_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ringkasan per perusahaan."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order_line.py:0
+msgid "Only %(free)s unit(s) free for this period."
+msgstr "Hanya %(free)s unit tersedia untuk periode ini."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__order_id
+msgid "Order"
+msgstr "Pesanan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__line_id
+msgid "Order Line"
+msgstr "Baris Pesanan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "Ordered"
+msgstr "Dipesan"
+
+#. module: athera_rental
+#: model:ir.ui.menu,name:athera_rental.menu_orders_top
+msgid "Orders"
+msgstr "Pesanan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Out"
+msgstr "Keluar"
+
+#. module: athera_rental
+#: model:ir.actions.server,name:athera_rental.action_overview_company
+#: model:ir.ui.menu,name:athera_rental.menu_overview
+msgid "Overview"
+msgstr "Ringkasan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__date_start
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_pickup_date
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_wizard__mode__pickup
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Pick-up"
+msgstr "Ambil"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Pick-up Date"
+msgstr "Tanggal Ambil"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Pick-up Month"
+msgstr "Bulan Ambil"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Pick-up Today"
+msgstr "Diambil Hari Ini"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__pickup_today
+msgid "Pick-ups Today"
+msgstr "Pengambilan Hari Ini"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_qty_picked
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_schedule__status__picked
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__picked
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Picked Up"
+msgstr "Diambil"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Picked up: %s"
+msgstr "Diambil: %s"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_preparation_hours
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_preparation_hours
+msgid "Preparation Time (hours)"
+msgstr "Waktu Persiapan (jam)"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__price
+msgid "Price"
+msgstr "Harga"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_price_breakdown
+msgid "Price Breakdown"
+msgstr "Rincian Harga"
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_athera_rental_price__price
+msgid "Price for this duration, per unit, before taxes."
+msgstr "Harga untuk durasi ini, per unit, sebelum pajak."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_form_view
+msgid "Prices"
+msgstr "Harga"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_product_template
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__product_tmpl_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__product_id
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__product_id
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_rental
+#: model:ir.ui.menu,name:athera_rental.menu_products
+msgid "Products"
+msgstr "Produk"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__quantity
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__qty
+msgid "Quantity"
+msgstr "Jumlah"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__draft
+msgid "Quotation"
+msgstr "Penawaran"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_rental_quotations
+#: model:ir.ui.menu,name:athera_rental.menu_quotations
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Quotations"
+msgstr "Penawaran"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard__refund_deposit
+msgid "Refund Deposit"
+msgstr "Kembalikan Deposit"
+
+#. module: athera_rental
+#: model:mail.template,subject:athera_rental.mail_template_return_reminder
+msgid "Reminder: {{ object.name }} is due back soon"
+msgstr "Pengingat: {{ object.name }} segera harus dikembalikan"
+
+#. module: athera_rental
+#: model:ir.module.module,summary:base.module_athera_rental
+msgid ""
+"Rent out equipment: rental periods, prices per hour/day/week/month, "
+"availability, pick-up and return"
+msgstr "Sewakan peralatan: periode sewa, harga per jam/hari/minggu/bulan, ketersediaan, pengambilan dan pengembalian"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_is_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order_line__athera_rental_kind__rental
+#: model:ir.ui.menu,name:athera_rental.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:athera_rental.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:athera_rental.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_form
+msgid "Rental"
+msgstr "Sewa"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_rental_analysis
+#: model:ir.ui.menu,name:athera_rental.menu_analysis
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_graph
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_pivot
+msgid "Rental Analysis"
+msgstr "Analisis Sewa"
+
+#. module: athera_rental
+#: model:res.groups.privilege,name:athera_rental.res_groups_privilege_athera_rental
+msgid "Rental App"
+msgstr "Aplikasi Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_rental_grace_hours
+#: model:ir.model.fields,field_description:athera_rental.field_res_config_settings__athera_rental_grace_hours
+msgid "Rental Grace Time (hours)"
+msgstr "Masa Toleransi Sewa (jam)"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_rental_kind
+msgid "Rental Line"
+msgstr "Baris Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__order_id
+#: model:ir.model.fields,field_description:athera_rental.field_stock_picking__athera_rental_order_id
+msgid "Rental Order"
+msgstr "Pesanan Sewa"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_rental_orders
+#: model:ir.ui.menu,name:athera_rental.menu_orders
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_list
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Rental Orders"
+msgstr "Pesanan Sewa"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_athera_rental_overview
+msgid "Rental Overview"
+msgstr "Ringkasan Sewa"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Rental Period"
+msgstr "Periode Sewa"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/stock.py:0
+msgid "Rental Pick-up"
+msgstr "Pengambilan Sewa"
+
+#. module: athera_rental
+#: model:ir.actions.report,name:athera_rental.action_report_rental_pickup
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "Rental Pick-up Receipt"
+msgstr "Tanda Terima Pengambilan Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_stock_warehouse__athera_rental_out_type_id
+msgid "Rental Pick-up Type"
+msgstr "Tipe Pengambilan Sewa"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_athera_rental_wizard
+msgid "Rental Pick-up or Return"
+msgstr "Pengambilan atau Pengembalian Sewa"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_athera_rental_wizard_line
+msgid "Rental Pick-up or Return Line"
+msgstr "Baris Pengambilan atau Pengembalian Sewa"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_athera_rental_price
+msgid "Rental Price"
+msgstr "Harga Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_rental_price_ids
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_rental_price_ids
+msgid "Rental Prices"
+msgstr "Harga Sewa"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_rental_products
+#: model:ir.ui.menu,name:athera_rental.menu_rental_products
+msgid "Rental Products"
+msgstr "Produk Sewa"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/stock.py:0
+msgid "Rental Return"
+msgstr "Pengembalian Sewa"
+
+#. module: athera_rental
+#: model:ir.actions.report,name:athera_rental.action_report_rental_return
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "Rental Return Receipt"
+msgstr "Tanda Terima Pengembalian Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_stock_warehouse__athera_rental_in_type_id
+msgid "Rental Return Type"
+msgstr "Tipe Pengembalian Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__revenue_month
+msgid "Rental Revenue This Month"
+msgstr "Pendapatan Sewa Bulan Ini"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_athera_rental_schedule
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_calendar
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_list
+msgid "Rental Schedule"
+msgstr "Jadwal Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_rental_status
+msgid "Rental Status"
+msgstr "Status Sewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_picking_ids
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Rental Transfers"
+msgstr "Transfer Sewa"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/overview.py:0
+msgid "Rental by Company"
+msgstr "Sewa per Perusahaan"
+
+#. module: athera_rental
+#: model:ir.actions.server,name:athera_rental.ir_cron_rental_ir_actions_server
+msgid "Rental: late returns and reminders"
+msgstr "Sewa: keterlambatan dan pengingat"
+
+#. module: athera_rental
+#: model:res.groups,comment:athera_rental.group_user
+msgid "Rental: own rental orders, pick-up and return."
+msgstr "Sewa: pesanan sewa sendiri, pengambilan dan pengembalian."
+
+#. module: athera_rental
+#: model:mail.template,name:athera_rental.mail_template_return_reminder
+msgid "Rental: return reminder"
+msgstr "Sewa: pengingat pengembalian"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_rental_order_count
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_rental_order_count
+#: model:ir.model.fields,field_description:athera_rental.field_res_partner__athera_rental_count
+#: model:ir.model.fields,field_description:athera_rental.field_res_users__athera_rental_count
+#: model:ir.model.fields,field_description:athera_rental.field_stock_lot__athera_rental_line_count
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_production_lot_form
+msgid "Rentals"
+msgstr "Sewa"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/res_company.py:0
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_is_rental
+msgid "Rented"
+msgstr "Disewa"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_res_company__athera_rental_location_id
+msgid "Rented Location"
+msgstr "Lokasi Disewa"
+
+#. module: athera_rental
+#: model:ir.ui.menu,name:athera_rental.menu_reporting
+msgid "Reporting"
+msgstr "Laporan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_lot_ids
+msgid "Reserved Serials"
+msgstr "Nomor Seri Dipesan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__date_return
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_return_date
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_wizard__mode__return
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Return"
+msgstr "Kembali"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order__athera_reminder_sent
+msgid "Return Reminder Sent"
+msgstr "Pengingat Terkirim"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Return Today"
+msgstr "Kembali Hari Ini"
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_athera_rental_schedule__date_stop
+msgid "Return plus preparation time."
+msgstr "Waktu kembali ditambah waktu persiapan."
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_qty_returned
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_schedule__status__returned
+#: model:ir.model.fields.selection,name:athera_rental.selection__sale_order__athera_rental_status__returned
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Returned"
+msgstr "Dikembalikan"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Returned: %s"
+msgstr "Kembali: %s"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__return_today
+msgid "Returns Today"
+msgstr "Pengembalian Hari Ini"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "Revenue"
+msgstr "Pendapatan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_form_view
+msgid "Rules"
+msgstr "Aturan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__sale_line_id
+msgid "Sale Line"
+msgstr "Baris Penjualan"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_sale_order
+msgid "Sales Order"
+msgstr "Sales Order"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Sales Order"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__user_id
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+msgid "Salesperson"
+msgstr "Penjual"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_schedule
+#: model:ir.ui.menu,name:athera_rental.menu_schedule
+msgid "Schedule"
+msgstr "Jadwal"
+
+#. module: athera_rental
+#: model:product.template,name:athera_rental.product_deposit
+msgid "Security Deposit (rental)"
+msgstr "Deposit Jaminan (sewa)"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_product_product__athera_deposit
+#: model:ir.model.fields,field_description:athera_rental.field_product_template__athera_deposit
+msgid "Security Deposit per Unit"
+msgstr "Deposit Jaminan per Unit"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Security deposit"
+msgstr "Deposit jaminan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__lot_ids
+#: model_terms:ir.ui.view,arch_db:athera_rental.report_rental_receipt_document
+msgid "Serials"
+msgstr "Nomor Seri"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_returned_lot_ids
+msgid "Serials Back"
+msgstr "Nomor Seri Kembali"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_sale_order_line__athera_picked_lot_ids
+msgid "Serials Out"
+msgstr "Nomor Seri Keluar"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Serials already booked for this period: %s"
+msgstr "Nomor seri sudah dipesan untuk periode ini: %s"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Serials not free to pick up: %s"
+msgstr "Nomor seri tidak tersedia untuk diambil: %s"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/wizard/rental_wizard.py:0
+msgid "Serials not out on this rental: %s"
+msgstr "Nomor seri tidak keluar pada sewa ini: %s"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Set the deposit account in Rental settings before confirming %s."
+msgstr "Atur akun deposit di pengaturan Sewa sebelum mengonfirmasi %s."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "Set the pick-up and return of %s."
+msgstr "Atur waktu ambil dan kembali untuk %s."
+
+#. module: athera_rental
+#: model_terms:ir.actions.act_window,help:athera_rental.action_rental_orders
+msgid ""
+"Set the pick-up and return, add rental products, confirm, then pick up and "
+"return the items."
+msgstr "Atur waktu ambil dan kembali, tambahkan produk sewa, konfirmasi, lalu catat pengambilan dan pengembalian barang."
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_rental_settings
+#: model:ir.ui.menu,name:athera_rental.menu_settings
+msgid "Settings"
+msgstr "Pengaturan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__status
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_search
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_athera_rental_wizard_line__tracking
+msgid ""
+"Technical field holding the tracking method. False on a storable product "
+"means it's tracked by quantity only."
+msgstr "Field teknis berisi metode pelacakan. False pada produk yang disimpan berarti hanya dilacak per jumlah."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.product_template_form_view
+msgid ""
+"The cheapest combination that covers the rental period is\n"
+"                                used. Without lines the sales price counts per day."
+msgstr ""
+"Kombinasi termurah yang mencakup periode sewa\n"
+"                                dipakai. Tanpa baris, harga jual dihitung per hari."
+
+#. module: athera_rental
+#: model:ir.model.constraint,message:athera_rental.constraint_athera_rental_price_duration_positive
+msgid "The duration must be at least 1."
+msgstr "Durasi minimal 1."
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "The return must be after the pick-up (%s)."
+msgstr "Waktu kembali harus setelah waktu ambil (%s)."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__qty_todo
+msgid "To Do"
+msgstr "Perlu Dikerjakan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "Today"
+msgstr "Hari Ini"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_list
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__tracking
+msgid "Tracking Method"
+msgstr "Metode Pelacakan"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_price__unit
+msgid "Unit"
+msgstr "Satuan"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_schedule__rented_hours
+msgid "Unit-Hours"
+msgstr "Unit-Jam"
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_product_product__athera_preparation_hours
+#: model:ir.model.fields,help:athera_rental.field_product_template__athera_preparation_hours
+msgid "Units stay blocked this long after each return (cleaning, checks)."
+msgstr "Unit tetap diblokir selama ini setelah tiap pengembalian (pembersihan, pengecekan)."
+
+#. module: athera_rental
+#: model:ir.model.fields,help:athera_rental.field_athera_rental_schedule__rented_hours
+msgid "Units × rented hours."
+msgstr "Unit × jam disewa."
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "Update Rental Prices"
+msgstr "Perbarui Harga Sewa"
+
+#. module: athera_rental
+#: model:res.groups,name:athera_rental.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_rental
+#: model:ir.actions.act_window,name:athera_rental.action_utilisation
+#: model:ir.ui.menu,name:athera_rental.menu_utilisation
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_graph
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_schedule_pivot
+msgid "Utilisation"
+msgstr "Utilisasi"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_overview__utilisation_month
+msgid "Utilisation This Month (%)"
+msgstr "Utilisasi Bulan Ini (%)"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_rental_wizard_form
+msgid "Validate"
+msgstr "Validasi"
+
+#. module: athera_rental
+#: model:ir.model,name:athera_rental.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Gudang"
+
+#. module: athera_rental
+#: model:ir.model.fields.selection,name:athera_rental.selection__athera_rental_price__unit__week
+msgid "Weeks"
+msgstr "Minggu"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: athera_rental
+#: model:ir.model.fields,field_description:athera_rental.field_athera_rental_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "active"
+msgstr "aktif"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "day(s)"
+msgstr "hari"
+
+#. module: athera_rental
+#. odoo-python
+#: code:addons/athera_rental/models/sale_order.py:0
+msgid "hour(s)"
+msgstr "jam"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "late"
+msgstr "terlambat"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "pick-ups"
+msgstr "pengambilan"
+
+#. module: athera_rental
+#: model_terms:ir.ui.view,arch_db:athera_rental.view_overview_kanban
+msgid "returns"
+msgstr "pengembalian"

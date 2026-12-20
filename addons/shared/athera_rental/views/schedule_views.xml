@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_schedule_calendar" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.calendar</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Rental Schedule" date_start="date_start" date_stop="date_stop" color="product_id"
+                      mode="month" quick_create="0" create="0" event_open_popup="1">
+                <field name="partner_id"/>
+                <field name="product_id" filters="1"/>
+                <field name="quantity"/>
+                <field name="status"/>
+                <field name="date_return"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_schedule_list" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.list</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Rental Schedule" create="0" edit="0" delete="0"
+                  decoration-danger="status == 'late'" decoration-muted="status == 'returned'">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="date_start"/>
+                <field name="date_return"/>
+                <field name="date_stop" optional="hide"/>
+                <field name="rented_hours" optional="hide" sum="Total"/>
+                <field name="status" widget="badge" decoration-danger="status == 'late'"
+                       decoration-success="status == 'returned'" decoration-warning="status == 'picked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_schedule_form" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.form</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Rental" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_return"/>
+                            <field name="date_stop"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_schedule_pivot" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.pivot</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <pivot string="Utilisation" disable_linking="1">
+                <field name="product_id" type="row"/>
+                <field name="date_start" interval="month" type="col"/>
+                <field name="rented_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_schedule_graph" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.graph</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <graph string="Utilisation" type="bar">
+                <field name="product_id"/>
+                <field name="rented_hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_schedule_search" model="ir.ui.view">
+        <field name="name">athera.rental.schedule.search</field>
+        <field name="model">athera.rental.schedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <filter name="open" string="Not Returned" domain="[('status', 'in', ('booked', 'picked', 'late'))]"/>
+                <filter name="late" string="Late" domain="[('status', '=', 'late')]"/>
+                <separator/>
+                <filter name="date_start" string="Pick-up" date="date_start"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_schedule" model="ir.actions.act_window">
+        <field name="name">Schedule</field>
+        <field name="res_model">athera.rental.schedule</field>
+        <field name="view_mode">calendar,list,form,pivot</field>
+    </record>
+
+    <record id="action_utilisation" model="ir.actions.act_window">
+        <field name="name">Utilisation</field>
+        <field name="res_model">athera.rental.schedule</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('view_schedule_pivot')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_schedule_graph')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_schedule_list')})]"/>
+    </record>
+</odoo>

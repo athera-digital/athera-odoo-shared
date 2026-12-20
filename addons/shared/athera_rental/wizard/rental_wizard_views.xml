@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rental_wizard_form" model="ir.ui.view">
+        <field name="name">athera.rental.wizard.form</field>
+        <field name="model">athera.rental.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="mode" invisible="1"/>
+                        <field name="done_at"/>
+                    </group>
+                    <group invisible="mode != 'return'">
+                        <field name="is_late" invisible="1"/>
+                        <field name="has_deposit" invisible="1"/>
+                        <field name="charge_late_fee" invisible="not is_late" groups="athera_rental.group_manager"/>
+                        <field name="refund_deposit" invisible="not has_deposit"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not is_late">Late return: a late fee is added.</div>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="mode" column_invisible="1"/>
+                        <field name="tracking" column_invisible="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="qty_todo"/>
+                        <field name="qty"/>
+                        <field name="lot_ids" widget="many2many_tags" invisible="tracking != 'serial'"/>
+                        <field name="qty_damaged" column_invisible="parent.mode != 'return'"/>
+                        <field name="damaged_lot_ids" widget="many2many_tags" column_invisible="parent.mode != 'return'"
+                               invisible="tracking != 'serial'"/>
+                        <field name="damage_fee" column_invisible="parent.mode != 'return'"/>
+                        <field name="damage_note" column_invisible="parent.mode != 'return'"/>
+                    </list>
+                </field>
+                <field name="condition_note" placeholder="Condition of the items, accessories, remarks..."/>
+                <footer>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

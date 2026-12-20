@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Rental" sequence="26"
+              groups="athera_rental.group_user"
+              web_icon="athera_rental,static/description/icon.png">
+        <menuitem id="menu_orders_top" name="Orders" sequence="10">
+            <menuitem id="menu_orders" name="Rental Orders" action="action_rental_orders" sequence="10"/>
+            <menuitem id="menu_quotations" name="Quotations" action="action_rental_quotations" sequence="20"/>
+            <menuitem id="menu_schedule" name="Schedule" action="action_schedule" sequence="30"/>
+        </menuitem>
+        <menuitem id="menu_products" name="Products" action="action_rental_products" sequence="15"/>
+        <menuitem id="menu_reporting" name="Reporting" sequence="20" groups="athera_rental.group_manager">
+            <menuitem id="menu_overview" name="Overview" action="action_overview_company" sequence="5"/>
+            <menuitem id="menu_analysis" name="Rental Analysis" action="action_rental_analysis" sequence="10"/>
+            <menuitem id="menu_utilisation" name="Utilisation" action="action_utilisation" sequence="20"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_rental.group_manager">
+            <menuitem id="menu_settings" name="Settings" action="action_rental_settings" sequence="10"/>
+            <menuitem id="menu_rental_products" name="Rental Products" action="action_rental_products" sequence="20"/>
+        </menuitem>
+    </menuitem>
+</odoo>
