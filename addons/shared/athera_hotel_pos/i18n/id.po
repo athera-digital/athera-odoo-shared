@@ -1,0 +1,150 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_hotel_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 16:14+0000\n"
+"PO-Revision-Date: 2026-12-20 16:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_hotel_pos
+#: model:ir.module.module,shortdesc:base.module_athera_hotel_pos
+msgid "Athera Hotel - Point of Sale"
+msgstr "Athera Hotel - Point of Sale"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_sale_order__athera_pos_order_count
+msgid "Athera Pos Order Count"
+msgstr "Jumlah Pesanan POS"
+
+#. module: athera_hotel_pos
+#: model:ir.module.module,summary:base.module_athera_hotel_pos
+msgid ""
+"Charge restaurant and room-service orders to the guest's room and collect "
+"them at check-out"
+msgstr "Tagihkan pesanan restoran dan room service ke kamar tamu dan tagih saat check-out"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_payment_method__athera_hotel_room_charge
+msgid "Charge to Room"
+msgstr "Tagih ke Kamar"
+
+#. module: athera_hotel_pos
+#. odoo-python
+#: code:addons/athera_hotel_pos/models/pos.py:0
+msgid ""
+"Charge to Room is only for guests in house: choose the guest as customer (%s"
+" is not checked in)."
+msgstr "Tagih ke Kamar hanya untuk tamu yang sedang menginap: pilih tamu sebagai pelanggan (%s tidak sedang check-in)."
+
+#. module: athera_hotel_pos
+#. odoo-python
+#: code:addons/athera_hotel_pos/models/pos.py:0
+msgid "Charge to Room must be a Customer Account payment method."
+msgstr "Tagih ke Kamar harus metode pembayaran Akun Pelanggan."
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_order__athera_hotel_charge
+msgid "Charged to Room"
+msgstr "Ditagih ke Kamar"
+
+#. module: athera_hotel_pos
+#: model:ir.model,name:athera_hotel_pos.model_athera_hotel_checkout_wizard
+msgid "Check-out"
+msgstr "Check-out"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,help:athera_hotel_pos.field_pos_payment_method__athera_hotel_room_charge
+msgid ""
+"Customer Account method for hotel guests: only in-house guests, collected at"
+" check-out."
+msgstr "Metode Akun Pelanggan untuk tamu hotel: hanya tamu yang menginap, ditagih saat check-out."
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_athera_hotel_checkout_wizard__display_name
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_payment_method__display_name
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_hotel_pos
+#: model:ir.module.module,description:base.module_athera_hotel_pos
+msgid ""
+"Glue between Athera Hotel and Point of Sale: a Customer Account payment "
+"method marked 'Charge to Room' accepts only in-house guests, links the POS "
+"order to the guest's stay, lists it on the folio and collects it at check-"
+"out. Revenue and PBJT stay in the POS session (booked once)."
+msgstr "Penghubung Athera Hotel dan Point of Sale: metode pembayaran Akun Pelanggan bertanda 'Tagih ke Kamar' hanya menerima tamu yang menginap, menautkan pesanan POS ke kamar tamu, menampilkannya di folio, dan menagihnya saat check-out. Pendapatan dan PBJT tetap di sesi POS (dibukukan sekali)."
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_athera_hotel_checkout_wizard__id
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_payment_method__id
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_order__athera_hotel_payment_id
+msgid "Paid at Check-out"
+msgstr "Dibayar saat Check-out"
+
+#. module: athera_hotel_pos
+#: model:ir.model,name:athera_hotel_pos.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Pesanan Point of Sale"
+
+#. module: athera_hotel_pos
+#: model:ir.model,name:athera_hotel_pos.model_pos_payment_method
+msgid "Point of Sale Payment Method"
+msgstr "Metode Pembayaran Point of Sale"
+
+#. module: athera_hotel_pos
+#: model_terms:ir.ui.view,arch_db:athera_hotel_pos.view_order_form
+msgid "Room Charges"
+msgstr "Tagihan Kamar"
+
+#. module: athera_hotel_pos
+#. odoo-python
+#: code:addons/athera_hotel_pos/models/sale_order.py:0
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_athera_hotel_checkout_wizard__pos_charge_amount
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_sale_order__athera_pos_order_ids
+msgid "Room Charges (POS)"
+msgstr "Tagihan Kamar (POS)"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_sale_order__athera_pos_charge_open
+msgid "Room Charges to Collect"
+msgstr "Tagihan Kamar Belum Dibayar"
+
+#. module: athera_hotel_pos
+#: model:ir.model.fields,field_description:athera_hotel_pos.field_pos_order__athera_hotel_stay_id
+msgid "Room Stay"
+msgstr "Kamar Menginap"
+
+#. module: athera_hotel_pos
+#. odoo-python
+#: code:addons/athera_hotel_pos/models/checkout.py:0
+msgid "Room charges %s"
+msgstr "Tagihan kamar %s"
+
+#. module: athera_hotel_pos
+#: model:ir.model,name:athera_hotel_pos.model_sale_order
+msgid "Sales Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_hotel_pos
+#. odoo-python
+#: code:addons/athera_hotel_pos/models/sale_order.py:0
+msgid "id"
+msgstr "id"

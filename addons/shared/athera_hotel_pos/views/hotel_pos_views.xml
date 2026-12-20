@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.athera.hotel</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <field name="type" position="after">
+                <field name="athera_hotel_room_charge" invisible="type != 'pay_later'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.hotel.pos</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_athera_view_pos_orders" type="object" class="oe_stat_button" icon="fa-cutlery"
+                        invisible="athera_pos_order_count == 0" groups="athera_hotel.group_receptionist">
+                    <field name="athera_pos_order_count" widget="statinfo" string="Room Charges"/>
+                </button>
+            </div>
+            <field name="athera_balance" position="after">
+                <field name="athera_pos_charge_open" invisible="not athera_pos_charge_open"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_pos_order_form" model="ir.ui.view">
+        <field name="name">pos.order.form.athera.hotel</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="athera_hotel_stay_id" invisible="not athera_hotel_stay_id"/>
+                <field name="athera_hotel_payment_id" invisible="not athera_hotel_payment_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_checkout_wizard_form" model="ir.ui.view">
+        <field name="name">athera.hotel.checkout.wizard.form.pos</field>
+        <field name="model">athera.hotel.checkout.wizard</field>
+        <field name="inherit_id" ref="athera_hotel.view_checkout_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="folio_balance" position="after">
+                <field name="pos_charge_amount" invisible="not pos_charge_amount"/>
+            </field>
+        </field>
+    </record>
+</odoo>

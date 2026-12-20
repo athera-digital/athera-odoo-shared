@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_checkin_wizard_form" model="ir.ui.view">
+        <field name="name">athera.hotel.checkin.wizard.form</field>
+        <field name="model">athera.hotel.checkin.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Check-in">
+                <group>
+                    <group string="Room">
+                        <field name="stay_id" readonly="1"/>
+                        <field name="room_type_id"/>
+                        <field name="arrival"/>
+                        <field name="departure"/>
+                        <field name="available_room_ids" invisible="1"/>
+                        <field name="room_id" required="1" options="{'no_create': True}"/>
+                        <field name="room_dirty" invisible="1"/>
+                        <field name="confirm_dirty" invisible="not room_dirty"/>
+                    </group>
+                    <group string="Guest">
+                        <field name="guest_id" required="1"/>
+                        <field name="other_guests"/>
+                        <field name="nationality_id" required="1"/>
+                        <field name="is_foreign" invisible="1"/>
+                        <field name="id_type"/>
+                        <field name="id_number" required="1"/>
+                        <field name="birth_date" required="is_foreign"/>
+                        <field name="id_document" filename="id_document_name"/>
+                        <field name="id_document_name" invisible="1"/>
+                    </group>
+                    <group string="Deposit">
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="deposit_amount"/>
+                        <field name="journal_id" invisible="not deposit_amount" required="deposit_amount"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="not is_foreign">
+                    Foreign guest: report in the Imigrasi APOA application within 24 hours (Hotel → Reports → Foreign Guests).
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Check-in" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

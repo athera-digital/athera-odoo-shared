@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_room_kanban" model="ir.ui.view">
+        <field name="name">athera.hotel.room.kanban</field>
+        <field name="model">athera.hotel.room</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="floor" group_create="0" group_delete="0" group_edit="0" records_draggable="0">
+                <field name="board_status"/>
+                <field name="hk_status"/>
+                <templates>
+                    <t t-name="card"
+                       t-attf-class="border-start border-5 #{record.board_status.raw_value == 'clean' and 'border-success' or record.board_status.raw_value == 'inspected' and 'border-info' or record.board_status.raw_value == 'dirty' and 'border-warning' or record.board_status.raw_value == 'occupied' and 'border-primary' or 'border-danger'}">
+                        <div class="d-flex align-items-baseline">
+                            <field name="name" class="fw-bold fs-4 me-2"/>
+                            <field name="room_type_id" class="text-muted"/>
+                            <field name="board_status" widget="badge" class="ms-auto"
+                                   decoration-success="board_status == 'clean'" decoration-info="board_status == 'inspected'"
+                                   decoration-warning="board_status == 'dirty'" decoration-primary="board_status == 'occupied'"
+                                   decoration-danger="board_status == 'out_of_order'"/>
+                        </div>
+                        <div t-if="record.current_stay_id.raw_value" class="small"><field name="current_stay_id"/></div>
+                        <div class="small">
+                            <span t-if="record.arrival_today.raw_value" class="badge text-bg-info me-1">Arriving today</span>
+                            <span t-if="record.departure_today.raw_value" class="badge text-bg-warning">Departing today</span>
+                        </div>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <footer class="pt-1">
+                            <button name="action_set_clean" type="object" string="Clean" class="btn btn-sm btn-outline-success"
+                                    invisible="hk_status == 'clean'"/>
+                            <button name="action_set_dirty" type="object" string="Dirty" class="btn btn-sm btn-outline-warning"
+                                    invisible="hk_status == 'dirty'"/>
+                            <button name="action_set_inspected" type="object" string="Inspected" class="btn btn-sm btn-outline-info"
+                                    invisible="hk_status == 'inspected'" groups="athera_hotel.group_manager"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_room_list" model="ir.ui.view">
+        <field name="name">athera.hotel.room.list</field>
+        <field name="model">athera.hotel.room</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="floor"/>
+                <field name="room_type_id"/>
+                <field name="tag_ids" widget="many2many_tags" optional="show"/>
+                <field name="board_status" widget="badge" decoration-success="board_status == 'clean'"
+                       decoration-warning="board_status == 'dirty'" decoration-danger="board_status == 'out_of_order'"
+                       decoration-primary="board_status == 'occupied'"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_room_form" model="ir.ui.view">
+        <field name="name">athera.hotel.room.form</field>
+        <field name="model">athera.hotel.room</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_clean" type="object" string="Mark Clean" invisible="hk_status == 'clean'"/>
+                    <button name="action_set_dirty" type="object" string="Mark Dirty" invisible="hk_status == 'dirty'"/>
+                    <button name="action_set_inspected" type="object" string="Mark Inspected"
+                            invisible="hk_status == 'inspected'" groups="athera_hotel.group_manager"/>
+                    <field name="hk_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_stays" type="object" class="oe_stat_button" icon="fa-users"
+                                groups="athera_hotel.group_receptionist">
+                            <field name="stay_count" widget="statinfo" string="Stays"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. 101"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="room_type_id"/>
+                            <field name="floor"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group>
+                            <field name="board_status"/>
+                            <field name="current_stay_id" groups="athera_hotel.group_receptionist"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Out of Order" name="blocks">
+                            <field name="block_ids">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_room_search" model="ir.ui.view">
+        <field name="name">athera.hotel.room.search</field>
+        <field name="model">athera.hotel.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="floor"/>
+                <filter name="clean" string="Clean" domain="[('hk_status', '=', 'clean')]"/>
+                <filter name="dirty" string="Dirty" domain="[('hk_status', '=', 'dirty')]"/>
+                <filter name="inspected" string="Inspected" domain="[('hk_status', '=', 'inspected')]"/>
+                <separator/>
+                <filter name="arrival_today" string="Check-in Today" domain="[('arrival_today', '=', True)]"/>
+                <filter name="departure_today" string="Check-out Today" domain="[('departure_today', '=', True)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_floor" string="Floor" context="{'group_by': 'floor'}"/>
+                    <filter name="group_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                    <filter name="group_status" string="Housekeeping" context="{'group_by': 'hk_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_room_board" model="ir.actions.act_window">
+        <field name="name">Room Board</field>
+        <field name="res_model">athera.hotel.room</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="action_rooms" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">athera.hotel.room</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your rooms</p>
+            <p>One record per physical room: number, floor and room type.</p>
+        </field>
+    </record>
+
+    <record id="action_room_tags" model="ir.actions.act_window">
+        <field name="name">Room Features</field>
+        <field name="res_model">athera.hotel.room.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_room_tag_list" model="ir.ui.view">
+        <field name="name">athera.hotel.room.tag.list</field>
+        <field name="model">athera.hotel.room.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+</odoo>

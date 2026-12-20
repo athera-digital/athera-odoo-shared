@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.hotel</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_athera_checkin" type="object" string="Check-in" class="btn-primary"
+                        invisible="not athera_is_hotel or athera_hotel_status not in ('confirmed', 'checked_in') or state != 'sale'"
+                        groups="athera_hotel.group_receptionist"/>
+                <button name="action_athera_checkout" type="object" string="Check-out" class="btn-primary"
+                        invisible="not athera_is_hotel or athera_hotel_status != 'checked_in'" groups="athera_hotel.group_receptionist"/>
+                <button name="action_athera_send_confirmation" type="object" string="Send Booking Confirmation"
+                        invisible="not athera_is_hotel or state != 'sale'" groups="athera_hotel.group_receptionist"/>
+                <button name="action_athera_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp"
+                        invisible="not athera_is_hotel or state != 'sale'" groups="athera_hotel.group_receptionist"/>
+            </header>
+            <div name="button_box" position="inside">
+                <button name="action_athera_view_stays" type="object" class="oe_stat_button" icon="fa-bed"
+                        invisible="not athera_is_hotel" groups="athera_hotel.group_receptionist">
+                    <field name="athera_room_count" widget="statinfo" string="Rooms"/>
+                </button>
+                <button name="action_athera_view_payments" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="athera_payment_count == 0" groups="athera_hotel.group_receptionist">
+                    <field name="athera_payment_count" widget="statinfo" string="Payments"/>
+                </button>
+            </div>
+            <sheet position="before">
+                <div class="alert alert-warning mb-0 text-center" role="alert" invisible="not athera_availability_warning">
+                    Not enough free rooms: <field name="athera_availability_warning" readonly="1"/>
+                </div>
+                <div class="alert alert-info mb-0 text-center" role="alert" invisible="not athera_long_stay">
+                    More than 30 nights: a monthly rental is not a hotel service for PBJT — check the taxes.
+                </div>
+            </sheet>
+            <field name="payment_term_id" position="after">
+                <field name="athera_is_hotel" readonly="state != 'draft'" groups="athera_hotel.group_receptionist"/>
+                <label for="athera_arrival" string="Stay" invisible="not athera_is_hotel" groups="athera_hotel.group_receptionist"/>
+                <div class="o_row" invisible="not athera_is_hotel" groups="athera_hotel.group_receptionist">
+                    <field name="athera_arrival" required="athera_is_hotel" readonly="state not in ('draft', 'sent')"/>
+                    <span>to</span>
+                    <field name="athera_departure" required="athera_is_hotel" readonly="state not in ('draft', 'sent')"/>
+                    <span>(<field name="athera_nights" class="oe_inline"/> nights)</span>
+                </div>
+                <field name="athera_source" invisible="not athera_is_hotel" groups="athera_hotel.group_receptionist"/>
+                <field name="athera_agent_name" invisible="athera_source not in ('ota', 'agent')" groups="athera_hotel.group_receptionist"/>
+                <field name="athera_commission" invisible="athera_source not in ('ota', 'agent')" groups="athera_hotel.group_receptionist"/>
+                <field name="athera_hotel_status" widget="badge" invisible="not athera_is_hotel"
+                       decoration-info="athera_hotel_status == 'confirmed'" decoration-success="athera_hotel_status == 'checked_in'"
+                       decoration-danger="athera_hotel_status == 'no_show'"/>
+                <field name="athera_city_ledger" invisible="not athera_is_hotel" readonly="athera_hotel_status in ('checked_out', 'cancel')"/>
+                <field name="athera_balance" invisible="not athera_is_hotel or state != 'sale'"/>
+            </field>
+            <xpath expr="//notebook" position="inside">
+                <page string="Rooms" name="athera_rooms" invisible="not athera_is_hotel" groups="athera_hotel.group_receptionist">
+                    <field name="athera_stay_ids" context="{'default_arrival': athera_arrival, 'default_departure': athera_departure}"
+                           readonly="state == 'cancel'">
+                        <list editable="bottom" decoration-muted="state in ('checked_out', 'cancel')">
+                            <field name="room_type_id" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="room_type_tmpl_id" column_invisible="1"/>
+                            <field name="room_id" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="arrival" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="departure" readonly="state in ('checked_out', 'no_show', 'cancel')"/>
+                            <field name="nights"/>
+                            <field name="adults"/>
+                            <field name="children"/>
+                            <field name="extra_bed"/>
+                            <field name="guest_id" optional="show"/>
+                            <field name="nights_posted" optional="show"/>
+                            <field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'checked_in'"
+                                   decoration-danger="state == 'no_show'"/>
+                            <button name="action_checkin" type="object" string="Check-in" icon="fa-sign-in"
+                                    invisible="state != 'confirmed'"/>
+                            <button name="action_add_charge" type="object" string="Add Charge" icon="fa-plus"
+                                    invisible="state != 'checked_in'"/>
+                            <button name="action_checkout" type="object" string="Check-out" icon="fa-sign-out"
+                                    invisible="state != 'checked_in'"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="athera_special_request"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_reservation_list" model="ir.ui.view">
+        <field name="name">sale.order.list.athera.hotel</field>
+        <field name="model">sale.order</field>
+        <field name="priority">96</field>
+        <field name="arch" type="xml">
+            <list string="Reservations" decoration-muted="athera_hotel_status in ('checked_out', 'cancel')"
+                  decoration-danger="athera_hotel_status == 'no_show'" decoration-info="athera_hotel_status == 'checked_in'" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="athera_arrival"/>
+                <field name="athera_departure"/>
+                <field name="athera_nights" optional="show"/>
+                <field name="athera_room_count" optional="show"/>
+                <field name="athera_source" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="athera_balance" optional="show"/>
+                <field name="athera_hotel_status" widget="badge" decoration-info="athera_hotel_status == 'confirmed'"
+                       decoration-success="athera_hotel_status == 'checked_in'" decoration-danger="athera_hotel_status == 'no_show'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_reservation_kanban" model="ir.ui.view">
+        <field name="name">sale.order.kanban.athera.hotel</field>
+        <field name="model">sale.order</field>
+        <field name="priority">96</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="athera_hotel_status" group_create="0" group_delete="0" group_edit="0"
+                    records_draggable="0" sample="1">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <field name="amount_total" class="ms-auto fw-bold" widget="monetary"/>
+                        </div>
+                        <div class="text-muted"><field name="name"/> · <field name="athera_source"/></div>
+                        <div><field name="athera_arrival"/> → <field name="athera_departure"/></div>
+                        <footer>
+                            <span><field name="athera_room_count"/> room(s), <field name="athera_nights"/> night(s)</span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_reservation_calendar" model="ir.ui.view">
+        <field name="name">sale.order.calendar.athera.hotel</field>
+        <field name="model">sale.order</field>
+        <field name="priority">96</field>
+        <field name="arch" type="xml">
+            <calendar string="Reservations" date_start="athera_arrival" date_stop="athera_departure"
+                      color="athera_source" mode="month" quick_create="0">
+                <field name="partner_id"/>
+                <field name="athera_room_count"/>
+                <field name="athera_hotel_status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_reservation_search" model="ir.ui.view">
+        <field name="name">sale.order.search.athera.hotel</field>
+        <field name="model">sale.order</field>
+        <field name="priority">96</field>
+        <field name="arch" type="xml">
+            <search string="Reservations">
+                <field name="name"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="athera_stay_ids" string="Guest" filter_domain="[('athera_stay_ids.guest_id', 'ilike', self)]"/>
+                <field name="athera_stay_ids" string="Room" filter_domain="[('athera_stay_ids.room_id.name', '=', self)]"/>
+                <filter name="quotations" string="Quotations" domain="[('athera_hotel_status', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('athera_hotel_status', '=', 'confirmed')]"/>
+                <filter name="in_house" string="In House" domain="[('athera_hotel_status', '=', 'checked_in')]"/>
+                <filter name="checked_out" string="Checked Out" domain="[('athera_hotel_status', '=', 'checked_out')]"/>
+                <filter name="no_show" string="No-show" domain="[('athera_hotel_status', '=', 'no_show')]"/>
+                <separator/>
+                <filter name="arriving" string="Arriving Today" domain="[('athera_arrival', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="departing" string="Departing Today" domain="[('athera_departure', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="foreign" string="Foreign Guests" domain="[('athera_stay_ids.is_foreign', '=', True)]"/>
+                <separator/>
+                <filter name="arrival" string="Arrival" date="athera_arrival"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'athera_hotel_status'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'athera_source'}"/>
+                    <filter name="group_partner" string="Booker" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_arrival" string="Arrival Month" context="{'group_by': 'athera_arrival:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_reservations" model="ir.actions.act_window">
+        <field name="name">Reservations</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,calendar,form,activity</field>
+        <field name="domain">[('athera_is_hotel', '=', True)]</field>
+        <field name="context">{'default_athera_is_hotel': True}</field>
+        <field name="search_view_id" ref="view_reservation_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_reservation_list')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('view_reservation_kanban')}),
+            Command.create({'view_mode': 'calendar', 'view_id': ref('view_reservation_calendar')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a reservation</p>
+            <p>Set arrival and departure, add rooms, confirm, then check the guests in.</p>
+        </field>
+    </record>
+</odoo>

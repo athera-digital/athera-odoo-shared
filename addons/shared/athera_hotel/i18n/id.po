@@ -1,0 +1,2401 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_hotel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 16:14+0000\n"
+"PO-Revision-Date: 2026-12-20 16:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid " · %(start)s – %(end)s (%(nights)s night(s))"
+msgstr " · %(start)s – %(end)s (%(nights)s malam)"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid " · extra bed"
+msgstr " · extra bed"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid " · room %s"
+msgstr " · kamar %s"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "%(name)s (room %(room)s)"
+msgstr "%(name)s (kamar %(room)s)"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "%(type)s on %(night)s: %(free)s free, %(needed)s needed"
+msgstr "%(type)s pada %(night)s: %(free)s kosong, perlu %(needed)s"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "%s has no usable phone number."
+msgstr "%s tidak punya nomor telepon yang bisa dipakai."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/room.py:0
+msgid "%s is not a room type."
+msgstr "%s bukan tipe kamar."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "%s — no-show fee"
+msgstr "%s — biaya no-show"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "%s — no-show, waived"
+msgstr "%s — no-show, dibebaskan"
+
+#. module: athera_hotel
+#: model:ir.actions.report,print_report_name:athera_hotel.action_report_confirmation
+msgid "'Booking - %s' % object.name"
+msgstr "'Reservasi - %s' % object.name"
+
+#. module: athera_hotel
+#: model:ir.actions.report,print_report_name:athera_hotel.action_report_housekeeping
+msgid "'Housekeeping - %s' % time.strftime('%Y-%m-%d')"
+msgstr "'Housekeeping - %s' % time.strftime('%Y-%m-%d')"
+
+#. module: athera_hotel
+#: model:ir.actions.report,print_report_name:athera_hotel.action_report_registration
+msgid "'Registration - %s' % object.name"
+msgstr "'Registrasi - %s' % object.name"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid ""
+",\n"
+"                   check-out until"
+msgstr ""
+",\n"
+"                   check-out paling lambat"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid ""
+".\n"
+"                           I agree to pay all charges of my stay."
+msgstr ""
+".\n"
+"                           Saya setuju membayar semua tagihan selama menginap."
+
+#. module: athera_hotel
+#: model:mail.template,body_html:athera_hotel.mail_template_confirmation
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Guest</t>,</p>\n"
+"    <p>Thank you for booking with <t t-out=\"object.company_id.name or ''\">Hotel</t>. Your reservation\n"
+"        <strong t-out=\"object.name or ''\">S00001</strong> is confirmed:\n"
+"        <strong t-out=\"format_date(object.athera_arrival) or ''\">arrival</strong> –\n"
+"        <strong t-out=\"format_date(object.athera_departure) or ''\">departure</strong>\n"
+"        (<t t-out=\"object.athera_nights or 0\">1</t> night(s)).</p>\n"
+"    <p>The confirmation with the rooms and the price is attached.</p>\n"
+"    <p>See you soon.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Halo <t t-out=\"object.partner_id.name or ''\">Tamu</t>,</p>\n"
+"    <p>Terima kasih sudah memesan di <t t-out=\"object.company_id.name or ''\">Hotel</t>. Reservasi Anda\n"
+"        <strong t-out=\"object.name or ''\">S00001</strong> sudah dikonfirmasi:\n"
+"        <strong t-out=\"format_date(object.athera_arrival) or ''\">tiba</strong> –\n"
+"        <strong t-out=\"format_date(object.athera_departure) or ''\">berangkat</strong>\n"
+"        (<t t-out=\"object.athera_nights or 0\">1</t> malam).</p>\n"
+"    <p>Konfirmasi berisi kamar dan harga terlampir.</p>\n"
+"    <p>Sampai jumpa.</p>\n"
+"</div>\n"
+"        "
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "<span>/</span>"
+msgstr "<span>/</span>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "<span>to</span>"
+msgstr "<span>s.d.</span>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Arrival:</strong>"
+msgstr "<strong>Tiba:</strong>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Booked by</strong>"
+msgstr "<strong>Dipesan oleh</strong>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Departure:</strong>"
+msgstr "<strong>Berangkat:</strong>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Nights:</strong>"
+msgstr "<strong>Malam:</strong>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Source:</strong>"
+msgstr "<strong>Sumber:</strong>"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "<strong>Special request:</strong>"
+msgstr "<strong>Permintaan khusus:</strong>"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "A foreign guest registers with a passport (Imigrasi APOA report)."
+msgstr "Tamu asing didaftarkan dengan paspor (laporan APOA Imigrasi)."
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_product_product__athera_is_room_type
+#: model:ir.model.fields,help:athera_hotel.field_product_template__athera_is_room_type
+msgid "A hotel room type, sold per night."
+msgstr "Tipe kamar hotel, dijual per malam."
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_room_types
+msgid ""
+"A room type is sold per night: its sales price is the price per night, the "
+"PBJT tax is added for you."
+msgstr "Tipe kamar dijual per malam: harga jualnya adalah harga per malam, pajak PBJT ditambahkan otomatis."
+
+#. module: athera_hotel
+#: model:ir.module.module,description:base.module_athera_hotel
+msgid ""
+"A separate Hotel app for properties up to about 60 rooms (one property per "
+"company): room types as service products priced by pricelist, rooms with "
+"housekeeping status and out-of-order blocks, reservations on the sales order"
+" (the folio) with availability per night and no double booking of a room, "
+"check-in with guest registration, night audit posting each night once (no-"
+"show fee), check-out with final invoice and payment or city ledger, "
+"housekeeping board, occupancy / ADR / RevPAR, the foreign-guest list for the"
+" Imigrasi APOA report and PBJT jasa perhotelan through the Athera FnB PBJT "
+"tax and recap."
+msgstr "Aplikasi Hotel terpisah untuk properti sampai sekitar 60 kamar (satu properti per perusahaan): tipe kamar sebagai produk jasa dengan harga dari daftar harga, kamar dengan status housekeeping dan periode rusak, reservasi di pesanan penjualan (folio) dengan ketersediaan per malam tanpa double booking kamar, check-in dengan registrasi tamu, audit malam yang membukukan setiap malam satu kali (biaya no-show), check-out dengan faktur akhir dan pembayaran atau city ledger, papan housekeeping, okupansi / ADR / RevPAR, daftar tamu asing untuk laporan APOA Imigrasi, dan PBJT jasa perhotelan melalui pajak dan rekap PBJT Athera FnB."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__adr
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__adr
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "ADR"
+msgstr "ADR"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__adr_month
+msgid "ADR This Month"
+msgstr "ADR Bulan Ini"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_needaction
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Rencana Aktivitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_charge_form
+msgid "Add"
+msgstr "Tambah"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_charge_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Add Charge"
+msgstr "Tambah Tagihan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "Add at least one room to reservation %s."
+msgstr "Tambahkan minimal satu kamar ke reservasi %s."
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_rooms
+msgid "Add your rooms"
+msgstr "Tambahkan kamar Anda"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Address"
+msgstr "Alamat"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__adults
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_capacity_adults
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_capacity_adults
+msgid "Adults"
+msgstr "Dewasa"
+
+#. module: athera_hotel
+#: model:athera.hotel.room.tag,name:athera_hotel.room_tag_ac
+msgid "Air Conditioning"
+msgstr "AC"
+
+#. module: athera_hotel
+#: model:res.groups,comment:athera_hotel.group_manager
+msgid ""
+"Also room types, rooms, rates, settings, night audit, overbooking per room "
+"type, no-show waiver, reports."
+msgstr "Juga tipe kamar, kamar, tarif, pengaturan, audit malam, overbooking per tipe kamar, pembebasan biaya no-show, laporan."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__arrival
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__arrival
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_arrival
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Arrival"
+msgstr "Tiba"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Arrival Month"
+msgstr "Bulan Tiba"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Arrival – Departure"
+msgstr "Tiba – Berangkat"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_arrivals
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__arrivals_today
+#: model:ir.ui.menu,name:athera_hotel.menu_arrivals
+msgid "Arrivals"
+msgstr "Kedatangan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__arrival_today
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Arriving Today"
+msgstr "Tiba Hari Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_kanban
+msgid "Arriving today"
+msgstr "Tiba hari ini"
+
+#. module: athera_hotel
+#: model:ir.module.module,shortdesc:base.module_athera_hotel
+msgid "Athera Hotel"
+msgstr "Athera Hotel"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_long_stay
+msgid "Athera Long Stay"
+msgstr "Menginap Lama"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_payment_count
+msgid "Athera Payment Count"
+msgstr "Jumlah Pembayaran"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_attachment_count
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_availability_warning
+msgid "Availability"
+msgstr "Ketersediaan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_list
+msgid "Available"
+msgstr "Tersedia"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__available_room_ids
+msgid "Available Room"
+msgstr "Kamar Tersedia"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_night__adr
+msgid "Average daily rate per sold room."
+msgstr "Tarif rata-rata per kamar terjual per malam."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_balance
+msgid "Balance Due"
+msgstr "Sisa Tagihan"
+
+#. module: athera_hotel
+#: model:athera.hotel.room.tag,name:athera_hotel.room_tag_balcony
+msgid "Balcony"
+msgstr "Balkon"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__birth_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__birth_date
+msgid "Birth Date"
+msgstr "Tanggal Lahir"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Birth date"
+msgstr "Tanggal lahir"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Booker"
+msgstr "Pemesan"
+
+#. module: athera_hotel
+#: model:ir.actions.report,name:athera_hotel.action_report_confirmation
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "Booking Confirmation"
+msgstr "Konfirmasi Reservasi"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__source
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__source
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_source
+msgid "Booking Source"
+msgstr "Sumber Reservasi"
+
+#. module: athera_hotel
+#: model:mail.template,subject:athera_hotel.mail_template_confirmation
+msgid "Booking confirmation {{ object.name }} — {{ object.company_id.name }}"
+msgstr "Konfirmasi reservasi {{ object.name }} — {{ object.company_id.name }}"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_charge_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkout_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid "Cancel the reservation instead of deleting a confirmed stay."
+msgstr "Batalkan reservasinya, jangan menghapus kamar yang sudah dikonfirmasi."
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__cancel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_form_view
+msgid "Capacity"
+msgstr "Kapasitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__charge_no_show_fee
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__athera_hotel_no_show_fee
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_hotel_no_show_fee
+msgid "Charge No-show Fee"
+msgstr "Tagih Biaya No-show"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__confirm_dirty
+msgid "Check in to a room not yet clean"
+msgstr "Check-in ke kamar yang belum bersih"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+#: model:ir.model,name:athera_hotel.model_athera_hotel_checkin_wizard
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Check-in"
+msgstr "Check-in"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Check-in / Check-out Time"
+msgstr "Jam Check-in / Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__athera_hotel_checkin_hour
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_hotel_checkin_hour
+msgid "Check-in Time"
+msgstr "Jam Check-in"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Check-in Today"
+msgstr "Check-in Hari Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "Check-in from"
+msgstr "Check-in mulai"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid ""
+"Check-in is allowed from the arrival date while the stay lasts (hotel date "
+"%s). For an early check-in change the arrival date first."
+msgstr "Check-in boleh mulai tanggal tiba selama masa menginap (tanggal hotel %s). Untuk early check-in ubah dulu tanggal tibanya."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkout.py:0
+#: model:ir.model,name:athera_hotel.model_athera_hotel_checkout_wizard
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkout_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Check-out"
+msgstr "Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__athera_hotel_checkout_hour
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_hotel_checkout_hour
+msgid "Check-out Time"
+msgstr "Jam Check-out"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Check-out Today"
+msgstr "Check-out Hari Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Check-out until"
+msgstr "Check-out paling lambat"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__checked_in
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__checked_in
+msgid "Checked In"
+msgstr "Sudah Check-in"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__checkin_date
+msgid "Checked In At"
+msgstr "Waktu Check-in"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__checked_out
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__checked_out
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Checked Out"
+msgstr "Sudah Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__checkout_date
+msgid "Checked Out At"
+msgstr "Waktu Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__children
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_capacity_children
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_capacity_children
+msgid "Children"
+msgstr "Anak"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Choose a free room."
+msgstr "Pilih kamar yang kosong."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Choose how the deposit is paid."
+msgstr "Pilih cara pembayaran deposit."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkout.py:0
+msgid "Choose how the guest pays %s."
+msgstr "Pilih cara tamu membayar %s."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkout.py:0
+msgid "Choose rooms that are checked in."
+msgstr "Pilih kamar yang sedang check-in."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__city_ledger
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_city_ledger
+msgid "City Ledger"
+msgstr "City Ledger"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "City ledger open"
+msgstr "City ledger terbuka"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkout_wizard_form
+msgid "City ledger: the invoice goes to the company and is paid later."
+msgstr "City ledger: faktur dikirim ke perusahaan dan dibayar kemudian."
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__board_status__clean
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__hk_status__clean
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_kanban
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Clean"
+msgstr "Bersih"
+
+#. module: athera_hotel
+#: model:mail.activity.type,name:athera_hotel.activity_clean_room
+msgid "Clean Room"
+msgstr "Bersihkan Kamar"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkout.py:0
+msgid "Clean room %s after check-out"
+msgstr "Bersihkan kamar %s setelah check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__color
+msgid "Color"
+msgstr "Warna"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_commission
+msgid "Commission (%)"
+msgstr "Komisi (%)"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_res_company
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__company_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
+
+#. module: athera_hotel
+#: model:ir.ui.menu,name:athera_hotel.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__confirmed
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__confirmed
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__corporate
+msgid "Corporate"
+msgstr "Korporat"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Create PBJT Tax"
+msgstr "Buat Pajak PBJT"
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_reservations
+msgid "Create a reservation"
+msgstr "Buat reservasi"
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_room_types
+msgid "Create a room type"
+msgstr "Buat tipe kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__create_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__create_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__currency_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__current_stay_id
+msgid "Current Guest Stay"
+msgstr "Tamu Saat Ini"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__date
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_search
+msgid "Day"
+msgstr "Hari"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__departure_today
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Departing Today"
+msgstr "Berangkat Hari Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_kanban
+msgid "Departing today"
+msgstr "Berangkat hari ini"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__departure
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__departure
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_departure
+msgid "Departure"
+msgstr "Berangkat"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "Departure due, not checked out: %s (no night is posted for them)."
+msgstr "Sudah waktunya berangkat tetapi belum check-out: %s (tidak ada malam yang dibukukan untuk mereka)."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid "Departure must be after arrival (%s)."
+msgstr "Tanggal berangkat harus setelah tanggal tiba (%s)."
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_departures
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__departures_today
+#: model:ir.ui.menu,name:athera_hotel.menu_departures
+msgid "Departures"
+msgstr "Keberangkatan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__deposit_amount
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+msgid "Deposit"
+msgstr "Deposit"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__deposit_amount
+msgid "Deposits Paid"
+msgstr "Deposit Dibayar"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__board_status__dirty
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__hk_status__dirty
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_kanban
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Dirty"
+msgstr "Kotor"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__dirty_rooms
+msgid "Dirty Rooms"
+msgstr "Kamar Kotor"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_account_payment__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_res_partner__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+msgid "Done"
+msgstr "Selesai"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_checkin_wizard__id_type__sim
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__id_type__sim
+msgid "Driving Licence"
+msgstr "SIM"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__no_show_count
+msgid "Expected No-shows"
+msgstr "Perkiraan No-show"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_apoa_list
+msgid "Export XLSX"
+msgstr "Ekspor XLSX"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__extra_bed
+msgid "Extra Bed"
+msgstr "Extra Bed"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_extra_bed_price
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_extra_bed_price
+msgid "Extra Bed per Night"
+msgstr "Extra Bed per Malam"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__extras_amount
+msgid "Extras"
+msgstr "Tambahan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__tag_ids
+msgid "Features"
+msgstr "Fasilitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room_block__date_to
+msgid "First date the room is available again."
+msgstr "Tanggal pertama kamar bisa dipakai lagi."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__floor
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Floor"
+msgstr "Lantai"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__folio_balance
+msgid "Folio Balance"
+msgstr "Sisa Folio"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__sale_line_id
+msgid "Folio Line"
+msgstr "Baris Folio"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_follower_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_partner_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__is_foreign
+msgid "Foreign Guest"
+msgstr "Tamu Asing"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Foreign Guests"
+msgstr "Tamu Asing"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_foreign_guests
+#: model:ir.ui.menu,name:athera_hotel.menu_foreign
+msgid "Foreign Guests (APOA)"
+msgstr "Tamu Asing (APOA)"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__apoa_pending
+msgid "Foreign Guests Not Reported"
+msgstr "Tamu Asing Belum Dilaporkan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+msgid ""
+"Foreign guest: report in the Imigrasi APOA application within 24 hours "
+"(Hotel → Reports → Foreign Guests)."
+msgstr "Tamu asing: laporkan di aplikasi APOA Imigrasi dalam 24 jam (Hotel → Laporan → Tamu Asing)."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__free_tonight
+msgid "Free Rooms Tonight"
+msgstr "Kamar Kosong Malam Ini"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__date_from
+msgid "From"
+msgstr "Dari"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/overview.py:0
+#: model:ir.actions.server,name:athera_hotel.action_overview
+#: model:ir.ui.menu,name:athera_hotel.menu_front
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Front Office"
+msgstr "Front Office"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Guest"
+msgstr "Tamu"
+
+#. module: athera_hotel
+#: model:ir.actions.report,name:athera_hotel.action_report_registration
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Guest Registration Card"
+msgstr "Kartu Registrasi Tamu"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Guest signature"
+msgstr "Tanda tangan tamu"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Guests"
+msgstr "Tamu"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__has_message
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid ""
+"Hello %(name)s, your reservation %(order)s at %(company)s is confirmed: "
+"%(rooms)s room(s), %(start)s – %(end)s. Check-in from %(checkin)s. Thank "
+"you."
+msgstr "Halo %(name)s, reservasi %(order)s di %(company)s sudah dikonfirmasi: %(rooms)s kamar, %(start)s – %(end)s. Check-in mulai pukul %(checkin)s. Terima kasih."
+
+#. module: athera_hotel
+#: model:ir.ui.menu,name:athera_hotel.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Hotel"
+msgstr "Hotel"
+
+#. module: athera_hotel
+#: model:res.groups.privilege,name:athera_hotel.res_groups_privilege_athera_hotel
+msgid "Hotel App"
+msgstr "Aplikasi Hotel"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__hotel_date
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__athera_hotel_date
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_hotel_date
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Hotel Date"
+msgstr "Tanggal Hotel"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_daily
+msgid "Hotel Occupancy per Day"
+msgstr "Okupansi Hotel per Hari"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_overview
+msgid "Hotel Overview"
+msgstr "Ringkasan Hotel"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_payment_ids
+msgid "Hotel Payments"
+msgstr "Pembayaran Hotel"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_account_payment__athera_hotel_order_id
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_is_hotel
+msgid "Hotel Reservation"
+msgstr "Reservasi Hotel"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_room
+msgid "Hotel Room"
+msgstr "Kamar Hotel"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_night
+msgid "Hotel Room Night"
+msgstr "Malam Kamar Hotel"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_stay
+msgid "Hotel Stay"
+msgstr "Menginap"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "Hotel date"
+msgstr "Tanggal hotel"
+
+#. module: athera_hotel
+#: model:mail.template,name:athera_hotel.mail_template_confirmation
+msgid "Hotel: booking confirmation"
+msgstr "Hotel: konfirmasi reservasi"
+
+#. module: athera_hotel
+#: model:res.groups,comment:athera_hotel.group_receptionist
+msgid ""
+"Hotel: reservations, check-in / check-out, folio and payments, housekeeping "
+"board."
+msgstr "Hotel: reservasi, check-in / check-out, folio dan pembayaran, papan housekeeping."
+
+#. module: athera_hotel
+#: model:res.groups,comment:athera_hotel.group_housekeeping
+msgid ""
+"Hotel: room board and room status only (no folio amounts, no guest ID data)."
+msgstr "Hotel: hanya papan kamar dan status kamar (tanpa nilai folio dan data identitas tamu)."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__hk_status
+#: model:ir.ui.menu,name:athera_hotel.menu_housekeeping
+#: model:res.groups,name:athera_hotel.group_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Housekeeping"
+msgstr "Housekeeping"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_account_payment__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__id
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__id
+#: model:ir.model.fields,field_description:athera_hotel.field_res_company__id
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__id
+#: model:ir.model.fields,field_description:athera_hotel.field_res_partner__id
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order_line__id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__id_number
+msgid "ID / Passport Number"
+msgstr "Nomor Identitas / Paspor"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__id_number
+msgid "ID Number"
+msgstr "Nomor Identitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__id_document
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__id_document
+msgid "ID Scan / Photo"
+msgstr "Scan / Foto Identitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__id_type
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__id_type
+msgid "ID Type"
+msgstr "Jenis Identitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon penanda aktivitas pengecualian."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__id_document_name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__id_document_name
+msgid "Id Document Name"
+msgstr "Nama Berkas Identitas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__message_needaction
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_stay__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru perlu perhatian Anda."
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__message_has_error
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__message_has_sms_error
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_stay__message_has_error
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_stay__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, sebagian pesan gagal terkirim."
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_in_house
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__in_house
+#: model:ir.ui.menu,name:athera_hotel.menu_in_house
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "In House"
+msgstr "Menginap"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__in_house_count
+msgid "In-house Rooms"
+msgstr "Kamar Terisi"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__board_status__inspected
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__hk_status__inspected
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_kanban
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+msgid "Inspected"
+msgstr "Diperiksa"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkout_wizard_form
+msgid "Invoice & Check-out"
+msgstr "Tagih & Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__invoice_partner_id
+msgid "Invoice To"
+msgstr "Tagihkan Ke"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_checkout_wizard__city_ledger
+#: model:ir.model.fields,help:athera_hotel.field_sale_order__athera_city_ledger
+msgid ""
+"Invoiced to a company or travel agent and paid later: check-out does not ask"
+" for payment."
+msgstr "Ditagihkan ke perusahaan atau travel agent dan dibayar kemudian: check-out tidak meminta pembayaran."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_is_follower
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_is_follower
+msgid "Is Follower"
+msgstr "Pengikut"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__is_foreign
+msgid "Is Foreign"
+msgstr "Asing"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_checkin_wizard__id_type__ktp
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__id_type__ktp
+msgid "KTP"
+msgstr "KTP"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__is_last
+msgid "Last Rooms"
+msgstr "Kamar Terakhir"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__write_uid
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__write_date
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__guest_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__guest_id
+msgid "Main Guest"
+msgstr "Tamu Utama"
+
+#. module: athera_hotel
+#: model:res.groups,name:athera_hotel.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "Mark Clean"
+msgstr "Tandai Bersih"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "Mark Dirty"
+msgstr "Tandai Kotor"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "Mark Inspected"
+msgstr "Tandai Diperiksa"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_apoa_list
+msgid "Mark Reported"
+msgstr "Tandai Sudah Dilaporkan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Ikon Material Symbols mis. checklist"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_sale_order__athera_commission
+msgid "Memo only: the OTA or agent commission."
+msgstr "Catatan saja: komisi OTA atau agen."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_has_error
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid ""
+"More than 30 nights: a monthly rental is not a hotel service for PBJT — "
+"check the taxes."
+msgstr "Lebih dari 30 malam: sewa bulanan bukan jasa perhotelan untuk PBJT — periksa pajaknya."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_tag__name
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__nationality_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__nationality_id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Nationality"
+msgstr "Kewarganegaraan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_search
+msgid "Night"
+msgstr "Malam"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_audit
+#: model:ir.model,name:athera_hotel.model_athera_hotel_audit_wizard
+#: model:ir.ui.menu,name:athera_hotel.menu_audit_run
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_wizard_form
+msgid "Night Audit"
+msgstr "Audit Malam"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_audits
+#: model:ir.ui.menu,name:athera_hotel.menu_audits
+msgid "Night Audits"
+msgstr "Audit Malam"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/audit.py:0
+msgid "Night audit %s"
+msgstr "Audit malam %s"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__nights
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_nights
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_list
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_list
+msgid "Nights"
+msgstr "Malam"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__nights_posted
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__nights_posted
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__nights_posted
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_form
+msgid "Nights Posted"
+msgstr "Malam Dibukukan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:res.groups.privilege,placeholder:athera_hotel.res_groups_privilege_athera_hotel
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "No confirmed room left to check in on %s."
+msgstr "Tidak ada lagi kamar terkonfirmasi untuk check-in di %s."
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__no_show
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__no_show
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "No-show"
+msgstr "No-show"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "No-show Fee"
+msgstr "Biaya No-show"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__no_show_fee
+msgid "No-show Fee Charged"
+msgstr "Biaya No-show Ditagih"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__no_show_ids
+msgid "No-show Stays"
+msgstr "Kamar No-show"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__no_show_count
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_list
+msgid "No-shows"
+msgstr "No-show"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Not Cancelled"
+msgstr "Tidak Dibatalkan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Not Yet Reported"
+msgstr "Belum Dilaporkan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "Not enough free rooms for %(order)s: %(detail)s"
+msgstr "Kamar kosong tidak cukup untuk %(order)s: %(detail)s"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "Not enough free rooms:"
+msgstr "Kamar kosong tidak cukup:"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__note
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__message_needaction_counter
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_stay__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang perlu tindakan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__message_has_error_counter
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_stay__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan gagal terkirim"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__ota
+msgid "OTA"
+msgstr "OTA"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_agent_name
+msgid "OTA / Agent"
+msgstr "OTA / Agen"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_occupancy
+#: model:ir.ui.menu,name:athera_hotel.menu_occupancy
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_graph
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_list
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_pivot
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "Occupancy"
+msgstr "Okupansi"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__occupancy
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__occupancy
+msgid "Occupancy (%)"
+msgstr "Okupansi (%)"
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_occupancy
+msgid ""
+"Occupancy = rooms sold ÷ rooms available (out-of-order rooms excluded); ADR = room revenue ÷ rooms sold;\n"
+"               RevPAR = room revenue ÷ rooms available. The overview shows the exact figures for the month."
+msgstr ""
+"Okupansi = kamar terjual ÷ kamar tersedia (kamar rusak tidak dihitung); ADR = pendapatan kamar ÷ kamar terjual;\n"
+"               RevPAR = pendapatan kamar ÷ kamar tersedia. Ringkasan menampilkan angka tepat untuk bulan berjalan."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__occupancy_month
+msgid "Occupancy This Month (%)"
+msgstr "Okupansi Bulan Ini (%)"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__occupancy_today
+msgid "Occupancy Tonight (%)"
+msgstr "Okupansi Malam Ini (%)"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__board_status__occupied
+msgid "Occupied"
+msgstr "Terisi"
+
+#. module: athera_hotel
+#: model:ir.model.constraint,message:athera_hotel.constraint_athera_hotel_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ringkasan per perusahaan."
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_rooms
+msgid "One record per physical room: number, floor and room type."
+msgstr "Satu data per kamar fisik: nomor, lantai, dan tipe kamar."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Only a confirmed stay can be checked in."
+msgstr "Hanya kamar terkonfirmasi yang bisa check-in."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/room.py:0
+msgid "Only a hotel manager can mark a room inspected."
+msgstr "Hanya manajer hotel yang bisa menandai kamar diperiksa."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "Only a hotel manager can waive the no-show fee."
+msgstr "Hanya manajer hotel yang bisa membebaskan biaya no-show."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__city_ledger_open
+msgid "Open City Ledger"
+msgstr "City Ledger Terbuka"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__order_id
+msgid "Order"
+msgstr "Pesanan"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_checkin_wizard__id_type__other
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__id_type__other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__other_guests
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__other_guests
+msgid "Other Guests"
+msgstr "Tamu Lain"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Other guests"
+msgstr "Tamu lain"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkout_wizard_form
+msgid ""
+"Other rooms of this reservation stay in house: the folio is invoiced when "
+"the last room checks out."
+msgstr "Kamar lain di reservasi ini masih menginap: folio ditagih saat kamar terakhir check-out."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__block_ids
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_room__board_status__out_of_order
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "Out of Order"
+msgstr "Rusak"
+
+#. module: athera_hotel
+#: model:ir.ui.menu,name:athera_hotel.menu_overview
+msgid "Overview"
+msgstr "Ringkasan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "PBJT Jasa Perhotelan"
+msgstr "PBJT Jasa Perhotelan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__journal_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__journal_id
+msgid "Paid With"
+msgstr "Dibayar Dengan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_pbjt_tax_id
+msgid "Pajak PBJT"
+msgstr "Pajak PBJT"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_checkin_wizard__id_type__passport
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__id_type__passport
+msgid "Passport"
+msgstr "Paspor"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_apoa_list
+msgid "Passport Number"
+msgstr "Nomor Paspor"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_account_payment
+msgid "Payment"
+msgstr "Pembayaran"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "Payments"
+msgstr "Pembayaran"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "Period"
+msgstr "Periode"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__phone
+msgid "Phone / WhatsApp"
+msgstr "Telepon / WA"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_list
+msgid "Posted"
+msgstr "Dibukukan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_wizard_form
+msgid ""
+"Posts one night for every in-house room, marks guests who did not arrive as "
+"no-show and moves the hotel date to the next day."
+msgstr "Membukukan satu malam untuk setiap kamar terisi, menandai tamu yang tidak datang sebagai no-show, dan memajukan tanggal hotel ke hari berikutnya."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_form_view
+msgid "Price"
+msgstr "Harga"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__price_night
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "Price per Night"
+msgstr "Harga per Malam"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_product_template
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__room_type_tmpl_id
+msgid "Product Template"
+msgstr "Templat Produk"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__athera_hotel_stay__state__draft
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_hotel_status__draft
+msgid "Quotation"
+msgstr "Penawaran"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Quotations"
+msgstr "Penawaran"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: athera_hotel
+#: model:res.groups,name:athera_hotel.group_receptionist
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "Receptionist"
+msgstr "Resepsionis"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid ""
+"Regional tax on hotel services (UU 1/2022 HKPD, at most 10 %). Room types "
+"get the PBJT tax; PKP hotels use PPN instead."
+msgstr "Pajak daerah atas jasa perhotelan (UU 1/2022 HKPD, paling tinggi 10%). Tipe kamar memakai pajak PBJT; hotel PKP memakai PPN."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Register the main guest: name, nationality and ID number."
+msgstr "Daftarkan tamu utama: nama, kewarganegaraan, dan nomor identitas."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Registration"
+msgstr "Registrasi"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Registration Card"
+msgstr "Kartu Registrasi"
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_foreign_guests
+msgid ""
+"Report every foreign guest in the Imigrasi APOA application within 24 hours "
+"of check-in, then mark them reported here."
+msgstr "Laporkan setiap tamu asing di aplikasi APOA Imigrasi dalam 24 jam setelah check-in, lalu tandai sudah dilaporkan di sini."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid "Reported"
+msgstr "Dilaporkan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__apoa_reported_uid
+msgid "Reported By"
+msgstr "Dilaporkan Oleh"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__apoa_reported_date
+msgid "Reported to Imigrasi"
+msgstr "Dilaporkan ke Imigrasi"
+
+#. module: athera_hotel
+#: model:ir.ui.menu,name:athera_hotel.menu_reporting
+msgid "Reports"
+msgstr "Laporan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__order_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__order_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__order_id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Reservation"
+msgstr "Reservasi"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_reservations
+#: model:ir.ui.menu,name:athera_hotel.menu_reservations
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_calendar
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_list
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+msgid "Reservations"
+msgstr "Reservasi"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__activity_user_id
+msgid "Responsible User"
+msgstr "Penanggung Jawab"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__revpar
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "RevPAR"
+msgstr "RevPAR"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__revpar_month
+msgid "RevPAR This Month"
+msgstr "RevPAR Bulan Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_list
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_list
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_list
+msgid "Revenue"
+msgstr "Pendapatan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__room_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__room_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__room_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__room_id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_checkin_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Room"
+msgstr "Kamar"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid ""
+"Room %(room)s is already taken or out of order between %(start)s and "
+"%(end)s."
+msgstr "Kamar %(room)s sudah terisi atau rusak antara %(start)s dan %(end)s."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid "Room %(room)s is not a %(type)s."
+msgstr "Kamar %(room)s bukan %(type)s."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/room.py:0
+msgid "Room %s has guests in this period: move them first."
+msgstr "Kamar %s ada tamu di periode ini: pindahkan dulu."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Room %s is not clean yet: tick the confirmation to use it."
+msgstr "Kamar %s belum bersih: centang konfirmasi untuk memakainya."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkin.py:0
+msgid "Room %s is not free for these nights."
+msgstr "Kamar %s tidak kosong untuk malam-malam ini."
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_room_board
+msgid "Room Board"
+msgstr "Papan Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_room_count
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_room_count
+msgid "Room Count"
+msgstr "Jumlah Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__room_dirty
+msgid "Room Dirty"
+msgstr "Kamar Kotor"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_room_tag
+msgid "Room Feature"
+msgstr "Fasilitas Kamar"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_room_tags
+#: model:ir.ui.menu,name:athera_hotel.menu_room_tags
+msgid "Room Features"
+msgstr "Fasilitas Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__room_amount
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__room_nights
+msgid "Room Nights"
+msgstr "Malam Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__name
+msgid "Room Number"
+msgstr "Nomor Kamar"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_athera_hotel_room_block
+msgid "Room Out of Order"
+msgstr "Kamar Rusak"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_room_plan
+#: model:ir.ui.menu,name:athera_hotel.menu_room_plan
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_calendar
+msgid "Room Plan"
+msgstr "Rencana Kamar"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_room_revenue
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__room_revenue
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__revenue
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__revenue
+#: model:ir.ui.menu,name:athera_hotel.menu_revenue
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_graph
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_pivot
+msgid "Room Revenue"
+msgstr "Pendapatan Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_overview__room_revenue_month
+msgid "Room Revenue This Month"
+msgstr "Pendapatan Kamar Bulan Ini"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__board_status
+msgid "Room Status"
+msgstr "Status Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order_line__athera_stay_id
+msgid "Room Stay"
+msgstr "Kamar Menginap"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__room_type_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__room_type_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__room_type_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__room_type_id
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_is_room_type
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_is_room_type
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Room Type"
+msgstr "Tipe Kamar"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_room_types
+#: model:ir.ui.menu,name:athera_hotel.menu_room_types
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_search_view
+msgid "Room Types"
+msgstr "Tipe Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.constraint,message:athera_hotel.constraint_athera_hotel_room_name_company_unique
+msgid "Room numbers must be unique per hotel."
+msgstr "Nomor kamar harus unik per hotel."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "Room revenue"
+msgstr "Pendapatan kamar"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/product.py:0
+msgid "Room type %s must be a service invoiced on delivered nights."
+msgstr "Tipe kamar %s harus berupa jasa yang ditagih per malam terpakai."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/product.py:0
+#: code:addons/athera_hotel/models/sale_order.py:0
+#: model:ir.actions.act_window,name:athera_hotel.action_rooms
+#: model:ir.model.fields,field_description:athera_hotel.field_product_product__athera_room_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_product_template__athera_room_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_stay_ids
+#: model:ir.ui.menu,name:athera_hotel.menu_rooms
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "Rooms"
+msgstr "Kamar"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__rooms_available
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__rooms_available
+msgid "Rooms Available"
+msgstr "Kamar Tersedia"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_room_count
+msgid "Rooms Booked"
+msgstr "Kamar Dipesan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__stay_ids
+msgid "Rooms Checking Out"
+msgstr "Kamar yang Check-out"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_daily__rooms_sold
+msgid "Rooms Sold"
+msgstr "Kamar Terjual"
+
+#. module: athera_hotel
+#: model:ir.actions.report,name:athera_hotel.action_report_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+msgid "Rooms to Clean"
+msgstr "Kamar yang Harus Dibersihkan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__user_id
+msgid "Run By"
+msgstr "Dijalankan Oleh"
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_audit_wizard
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_audit_wizard_form
+msgid "Run Night Audit"
+msgstr "Jalankan Audit Malam"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_sale_order
+msgid "Sales Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_hotel
+#: model:ir.model,name:athera_hotel.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Pesanan Penjualan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "Send Booking Confirmation"
+msgstr "Kirim Konfirmasi Reservasi"
+
+#. module: athera_hotel
+#: model_terms:ir.actions.act_window,help:athera_hotel.action_reservations
+msgid ""
+"Set arrival and departure, add rooms, confirm, then check the guests in."
+msgstr "Isi tanggal tiba dan berangkat, tambahkan kamar, konfirmasi, lalu check-in tamunya."
+
+#. module: athera_hotel
+#: model:ir.actions.act_window,name:athera_hotel.action_hotel_settings
+#: model:ir.ui.menu,name:athera_hotel.menu_settings
+msgid "Settings"
+msgstr "Pengaturan"
+
+#. module: athera_hotel
+#: model:ir.module.module,summary:base.module_athera_hotel
+msgid ""
+"Small hotels, guest houses, villas: reservations, check-in/out, folio, "
+"housekeeping, night audit"
+msgstr "Hotel kecil, guest house, dan villa: reservasi, check-in/out, folio, housekeeping, audit malam"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_daily_list
+msgid "Sold"
+msgstr "Terjual"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_night_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Source"
+msgstr "Sumber"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__special_request
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_special_request
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_form
+msgid "Special Request"
+msgstr "Permintaan Khusus"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_stay__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_search
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: tenggat sudah lewat\n"
+"Hari ini: aktivitas jatuh hari ini\n"
+"Direncanakan: aktivitas mendatang."
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkin_wizard__stay_id
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__stay_id
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "Stay"
+msgstr "Menginap"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__stay_count
+msgid "Stay Count"
+msgstr "Jumlah Menginap"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_night__state
+#: model:ir.model.fields,field_description:athera_hotel.field_sale_order__athera_hotel_status
+msgid "Stay Status"
+msgstr "Status Menginap"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/res_partner.py:0
+#: code:addons/athera_hotel/models/room.py:0
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room__stay_ids
+#: model:ir.model.fields,field_description:athera_hotel.field_res_partner__athera_stay_count
+#: model:ir.model.fields,field_description:athera_hotel.field_res_users__athera_stay_count
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_partner_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_graph
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_stay_pivot
+msgid "Stays"
+msgstr "Menginap"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__posted_stay_ids
+msgid "Stays Posted"
+msgstr "Kamar Dibukukan"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_res_config_settings__athera_pbjt_rate
+msgid "Tarif PBJT (%)"
+msgstr "Tarif PBJT (%)"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid "Taxes"
+msgstr "Pajak"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_audit_wizard__date
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_overview__hotel_date
+#: model:ir.model.fields,help:athera_hotel.field_res_company__athera_hotel_date
+#: model:ir.model.fields,help:athera_hotel.field_res_config_settings__athera_hotel_date
+msgid ""
+"The business date of the front office: the next night audit runs for this "
+"date and moves it one day."
+msgstr "Tanggal bisnis front office: audit malam berikutnya berjalan untuk tanggal ini lalu memajukannya satu hari."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid ""
+"The business date: the next night audit posts this night and moves it one "
+"day."
+msgstr "Tanggal bisnis: audit malam berikutnya membukukan malam ini dan memajukannya satu hari."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/checkout.py:0
+msgid "The folio still has a balance: it cannot be checked out."
+msgstr "Folio masih ada sisa tagihan: belum bisa check-out."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.res_config_settings_view_form
+msgid ""
+"The night audit charges the first night to guests who do not arrive "
+"(managers may waive it)."
+msgstr "Audit malam menagih malam pertama kepada tamu yang tidak datang (manajer bisa membebaskannya)."
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_res_company__athera_hotel_no_show_fee
+#: model:ir.model.fields,help:athera_hotel.field_res_config_settings__athera_hotel_no_show_fee
+msgid "The night audit charges the first night to no-show guests."
+msgstr "Audit malam menagih malam pertama kepada tamu no-show."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "The night of %s has already been audited."
+msgstr "Malam %s sudah diaudit."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/wizard/night_audit.py:0
+msgid "The night of %s has not come yet."
+msgstr "Malam %s belum tiba."
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/room.py:0
+msgid "The out-of-order period must end after it starts."
+msgstr "Periode rusak harus berakhir setelah dimulai."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.product_template_form_view
+msgid ""
+"The sales price is the price per night. Seasons, weekends\n"
+"                                and corporate rates are pricelist rules; the arrival date's rule prices the whole stay."
+msgstr ""
+"Harga jual adalah harga per malam. Musim, akhir pekan,\n"
+"                                dan tarif korporat diatur di aturan daftar harga; aturan pada tanggal tiba berlaku untuk seluruh masa menginap."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_hotel
+#: model:ir.model.constraint,message:athera_hotel.constraint_athera_hotel_room_tag_name_unique
+msgid "This feature already exists."
+msgstr "Fasilitas ini sudah ada."
+
+#. module: athera_hotel
+#: model:ir.model.constraint,message:athera_hotel.constraint_athera_hotel_audit_date_company_unique
+msgid "This hotel date has already been audited."
+msgstr "Tanggal hotel ini sudah diaudit."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "To Do"
+msgstr "Tugas"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_checkout_wizard__amount_due
+msgid "To Pay Now"
+msgstr "Dibayar Sekarang"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "Today"
+msgstr "Hari Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "Tonight"
+msgstr "Malam Ini"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__agent
+msgid "Travel Agent"
+msgstr "Travel Agent"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_housekeeping
+msgid "Type"
+msgstr "Jenis"
+
+#. module: athera_hotel
+#: model:ir.model.fields,help:athera_hotel.field_athera_hotel_room__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada data."
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_confirmation_document
+msgid "Untaxed"
+msgstr "Sebelum Pajak"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_room_block__date_to
+msgid "Until"
+msgstr "Sampai"
+
+#. module: athera_hotel
+#: model:athera.hotel.room.tag,name:athera_hotel.room_tag_view
+msgid "View"
+msgstr "Pemandangan"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__walk_in
+msgid "Walk-in"
+msgstr "Walk-in"
+
+#. module: athera_hotel
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit__warnings
+#: model:ir.model.fields,field_description:athera_hotel.field_athera_hotel_audit_wizard__warnings
+msgid "Warnings"
+msgstr "Peringatan"
+
+#. module: athera_hotel
+#: model:ir.model.fields.selection,name:athera_hotel.selection__sale_order__athera_source__website
+msgid "Website"
+msgstr "Situs Web"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/stay.py:0
+msgid "Yes"
+msgstr "Ya"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "arrivals"
+msgstr "kedatangan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "athera_hotel_order_id"
+msgstr "athera_hotel_order_id"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "departures"
+msgstr "keberangkatan"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "dirty rooms"
+msgstr "kamar kotor"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_room_form
+msgid "e.g. 101"
+msgstr "mis. 101"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "foreign guests not reported"
+msgstr "tamu asing belum dilaporkan"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/res_partner.py:0
+msgid "guest_id"
+msgstr "guest_id"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_overview_kanban
+msgid "in house"
+msgstr "menginap"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_kanban
+msgid "night(s)"
+msgstr "malam"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.report_registration
+msgid "night(s))"
+msgstr "malam)"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_order_form
+msgid "nights)"
+msgstr "malam)"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/sale_order.py:0
+msgid "order_id"
+msgstr "order_id"
+
+#. module: athera_hotel
+#: model_terms:ir.ui.view,arch_db:athera_hotel.view_reservation_kanban
+msgid "room(s),"
+msgstr "kamar,"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/room.py:0
+msgid "room_id"
+msgstr "room_id"
+
+#. module: athera_hotel
+#. odoo-python
+#: code:addons/athera_hotel/models/product.py:0
+msgid "room_type_id"
+msgstr "room_type_id"

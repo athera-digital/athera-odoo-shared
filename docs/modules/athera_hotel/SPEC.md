@@ -148,3 +148,17 @@ ledger, room → *Kotor*; glue: POS *Tagih ke kamar* only for in-house guests, P
 check-out, revenue booked once; PBJT on room nights in the PBJT recap; occupancy / ADR / RevPAR from a fixed set of stays;
 APOA list + XLSX; access (housekeeping cannot read amounts or ID numbers); company isolation; view helper (list / form /
 kanban / calendar / pivot / graph / search load, menus open as Resepsionis), overview figures; clean uninstall.
+
+## Build notes (H.2, 2026-12-20)
+Where the build differs from the text above, and why:
+- **City ledger** is a field on the reservation (*City ledger*), default on for source *Korporat* / *Travel agent* or an
+  invoice address that Odoo counts as a company — Odoo 20 computes `res.partner.is_company` from the NPWP, so "invoice
+  address is a company" alone is not reliable.
+- **Room type taxes**: a new room type gets the company PBJT tax *instead of* the default sales tax (a PKP hotel adds PPN
+  by hand), so PBJT is not stacked on a default PPN.
+- **POS charge to room**: the cashier picks the in-house guest as the customer (CE customer search); the server refuses
+  anyone not checked in and links the order to the stay. No room picker in the POS screen (no POS JavaScript).
+  POS charges are paid by the guest at check-out even when the folio is city ledger; if the POS session is still open
+  the check-out payment is a credit that settles the receivable when the session closes.
+- **Source** is a fixed selection (walk-in, telepon / WA, OTA, travel agent, korporat, website); no *Sumber* menu.
+- **Reports** (`athera.hotel.night`, `athera.hotel.daily`) are query models (`_table_sql`), not database views.

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_audit_list" model="ir.ui.view">
+        <field name="name">athera.hotel.audit.list</field>
+        <field name="model">athera.hotel.audit</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="date"/>
+                <field name="nights_posted" sum="Nights"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="room_revenue" sum="Revenue"/>
+                <field name="occupancy" widget="float" digits="[16, 1]"/>
+                <field name="no_show_count" sum="No-shows"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_audit_form" model="ir.ui.view">
+        <field name="name">athera.hotel.audit.form</field>
+        <field name="model">athera.hotel.audit</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="nights_posted"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="room_revenue"/>
+                            <field name="rooms_available"/>
+                            <field name="occupancy" widget="float" digits="[16, 1]"/>
+                            <field name="no_show_count"/>
+                            <field name="no_show_fee"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not warnings"><field name="warnings"/></div>
+                    <notebook>
+                        <page string="Nights Posted" name="posted">
+                            <field name="posted_stay_ids">
+                                <list><field name="order_id"/><field name="room_id"/><field name="guest_id"/><field name="nights_posted"/></list>
+                            </field>
+                        </page>
+                        <page string="No-shows" name="no_shows">
+                            <field name="no_show_ids">
+                                <list><field name="order_id"/><field name="room_type_id"/><field name="partner_id"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_audits" model="ir.actions.act_window">
+        <field name="name">Night Audits</field>
+        <field name="res_model">athera.hotel.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
