@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.hotel.overview.kanban</field>
+        <field name="model">athera.hotel.overview</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <div class="d-flex align-items-baseline mb-3">
+                            <h3 class="me-3"><field name="company_id"/></h3>
+                            <span class="text-muted">Hotel date <field name="hotel_date"/></span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-3">
+                                <h5>Today</h5>
+                                <div><field name="arrivals_today"/> arrivals</div>
+                                <div><field name="departures_today"/> departures</div>
+                                <div class="fs-4"><field name="in_house"/> in house</div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>Tonight</h5>
+                                <div>Occupancy <field name="occupancy_today" widget="float" digits="[16, 1]"/> %</div>
+                                <div class="text-muted small" style="white-space: pre-line;"><field name="free_tonight"/></div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>To Do</h5>
+                                <div class="text-warning"><field name="dirty_rooms"/> dirty rooms</div>
+                                <div class="text-danger"><field name="apoa_pending"/> foreign guests not reported</div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>This Month</h5>
+                                <div>Occupancy <field name="occupancy_month" widget="float" digits="[16, 1]"/> %</div>
+                                <div>ADR <field name="adr_month"/></div>
+                                <div>RevPAR <field name="revpar_month"/></div>
+                                <div>Room revenue <field name="room_revenue_month"/></div>
+                                <div>City ledger open <field name="city_ledger_open"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_overview" model="ir.actions.server">
+        <field name="name">Front Office</field>
+        <field name="model_id" ref="model_athera_hotel_overview"/>
+        <field name="group_ids" eval="[(4, ref('group_receptionist'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+</odoo>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_night_pivot" model="ir.ui.view">
+        <field name="name">athera.hotel.night.pivot</field>
+        <field name="model">athera.hotel.night</field>
+        <field name="arch" type="xml">
+            <pivot string="Room Revenue">
+                <field name="date" interval="month" type="row"/>
+                <field name="source" type="col"/>
+                <field name="room_nights" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="adr" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_night_graph" model="ir.ui.view">
+        <field name="name">athera.hotel.night.graph</field>
+        <field name="model">athera.hotel.night</field>
+        <field name="arch" type="xml">
+            <graph string="Room Revenue" type="bar" stacked="1">
+                <field name="date" interval="month"/>
+                <field name="room_type_id"/>
+                <field name="revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_night_list" model="ir.ui.view">
+        <field name="name">athera.hotel.night.list</field>
+        <field name="model">athera.hotel.night</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="order_id"/>
+                <field name="room_id"/>
+                <field name="room_type_id"/>
+                <field name="source"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="revenue" sum="Revenue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_night_search" model="ir.ui.view">
+        <field name="name">athera.hotel.night.search</field>
+        <field name="model">athera.hotel.night</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="room_id"/>
+                <field name="room_type_id"/>
+                <filter name="date" string="Night" date="date"/>
+                <group>
+                    <filter name="group_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_room_revenue" model="ir.actions.act_window">
+        <field name="name">Room Revenue</field>
+        <field name="res_model">athera.hotel.night</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="view_daily_list" model="ir.ui.view">
+        <field name="name">athera.hotel.daily.list</field>
+        <field name="model">athera.hotel.daily</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="rooms_available" sum="Available"/>
+                <field name="rooms_sold" sum="Sold"/>
+                <field name="occupancy" widget="float" digits="[16, 1]" avg="Occupancy"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="revenue" sum="Revenue"/>
+                <field name="adr"/>
+                <field name="revpar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daily_pivot" model="ir.ui.view">
+        <field name="name">athera.hotel.daily.pivot</field>
+        <field name="model">athera.hotel.daily</field>
+        <field name="arch" type="xml">
+            <pivot string="Occupancy">
+                <field name="date" interval="month" type="row"/>
+                <field name="rooms_available" type="measure"/>
+                <field name="rooms_sold" type="measure"/>
+                <field name="occupancy" type="measure"/>
+                <field name="revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_daily_graph" model="ir.ui.view">
+        <field name="name">athera.hotel.daily.graph</field>
+        <field name="model">athera.hotel.daily</field>
+        <field name="arch" type="xml">
+            <graph string="Occupancy" type="line">
+                <field name="date" interval="day"/>
+                <field name="occupancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_daily_search" model="ir.ui.view">
+        <field name="name">athera.hotel.daily.search</field>
+        <field name="model">athera.hotel.daily</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_occupancy" model="ir.actions.act_window">
+        <field name="name">Occupancy</field>
+        <field name="res_model">athera.hotel.daily</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="help" type="html">
+            <p>Occupancy = rooms sold ÷ rooms available (out-of-order rooms excluded); ADR = room revenue ÷ rooms sold;
+               RevPAR = room revenue ÷ rooms available. The overview shows the exact figures for the month.</p>
+        </field>
+    </record>
+</odoo>

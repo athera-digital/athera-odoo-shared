@@ -1,0 +1,24 @@
+id,name,model_id,group_id/id,operation,domain
+access_room_housekeeping,athera.hotel.room housekeeping,athera.hotel.room,group_housekeeping,r,
+access_room_manager,athera.hotel.room manager,athera.hotel.room,group_manager,crud,
+access_room_comp_rule,Hotel room multi-company,athera.hotel.room,,crud,"[('company_id', 'in', company_ids)]"
+access_room_tag_user,athera.hotel.room.tag user,athera.hotel.room.tag,group_housekeeping,r,
+access_room_tag_manager,athera.hotel.room.tag manager,athera.hotel.room.tag,group_manager,crud,
+access_block_housekeeping,athera.hotel.room.block housekeeping,athera.hotel.room.block,group_housekeeping,r,
+access_block_manager,athera.hotel.room.block manager,athera.hotel.room.block,group_manager,crud,
+access_block_comp_rule,Room block multi-company,athera.hotel.room.block,,crud,"[('company_id', 'in', company_ids)]"
+access_stay_housekeeping,athera.hotel.stay housekeeping,athera.hotel.stay,group_housekeeping,r,
+access_stay_receptionist,athera.hotel.stay receptionist,athera.hotel.stay,group_receptionist,crud,
+access_stay_comp_rule,Hotel stay multi-company,athera.hotel.stay,,crud,"[('company_id', 'in', company_ids)]"
+access_audit_receptionist,athera.hotel.audit receptionist,athera.hotel.audit,group_receptionist,r,
+access_audit_manager,athera.hotel.audit manager,athera.hotel.audit,group_manager,cr,
+access_audit_comp_rule,Night audit multi-company,athera.hotel.audit,,crud,"[('company_id', 'in', company_ids)]"
+access_night_manager,athera.hotel.night manager,athera.hotel.night,group_manager,r,
+access_night_comp_rule,Room nights multi-company,athera.hotel.night,,crud,"[('company_id', 'in', company_ids)]"
+access_daily_manager,athera.hotel.daily manager,athera.hotel.daily,group_manager,r,
+access_daily_comp_rule,Daily occupancy multi-company,athera.hotel.daily,,crud,"[('company_id', 'in', company_ids)]"
+access_overview_receptionist,athera.hotel.overview receptionist,athera.hotel.overview,group_receptionist,r,
+access_overview_comp_rule,Hotel overview multi-company,athera.hotel.overview,,crud,"[('company_id', 'in', company_ids)]"
+access_checkin_receptionist,athera.hotel.checkin.wizard receptionist,athera.hotel.checkin.wizard,group_receptionist,cru,"[('create_uid', '=', user.id)]"
+access_checkout_receptionist,athera.hotel.checkout.wizard receptionist,athera.hotel.checkout.wizard,group_receptionist,cru,"[('create_uid', '=', user.id)]"
+access_audit_wizard_manager,athera.hotel.audit.wizard manager,athera.hotel.audit.wizard,group_manager,cru,"[('create_uid', '=', user.id)]"

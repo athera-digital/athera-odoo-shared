@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.athera.hotel</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="invoice_policy" position="after">
+                <field name="athera_is_room_type" invisible="not sale_ok or type == 'combo'" groups="athera_hotel.group_manager"/>
+            </field>
+            <div name="button_box" position="inside">
+                <button name="action_athera_view_rooms" type="object" class="oe_stat_button" icon="fa-bed"
+                        invisible="not athera_is_room_type" groups="athera_hotel.group_housekeeping">
+                    <field name="athera_room_count" widget="statinfo" string="Rooms"/>
+                </button>
+            </div>
+            <notebook position="inside">
+                <page string="Hotel" name="athera_hotel" invisible="not athera_is_room_type" groups="athera_hotel.group_receptionist">
+                    <group>
+                        <group string="Capacity">
+                            <field name="athera_capacity_adults"/>
+                            <field name="athera_capacity_children"/>
+                        </group>
+                        <group string="Price">
+                            <field name="athera_extra_bed_price"/>
+                            <div class="text-muted" colspan="2">The sales price is the price per night. Seasons, weekends
+                                and corporate rates are pricelist rules; the arrival date's rule prices the whole stay.</div>
+                        </group>
+                    </group>
+                    <field name="athera_room_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="floor"/>
+                            <field name="hk_status"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.athera.hotel</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="filter_to_sell" position="after">
+                <filter name="athera_is_room_type" string="Room Types" domain="[('athera_is_room_type', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_room_types" model="ir.actions.act_window">
+        <field name="name">Room Types</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('athera_is_room_type', '=', True)]</field>
+        <field name="context">{'default_athera_is_room_type': True, 'default_sale_ok': True, 'default_type': 'service', 'default_invoice_policy': 'delivery'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a room type</p>
+            <p>A room type is sold per night: its sales price is the price per night, the PBJT tax is added for you.</p>
+        </field>
+    </record>
+</odoo>

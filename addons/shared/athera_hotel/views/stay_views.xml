@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stay_list" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.list</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('checked_out', 'cancel')" decoration-danger="state == 'no_show'"
+                  decoration-info="state == 'checked_in'">
+                <field name="order_id"/>
+                <field name="guest_id"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="room_type_id"/>
+                <field name="room_id"/>
+                <field name="arrival"/>
+                <field name="departure"/>
+                <field name="nights" sum="Nights"/>
+                <field name="nights_posted" optional="hide" sum="Posted"/>
+                <field name="source" optional="show"/>
+                <field name="nationality_id" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'checked_in'"
+                       decoration-danger="state == 'no_show'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stay_apoa_list" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.list.apoa</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="not apoa_reported_date">
+                <header>
+                    <button name="action_apoa_mark_reported" type="object" string="Mark Reported"/>
+                    <button name="action_apoa_export" type="object" string="Export XLSX"/>
+                </header>
+                <field name="guest_id"/>
+                <field name="nationality_id"/>
+                <field name="id_number" string="Passport Number"/>
+                <field name="birth_date"/>
+                <field name="arrival"/>
+                <field name="departure"/>
+                <field name="room_id"/>
+                <field name="checkin_date"/>
+                <field name="apoa_reported_date"/>
+                <field name="apoa_reported_uid" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stay_form" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.form</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_checkin" type="object" string="Check-in" class="btn-primary"
+                            invisible="state != 'confirmed'" groups="athera_hotel.group_receptionist"/>
+                    <button name="action_add_charge" type="object" string="Add Charge"
+                            invisible="state != 'checked_in'" groups="athera_hotel.group_receptionist"/>
+                    <button name="action_checkout" type="object" string="Check-out" class="btn-primary"
+                            invisible="state != 'checked_in'" groups="athera_hotel.group_receptionist"/>
+                    <button name="action_registration_card" type="object" string="Registration Card"
+                            invisible="state not in ('checked_in', 'checked_out')" groups="athera_hotel.group_receptionist"/>
+                    <field name="state" widget="statusbar" statusbar_visible="confirmed,checked_in,checked_out"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_reservation" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                string="Reservation" groups="athera_hotel.group_receptionist"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Room">
+                            <field name="order_id" readonly="1"/>
+                            <field name="room_type_id" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="room_id" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="arrival" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="departure" readonly="state in ('checked_out', 'no_show', 'cancel')"/>
+                            <field name="nights"/>
+                            <field name="nights_posted"/>
+                            <field name="price_night" groups="athera_hotel.group_receptionist"/>
+                        </group>
+                        <group string="Guests">
+                            <field name="guest_id"/>
+                            <field name="other_guests"/>
+                            <field name="adults"/>
+                            <field name="children"/>
+                            <field name="extra_bed"/>
+                            <field name="nationality_id"/>
+                            <field name="is_foreign"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Registration" name="registration" groups="athera_hotel.group_receptionist">
+                            <group>
+                                <group>
+                                    <field name="id_type"/>
+                                    <field name="id_number"/>
+                                    <field name="birth_date"/>
+                                    <field name="id_document" filename="id_document_name"/>
+                                    <field name="id_document_name" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="checkin_date"/>
+                                    <field name="checkout_date"/>
+                                    <field name="apoa_reported_date" invisible="not is_foreign"/>
+                                    <field name="apoa_reported_uid" invisible="not is_foreign"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Special Request" name="request">
+                            <field name="special_request"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stay_calendar" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.calendar</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <calendar string="Room Plan" date_start="arrival" date_stop="departure" color="room_type_id" mode="month"
+                      event_open_popup="1" quick_create="0">
+                <field name="guest_id"/>
+                <field name="room_id" filters="1"/>
+                <field name="room_type_id" filters="1"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_stay_pivot" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.pivot</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <pivot string="Stays">
+                <field name="arrival" interval="month" type="row"/>
+                <field name="room_type_id" type="col"/>
+                <field name="nights" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_stay_graph" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.graph</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <graph string="Stays" type="bar">
+                <field name="arrival" interval="month"/>
+                <field name="nights" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_stay_search" model="ir.ui.view">
+        <field name="name">athera.hotel.stay.search</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="guest_id"/>
+                <field name="partner_id"/>
+                <field name="room_id"/>
+                <field name="order_id"/>
+                <field name="room_type_id"/>
+                <filter name="arriving" string="Arriving Today" domain="[('state', '=', 'confirmed'), ('arrival', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="departing" string="Departing Today" domain="[('state', '=', 'checked_in'), ('departure', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="in_house" string="In House" domain="[('state', '=', 'checked_in')]"/>
+                <filter name="no_show" string="No-show" domain="[('state', '=', 'no_show')]"/>
+                <separator/>
+                <filter name="active" string="Not Cancelled" domain="[('state', 'not in', ('cancel', 'draft'))]"/>
+                <filter name="foreign" string="Foreign Guests" domain="[('is_foreign', '=', True)]"/>
+                <filter name="not_reported" string="Not Yet Reported" domain="[('is_foreign', '=', True), ('apoa_reported_date', '=', False), ('state', 'in', ('checked_in', 'checked_out'))]"/>
+                <separator/>
+                <filter name="arrival" string="Arrival" date="arrival"/>
+                <group>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                    <filter name="group_room" string="Room" context="{'group_by': 'room_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_arrival" string="Arrival Month" context="{'group_by': 'arrival:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_room_plan" model="ir.actions.act_window">
+        <field name="name">Room Plan</field>
+        <field name="res_model">athera.hotel.stay</field>
+        <field name="view_mode">calendar,list,form,pivot,graph</field>
+        <field name="context">{'search_default_active': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_arrivals" model="ir.actions.act_window">
+        <field name="name">Arrivals</field>
+        <field name="res_model">athera.hotel.stay</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_arriving': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_departures" model="ir.actions.act_window">
+        <field name="name">Departures</field>
+        <field name="res_model">athera.hotel.stay</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_departing': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_in_house" model="ir.actions.act_window">
+        <field name="name">In House</field>
+        <field name="res_model">athera.hotel.stay</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_in_house': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_foreign_guests" model="ir.actions.act_window">
+        <field name="name">Foreign Guests (APOA)</field>
+        <field name="res_model">athera.hotel.stay</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_foreign', '=', True), ('state', 'in', ('checked_in', 'checked_out'))]</field>
+        <field name="context">{'search_default_not_reported': 1, 'create': False}</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_stay_apoa_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('view_stay_form')})]"/>
+        <field name="help" type="html">
+            <p>Report every foreign guest in the Imigrasi APOA application within 24 hours of check-in, then mark them reported here.</p>
+        </field>
+    </record>
+
+    <record id="view_charge_form" model="ir.ui.view">
+        <field name="name">sale.order.line.form.athera.hotel.charge</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Add Charge">
+                <group>
+                    <field name="order_id" readonly="1"/>
+                    <field name="athera_stay_id" readonly="1"/>
+                    <field name="product_id" required="1" domain="[('sale_ok', '=', True), ('product_tmpl_id.athera_is_room_type', '=', False)]"/>
+                    <field name="name"/>
+                    <field name="product_uom_qty"/>
+                    <field name="price_unit"/>
+                    <field name="tax_ids" widget="many2many_tags"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Add" special="save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

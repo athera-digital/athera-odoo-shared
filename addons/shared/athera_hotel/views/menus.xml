@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Hotel" sequence="27"
+              groups="athera_hotel.group_housekeeping"
+              web_icon="athera_hotel,static/description/icon.png">
+        <menuitem id="menu_front" name="Front Office" sequence="10" groups="athera_hotel.group_receptionist">
+            <menuitem id="menu_overview" name="Overview" action="action_overview" sequence="5"/>
+            <menuitem id="menu_reservations" name="Reservations" action="action_reservations" sequence="10"/>
+            <menuitem id="menu_room_plan" name="Room Plan" action="action_room_plan" sequence="20"/>
+            <menuitem id="menu_arrivals" name="Arrivals" action="action_arrivals" sequence="30"/>
+            <menuitem id="menu_departures" name="Departures" action="action_departures" sequence="40"/>
+            <menuitem id="menu_in_house" name="In House" action="action_in_house" sequence="50"/>
+            <menuitem id="menu_audit_run" name="Night Audit" action="action_audit_wizard" sequence="60"
+                      groups="athera_hotel.group_manager"/>
+        </menuitem>
+        <menuitem id="menu_housekeeping" name="Housekeeping" action="action_room_board" sequence="20"/>
+        <menuitem id="menu_reporting" name="Reports" sequence="30" groups="athera_hotel.group_receptionist">
+            <menuitem id="menu_occupancy" name="Occupancy" action="action_occupancy" sequence="10"
+                      groups="athera_hotel.group_manager"/>
+            <menuitem id="menu_revenue" name="Room Revenue" action="action_room_revenue" sequence="20"
+                      groups="athera_hotel.group_manager"/>
+            <menuitem id="menu_foreign" name="Foreign Guests (APOA)" action="action_foreign_guests" sequence="30"/>
+            <menuitem id="menu_audits" name="Night Audits" action="action_audits" sequence="40"/>
+        </menuitem>
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="athera_hotel.group_manager">
+            <menuitem id="menu_settings" name="Settings" action="action_hotel_settings" sequence="10"/>
+            <menuitem id="menu_room_types" name="Room Types" action="action_room_types" sequence="20"/>
+            <menuitem id="menu_rooms" name="Rooms" action="action_rooms" sequence="30"/>
+            <menuitem id="menu_room_tags" name="Room Features" action="action_room_tags" sequence="40"/>
+        </menuitem>
+    </menuitem>
+</odoo>

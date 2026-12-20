@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_confirmation_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <h2>Booking Confirmation <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Booked by</strong>
+                        <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name', 'phone'], 'no_marker': True}"/>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Arrival:</strong> <span t-field="o.athera_arrival"/></div>
+                        <div><strong>Departure:</strong> <span t-field="o.athera_departure"/></div>
+                        <div><strong>Nights:</strong> <span t-out="o.athera_nights"/></div>
+                        <div><strong>Source:</strong> <span t-field="o.athera_source"/></div>
+                    </div>
+                </div>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Period</th>
+                            <th class="text-end">Guests</th>
+                            <th class="text-end">Price per Night</th>
+                            <th class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.athera_stay_ids.filtered(lambda s: s.state != 'cancel')" t-as="stay">
+                            <td><span t-out="stay.room_type_id.name"/><t t-if="stay.room_id"> · <span t-out="stay.room_id.name"/></t></td>
+                            <td><span t-field="stay.arrival"/> – <span t-field="stay.departure"/></td>
+                            <td class="text-end"><span t-out="stay.adults"/> + <span t-out="stay.children"/></td>
+                            <td class="text-end"><span t-field="stay.sale_line_id.price_unit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                            <td class="text-end"><span t-field="stay.sale_line_id.price_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row justify-content-end">
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr><td>Untaxed</td><td class="text-end"><span t-field="o.amount_untaxed"/></td></tr>
+                            <tr><td>Taxes</td><td class="text-end"><span t-field="o.amount_tax"/></td></tr>
+                            <tr class="fw-bold"><td>Total</td><td class="text-end"><span t-field="o.amount_total"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <p>Check-in from <span t-out="'%02d:%02d' % divmod(round(o.company_id.athera_hotel_checkin_hour * 60), 60)"/>,
+                   check-out until <span t-out="'%02d:%02d' % divmod(round(o.company_id.athera_hotel_checkout_hour * 60), 60)"/>.</p>
+                <p t-if="o.athera_special_request"><strong>Special request:</strong> <span t-field="o.athera_special_request"/></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_confirmation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="athera_hotel.report_confirmation_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_registration">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="stay">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="stay.order_id"/>
+                    <div class="page">
+                        <h2>Guest Registration Card</h2>
+                        <table class="table table-sm mt-3">
+                            <tr><th class="w-25">Reservation</th><td><span t-out="stay.order_id.name"/></td></tr>
+                            <tr><th>Room</th><td><span t-out="stay.room_id.name"/> (<span t-out="stay.room_type_id.name"/>)</td></tr>
+                            <tr><th>Arrival – Departure</th><td><span t-field="stay.arrival"/> – <span t-field="stay.departure"/> (<span t-out="stay.nights"/> night(s))</td></tr>
+                            <tr><th>Guest</th><td><span t-out="stay.guest_id.name"/></td></tr>
+                            <tr><th>Other guests</th><td><span t-out="stay.other_guests or ''"/></td></tr>
+                            <tr><th>Nationality</th><td><span t-out="stay.nationality_id.name"/></td></tr>
+                            <tr><th>ID</th><td><span t-field="stay.sudo().id_type"/> <span t-out="stay.sudo().id_number or ''"/></td></tr>
+                            <tr><th>Birth date</th><td><span t-field="stay.sudo().birth_date"/></td></tr>
+                            <tr><th>Address</th><td><span t-field="stay.guest_id" t-options="{'widget': 'contact', 'fields': ['address', 'phone'], 'no_marker': True}"/></td></tr>
+                        </table>
+                        <p>Check-out until <span t-out="'%02d:%02d' % divmod(round(stay.company_id.athera_hotel_checkout_hour * 60), 60)"/>.
+                           I agree to pay all charges of my stay.</p>
+                        <div class="row mt-5">
+                            <div class="col-6"><div style="height: 70px;"/>Guest signature</div>
+                            <div class="col-6"><div style="height: 70px;"/>Receptionist</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_housekeeping">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="o" t-value="docs[:1]"/>
+                <div class="page">
+                    <h2>Rooms to Clean</h2>
+                    <table class="table table-sm o_main_table">
+                        <thead><tr><th>Floor</th><th>Room</th><th>Type</th><th>Status</th><th>Note</th><th>Done</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda r: r.board_status in ('dirty', 'occupied')).sorted(lambda r: (r.floor or '', r.name))" t-as="room">
+                                <td><span t-out="room.floor"/></td>
+                                <td><span t-out="room.name"/></td>
+                                <td><span t-out="room.room_type_id.name"/></td>
+                                <td><span t-field="room.board_status"/></td>
+                                <td><span t-out="room.note or ''"/></td>
+                                <td>☐</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_confirmation" model="ir.actions.report">
+        <field name="name">Booking Confirmation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_hotel.report_confirmation</field>
+        <field name="print_report_name">'Booking - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('athera_hotel.group_receptionist'))]"/>
+    </record>
+
+    <record id="action_report_registration" model="ir.actions.report">
+        <field name="name">Guest Registration Card</field>
+        <field name="model">athera.hotel.stay</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_hotel.report_registration</field>
+        <field name="print_report_name">'Registration - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_athera_hotel_stay"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('athera_hotel.group_receptionist'))]"/>
+    </record>
+
+    <record id="action_report_housekeeping" model="ir.actions.report">
+        <field name="name">Rooms to Clean</field>
+        <field name="model">athera.hotel.room</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_hotel.report_housekeeping</field>
+        <field name="print_report_name">'Housekeeping - %s' % time.strftime('%Y-%m-%d')</field>
+        <field name="binding_model_id" ref="model_athera_hotel_room"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

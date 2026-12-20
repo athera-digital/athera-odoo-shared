@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_checkout_wizard_form" model="ir.ui.view">
+        <field name="name">athera.hotel.checkout.wizard.form</field>
+        <field name="model">athera.hotel.checkout.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Check-out">
+                <group>
+                    <group>
+                        <field name="order_id" readonly="1"/>
+                        <field name="stay_ids" widget="many2many_tags"/>
+                        <field name="invoice_partner_id"/>
+                        <field name="city_ledger"/>
+                        <field name="is_last" invisible="1"/>
+                    </group>
+                    <group name="amounts">
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="nights_posted"/>
+                        <field name="room_amount"/>
+                        <field name="extras_amount"/>
+                        <field name="deposit_amount"/>
+                        <field name="folio_balance"/>
+                        <field name="amount_due" class="fw-bold"/>
+                        <field name="journal_id" invisible="amount_due &lt;= 0" required="amount_due &gt; 0"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="is_last">
+                    Other rooms of this reservation stay in house: the folio is invoiced when the last room checks out.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="not city_ledger or not is_last">
+                    City ledger: the invoice goes to the company and is paid later.
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Invoice &amp; Check-out" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
