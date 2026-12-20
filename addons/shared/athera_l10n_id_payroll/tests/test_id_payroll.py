@@ -10,8 +10,7 @@ NOV = date(2026, 11, 1)
 DEC = date(2026, 12, 1)
 
 
-@tagged("post_install", "-at_install")
-class TestIdPayroll(AccountTestInvoicingCommon):
+class IdPayrollCase(AccountTestInvoicingCommon):
     @classmethod
     @AccountTestInvoicingCommon.setup_country("id")
     def setUpClass(cls):
@@ -80,7 +79,9 @@ class TestIdPayroll(AccountTestInvoicingCommon):
     def _amount(self, slip, code):
         return sum(slip.line_ids.filtered(lambda line: line.code == code).mapped("amount"))
 
-    # ------------------------------------------------------------------ tests
+
+@tagged("post_install", "-at_install")
+class TestIdPayroll(IdPayrollCase):
     def test_rates_and_ptkp(self):
         Rate = self.env["athera.payroll.rate"]
         self.assertEqual(Rate._bracket_rate("ter_a", 5_400_000, NOV), 0)

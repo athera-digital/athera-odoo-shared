@@ -36,6 +36,7 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,computed,confirmed,paid"/>
                 </header>
                 <sheet>
+                    <div name="button_box" class="oe_button_box"/>
                     <div class="oe_title">
                         <h1><field name="employee_id" readonly="stage != 'draft'"/></h1>
                         <h3><field name="number" invisible="not number"/></h3>
