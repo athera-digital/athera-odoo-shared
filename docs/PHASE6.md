@@ -69,6 +69,49 @@ R, P and C get their own audit + plan section (like H below) when they start.
 4. Demo company is non-PKP UMKM (PPh Final 0.5 % + PBJT 10 %).
 5. OTA, booking engine and door locks out of Phase 6.
 
+## R — Rental
+
+Target: car / motorbike rental (*rental mobil / motor*, with or without driver) and equipment rental (event, camera,
+construction tools) as a vertical. Equipment rental is already covered by `athera_rental` (B5, demo *Sewa Demo
+Athera*); track R adds what vehicles need and the onboarding vertical.
+
+### What Odoo 20 CE + Athera already cover (image `20.0-0.18.0`)
+| Need | Module | Note |
+|---|---|---|
+| Rental order, price per hour / day / week / month, availability per serial, pick-up / return, deposit, late + damage fee | `athera_rental` (B5) | Vehicle = rental product tracked by serial (one serial per unit, e.g. plate number) |
+| Vehicles: plate, model, odometer log, services, insurance / lease contracts with expiry reminders, costs | `fleet` (+ `fleet_maintenance`, `account_fleet` costs from vendor bills) | CE, in the image |
+| Long contracts billed monthly (corporate car lease 12 months) | `athera_sale_recurring` (B4) | Recurring order per vehicle; availability must still block the car *(gap 3)* |
+| Drivers as employees, salary / daily rate | `hr`, `athera_payroll` (B6) | Daily-paid driver = existing daily TER payroll |
+| PPN (PKP), PPh Final 0.5 % (UMKM), PPh 23 2 % withheld by corporate customers | `l10n_id`, `athera_l10n_id_pph_final`, CE withholding | Release 1 + B5 note |
+| Bank, QRIS, reconcile, reports | release 1 + Phase 5 Track A | |
+
+### Gaps
+| # | Gap | Proposal *(default)* | Size |
+|---|---|---|---|
+| 1 | Rental unit ↔ vehicle | Glue `athera_rental_fleet` (depends `athera_rental`, `fleet`; auto-install): serial ↔ `fleet.vehicle` (one-to-one, same company); vehicle form shows its rentals + utilisation; vehicle in service / with an expired STNK, KIR or insurance contract is not available (blocks like out-of-order) | S |
+| 2 | Odometer, km and fuel | Pick-up / return wizard asks odometer + fuel level (1/8 steps) per vehicle → `fleet.vehicle.odometer` logs; product setting *km per day included* + *price per extra km*; *fuel fee per 1/8 short*; fees added as lines on return (waivable by a manager like late fees) | S |
+| 3 | Monthly contracts for vehicles | Rental order *Kontrak bulanan*: period of N months on one order, invoiced monthly by `athera_sale_recurring` (glue `athera_rental_recurring`, auto-install) while the vehicle stays blocked for the whole contract; replacement car during service = swap serial on the order with a log line | M |
+| 4 | With driver (*dengan sopir*) | Rental line option *Dengan sopir*: driver fee per day (service product), driver (`hr.employee` tagged *Sopir*) per order, no double-booking of a driver, driver overtime per hour beyond 12 h/day *(default)*; out-of-town allowance as a manual line | S |
+| 5 | Traffic fines, tolls, parking after return | Manual *Biaya tambahan* lines on the order after return (tol, parkir, tilang ETLE) → extra invoice; no API | — |
+| 6 | Onboarding | Question bank `rental` × 4 divisions (vehicles vs equipment, with driver, monthly contracts, deposit, PPh 23 customers) + engine rules → `athera_rental` + glues + `fleet` | S |
+| 7 | GPS tracking, online booking, e-KTP verification | Not in Phase 6 | — |
+
+### Plan (one check per step)
+| Step | Work | Check |
+|---|---|---|
+| R.1 | This plan + SPEC/REFERENCES `docs/modules/athera_rental_fleet/` (glue covers gaps 1, 2, 4) + `athera_rental_recurring` (gap 3) + CE tests of `fleet`, `fleet_maintenance`, `account_fleet`, `hr_fleet` on our image | CE tests on `20.0-0.18.0` → 0 failed / 0 errors; SPEC defaults owner "ok default" |
+| R.2 | `athera_rental_fleet` + `athera_rental_recurring` | `make test` 0 failed: serial ↔ vehicle unique per company, vehicle in service / expired document not available, odometer + fuel logged on pick-up / return, extra-km and fuel fees, driver not double-booked, driver fee + overtime, monthly contract blocks the car for N months and invoices monthly, serial swap keeps the contract, company isolation; clean uninstall; `id_ID` |
+| R.3 | Demo `scripts/demo/rental_vehicle.py`, company "Rental Mobil Demo Athera" (fictitious, *(default: non-PKP UMKM, PPh Final 0.5 %)*): 4 cars + 2 motorbikes, daily lepas kunci with extra km + fuel short, with-driver trip, 12-month corporate contract (2 invoices issued), one car in service, late return, P&L + BS | all `CHECK ok` locally, rerun ok |
+| R.4 | Release + install on `demo_prod` (owner OK) | `rental_vehicle.py` `CHECK ok` on `demo_prod`; earlier 15 demos still ok |
+| R.5 | Onboarding: question bank `rental` × 4 divisions + engine rules + expected case | athera-onboarding `make test` 0 fail, `test-odoo CASE=rental` ok |
+
+### Build defaults *(waiting for the owner)*
+1. Vehicle = `athera_rental` product tracked by serial, linked one-to-one to a CE `fleet.vehicle` (no own vehicle model).
+2. Two glues: `athera_rental_fleet` (vehicle, odometer, fuel, driver) and `athera_rental_recurring` (monthly contracts); both auto-install.
+3. Fees for extra km, fuel and driver overtime are order lines on return; a manager may waive them.
+4. Demo company is a new non-PKP UMKM "Rental Mobil Demo Athera"; *Sewa Demo Athera* (equipment) stays as is.
+5. GPS, online booking and identity verification out of Phase 6.
+
 ## Exit criterion *(default)*
 H, R and P each done per F V3 (modules + demo on `demo_prod` + question bank + engine rules); C documented and tested once
 with a throwaway corporate environment. Brief exit "second client live in a different vertical" is tracked on the Board,
