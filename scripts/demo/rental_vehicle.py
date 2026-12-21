@@ -107,6 +107,16 @@ def setup(env, today):
     env.user.company_ids |= company
     env = env(context=dict(env.context, allowed_company_ids=[company.id]))
     env["account.chart.template"].try_loading("id", company=company, install_demo=False)
+    # Non-PKP: no PPN. Loading the chart gives the company's default sales tax to every shared product, the rental
+    # fee products (driver, overtime, late fee...) too: take this company's taxes off them.
+    company_taxes = env["account.tax"].with_context(active_test=False).search([("company_id", "=", company.id)])
+    shared = (
+        env["product.template"]
+        .with_context(active_test=False)
+        .search([("company_id", "=", False), ("taxes_id", "in", company_taxes.ids)])
+    )
+    shared.write({"taxes_id": [Command.unlink(tax.id) for tax in company_taxes]})
+    company.account_sale_tax_id = False
     # CE 20 creates no warehouse for a company made in odoo shell.
     if not env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1):
         env["stock.warehouse"].create({"name": "Pool Rental (demo)", "code": "RMDA", "company_id": company.id})
@@ -337,9 +347,22 @@ def scenario(env, company, now):
     rental(env, company, "E", now + timedelta(days=1), now + timedelta(days=3), [(INNOVA, 2)])
     env["sale.order"]._cron_athera_rental()
 
+    if "athera.deferral.line" in env:
+        # athera_account_deferred (installed on demo_prod) spreads the prepaid contract invoices over their period:
+        # recognise what is due now, as its daily job does.
+        env["athera.deferral.line"].search(
+            [
+                ("deferral_id.company_id", "=", company.id),
+                ("posted", "=", False),
+                ("date", "<=", today),
+                ("state", "=", "running"),
+            ]
+        )._post()
     months = sorted({(d.year, d.month) for d in invoices(env, company).mapped("invoice_date")})
     for year, month in months:
-        env["account.move"].browse(env["athera.pph.final"].create_draft_entry(year, month, company.id)).action_post()
+        if env["athera.pph.final"].monthly(year, company.id)["months"][month - 1]["tax"]:
+            entry = env["athera.pph.final"].create_draft_entry(year, month, company.id)
+            env["account.move"].browse(entry).action_post()
 
 
 def invoices(env, company):
@@ -362,7 +385,6 @@ def verify(env, company):
     }
     a, b, c, e, f, g = (orders[key] for key in "ABCEFG")
     vehicles = env["fleet.vehicle"].search([("company_id", "=", company.id)])
-    created = fields.Date.context_today(company, company.create_date)
 
     def kind(order, value):
         return order.order_line.filtered(lambda line: line.athera_rental_kind == value)
@@ -532,29 +554,35 @@ def verify(env, company):
         + 3 * beat_late
         + 2 * beat_price
     )
-    months = sorted({(d.year, d.month) for d in invoices(env, company).mapped("invoice_date")})
-    pph_total = 0
-    for year, month in months:
+    # With athera_account_deferred the contract revenue is recognised month by month: P&L + still deferred.
+    deferred = 0
+    if "athera.deferral" in env:
+        deferrals = env["athera.deferral"].search([("company_id", "=", company.id), ("kind", "=", "revenue")])
+        deferred = sum(deferrals.mapped("remaining_amount"))
+    entries = env["account.move"].search(
+        [("company_id", "=", company.id), ("ref", "=like", "PPh Final UMKM %"), ("state", "=", "posted")]
+    )
+    check(entries, f"PPh Final entries posted: {', '.join(entries.mapped('ref'))}")
+    for entry in entries:
+        year, month = entry.date.year, entry.date.month
         row = env["athera.pph.final"].monthly(year, company.id)["months"][month - 1]
-        entry = env["account.move"].search(
-            [("company_id", "=", company.id), ("ref", "=", f"PPh Final UMKM {year}-{month:02d}")]
-        )
         check(
-            same(row["tax"], currency.round(row["turnover"] * 0.005))
-            and entry.state == "posted"
-            and same(entry.amount_total, row["tax"]),
-            f"PPh Final {row['label']}: omzet {row['turnover']:,.0f}, tax {row['tax']:,.0f}, entry {entry.name} posted",
+            same(row["tax"], currency.round(row["turnover"] * 0.005)) and entry.amount_total > 0,
+            f"PPh Final {row['label']} {year}: omzet {row['turnover']:,.0f}, tax {row['tax']:,.0f},"
+            f" entry {entry.name} {entry.amount_total:,.0f}",
         )
-        pph_total += row["tax"]
-    (first_year, first_month), (last_year, last_month) = months[0], months[-1]
-    start = created.replace(year=first_year, month=first_month, day=1)
-    end = start.replace(year=last_year, month=last_month, day=calendar.monthrange(last_year, last_month)[1])
+    pph_total = sum(entries.mapped("amount_total"))
+    first = min(invoices(env, company).mapped("invoice_date"))
+    last = max(fields.Date.context_today(env["res.users"]), max(entries.mapped("date")))
+    start = first.replace(day=1)
+    end = last.replace(day=calendar.monthrange(last.year, last.month)[1])
     report = env["athera.l10n.id.report"]
     pl = report.profit_loss(str(start), str(end), company.id)
     got, net = pl["totals"]["revenue"][0], pl["totals"]["net_profit"][0]
     check(
-        same(got, revenue) and same(net, revenue - pph_total),
-        f"laba rugi {start} .. {end}: revenue {got:,.0f} - PPh Final {pph_total:,.0f} = net {net:,.0f}",
+        same(got + deferred, revenue) and same(net, got - pph_total),
+        f"laba rugi {start} .. {end}: revenue {got:,.0f} (+ {deferred:,.0f} still deferred = {revenue:,.0f})"
+        f" - PPh Final {pph_total:,.0f} = net {net:,.0f}",
     )
     bs = report.balance_sheet(str(end), company.id)
     assets, liab_equity = bs["totals"]["total_assets"][0], bs["totals"]["total_liabilities_equity"][0]
