@@ -161,6 +161,51 @@ farmers over the weighbridge, delivery to the mill (PKS) or buyer. Mill processi
 6. Demo company is a new non-PKP UMKM "Kebun Sawit Demo Athera" (sawit); karet / kopi covered by crop settings, not a second demo.
 7. GIS, drone, mobile offline app, CPO processing and RSPO / ISPO out of Phase 6.
 
+## C — Corporate
+
+Target: clients with 31+ users (infra DECISIONS F B3), often a group of companies. Corporate is not a vertical: it is a
+way to run any vertical for a bigger client. F T7: corporate → separate server; F B4/B5: custom price from
+Rp5,000,000/month, the client pays its full server; F SLA: 24 h for critical, first response 30 min, critical fix 4 h.
+
+### What already exists (2026-12-22)
+| Need | Where | Note |
+|---|---|---|
+| Own container + own DB role, image `FROM athera-odoo` + client addons | infra `make client-new MODE=dedicated`, `make client-promote` (tested with `demo3`, 2026-12-07) | Runs on the one platform VPS; sizing fixed: workers 1, cron 1, `db_maxconn` 8, `mem_limit` 1536m *(gap 1)* |
+| Separate server | — | No second host in `athera-infra` inventory, no runbook *(gap 2)* |
+| Client registry + subscription + invoices | Athera ERP `athera_subscription` (`athera.client.instance` mode shared / dedicated) | No segment, no corporate price list, no server-cost line *(gap 3)* |
+| SLA per segment | `athera_helpdesk` (B2): SLA targets in working hours of a calendar, segment by partner tag | Not configured in Athera ERP with the F SLA table *(gap 4)* |
+| Several companies in one DB, inter-company users | CE multi-company | Reports are per company: no group P&L / balance sheet, no inter-company elimination *(gap 5)* |
+| Segment `corporate` in onboarding | athera-onboarding (DB check `umkm` / `mid` / `corporate`) | Engine does not change the recommendation for corporate *(gap 6)* |
+
+### Gaps
+| # | Gap | Proposal *(default)* | Size |
+|---|---|---|---|
+| 1 | Sizing profile | `athera-client` option `PROFILE=corporate` for dedicated clients: workers 4, cron 2, `db_maxconn` 24, `mem_limit` 4g, longer `limit_time_real` for reports; stored in `client.env`, kept by promote / resume | S |
+| 2 | Corporate server | Runbook + ansible inventory group `corporate`: same `make apply` roles (hardening, Docker, Postgres, Traefik, backup, Kuma agent) on a client-paid VPS, then `make client-new … MODE=dedicated PROFILE=corporate HOST=<host>`; backups to the same restic repo with the client tag. **Tested on the current VPS only** (throwaway client `corp1`, profile corporate); a second server is bought when the first corporate client signs | M |
+| 3 | Corporate price in Athera ERP | Field *Segmen* (UMKM / Menengah / Korporat) on `athera.client.instance`; CE pricelist *Korporat* (base from Rp5,000,000, F B4) selected on the subscription; license product *Server khusus* (price = server cost, F B5) | S |
+| 4 | SLA in Athera ERP | Data in `athera_subscription` (or a small config script): partner tags UMKM / Menengah / Korporat, 3 calendars (Mon–Fri 09–17, Mon–Sat 08–18, 24 h), SLA policies per F SLA table (first response 4 h / 2 h / 30 min; critical reach *Solved* 2 days / 1 day / 4 h); tag set from the instance segment | S |
+| 5 | Group reporting | New module `athera_consolidation` (app inside *Akuntansi* menu): consolidation group = parent + subsidiaries (same currency IDR, same CoA `l10n_id`, ownership 100 % *(default)*); consolidated trial balance, P&L and balance sheet = sum per account of the chosen companies and period; inter-company elimination = move lines whose partner is another company of the group on receivable / payable / revenue / expense, listed in a mismatch report; XLSX + PDF | M |
+| 6 | Onboarding | Segment `corporate` (or 31+ users): engine adds `athera_consolidation` when the client has 2+ companies, marks hosting *dedicated, corporate profile* and SLA *Korporat*; no new question bank | S |
+| 7 | Minority interest, foreign-currency translation, partial ownership, inter-company automatic mirroring of invoices, SSO / LDAP | Not in Phase 6 | — |
+
+### Plan (one check per step)
+| Step | Work | Check |
+|---|---|---|
+| C.1 | This plan + SPEC/REFERENCES `docs/modules/athera_consolidation/` (PSAK 110 laporan keuangan konsolidasian, public docs only) | SPEC defaults owner "ok default" |
+| C.2 | `athera_consolidation` | `make test` 0 failed: sum of two companies per account, elimination of inter-company AR/AP and revenue/expense, mismatch listed, user sees only groups whose companies are all allowed to them, clean uninstall |
+| C.3 | Demo `scripts/demo/corporate_group.py`: fictitious PKP group "Grup Demo Athera" (holding + trading + services subsidiary), inter-company sale + management fee, consolidated P&L + BS | all `CHECK ok` locally, rerun ok |
+| C.4 | Release + install on `demo_prod` (owner OK) | `corporate_group.py` `CHECK ok` on `demo_prod`; earlier 17 demos still ok |
+| C.5 | Athera ERP (athera-erp): segment field, pricelist *Korporat*, product *Server khusus*, SLA tags / calendars / policies | athera-erp `make test` 0 failed; on ERP a test ticket of a corporate client gets the 30-min target |
+| C.6 | athera-infra: `PROFILE=corporate`, runbook *Corporate server*, inventory group; throwaway `corp1` created, promoted, checked, removed (owner OK, touches production VPS) | `corp1` container limits = profile (`docker inspect`), `/web/login` 200, `client-remove` leaves no DB / role / router |
+| C.7 | athera-onboarding: corporate rules + expected case | `make test` pass, `test-odoo CASE=corporate` `CHECK ok` |
+
+### Build defaults *(default — wait for owner)*
+1. Corporate test runs on the current VPS (throwaway `corp1`); no second server until a corporate client pays for it.
+2. Consolidation only for 100 %-owned subsidiaries in IDR on the same CoA; elimination by partner = group company.
+3. Corporate price = CE pricelist in Athera ERP; the quote amount stays a manual decision (custom from Rp5,000,000).
+4. SLA = `athera_helpdesk` policies by partner tag in Athera ERP, numbers from F SLA.
+5. Demo group is PKP (corporate clients are PKP), one DB with 3 companies on `demo_prod`.
+
 ## Exit criterion *(default)*
 H, R and P each done per F V3 (modules + demo on `demo_prod` + question bank + engine rules); C documented and tested once
 with a throwaway corporate environment. Brief exit "second client live in a different vertical" is tracked on the Board,
