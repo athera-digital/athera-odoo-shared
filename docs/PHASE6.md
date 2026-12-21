@@ -103,7 +103,7 @@ Athera*); track R adds what vehicles need and the onboarding vertical.
 | R.2 ✅ 2026-12-21 | `athera_rental_fleet` + `athera_rental_recurring` (as built: SPECs §as built; renewal quotation of a contract only invoices and extends the original order) | `make test` 0 failed: serial ↔ vehicle unique per company, vehicle in service / expired document not available, odometer + fuel logged on pick-up / return, extra-km and fuel fees, driver not double-booked, driver fee + overtime, monthly contract blocks the car for N months and invoices monthly, serial swap keeps the contract, company isolation; clean uninstall; `id_ID` |
 | R.3 ✅ 2026-12-21 | Demo `scripts/demo/rental_vehicle.py`, company "Rental Mobil Demo Athera" (fictitious, *(default: non-PKP UMKM, PPh Final 0.5 %)*): 4 cars + 2 motorbikes, daily lepas kunci with extra km + fuel short, with-driver trip, 12-month corporate contract (2 invoices issued), one car in service, late return, P&L + BS | all `CHECK ok` locally, rerun ok |
 | R.4 ✅ 2026-12-21 | Release + install on `demo_prod` (owner OK) | `rental_vehicle.py` `CHECK ok` on `demo_prod`; earlier 15 demos still ok |
-| R.5 | Onboarding: question bank `rental` × 4 divisions + engine rules + expected case | athera-onboarding `make test` 0 fail, `test-odoo CASE=rental` ok |
+| R.5 ✅ 2026-12-22 | Onboarding: question bank `rental` × 4 divisions + engine rules + expected case (athera-onboarding PR #60, `v0.12.0` deployed) | athera-onboarding `make test` 82 pass 0 fail, `test-odoo CASE=rental` 4 `CHECK ok` (21 modules, 2 config values) |
 
 ### Build defaults (owner "ok default" 2026-12-21)
 1. Vehicle = `athera_rental` product tracked by serial, linked one-to-one to a CE `fleet.vehicle` (no own vehicle model).
