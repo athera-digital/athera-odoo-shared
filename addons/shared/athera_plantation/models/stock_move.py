@@ -101,6 +101,7 @@ class StockPicking(models.Model):
             raise UserError(self.env._("The stock transfer %s could not be validated.", picking.name))
         if date:
             picking.move_ids.write({"date": fields.Datetime.to_datetime(date)})
+            picking.move_ids.analytic_account_line_ids.write({"date": date})
         return picking
 
 

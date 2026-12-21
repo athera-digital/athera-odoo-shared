@@ -162,3 +162,6 @@ Where the build differs from the text above, and why:
   last capitalisation; *Jadikan TM* posts Dr asset account of the bearer-plant category / Cr TBM and confirms an
   `athera_asset` (commercial life from the crop, fiscal group `g4`). Plantation managers also get *Assets / User*.
 - **Trucks** are a free-text plate and driver on the ticket (no `fleet` dependency).
+- **Dates** (P.3): the stock moves and the analytic cost lines of a harvest sheet or work order take the document
+  date (not the validation date), so TBM capitalisation and cost per period follow the field date.
+- **Piece-rate amounts** are rounded to the company currency; the payslip rounds its lines to whole rupiah.

@@ -240,6 +240,7 @@ class TestFieldWork(PlantationCase):
         lines = self.env["account.analytic.line"].search(self.b01._analytic_domain())
         self.assertAlmostEqual(sum(lines.mapped("amount")), -6_800_000)
         self.assertEqual(self.b01._cost(D1, date(2026, 12, 31))[self.b01.id], 6_800_000)
+        self.assertEqual(set(lines.mapped("date")), {D1})  # dated like the work order
         with self.assertRaises(UserError):
             work.action_cancel()
 
