@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_harvest_list" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.list</field>
+        <field name="model">athera.plantation.harvest</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="date"/>
+                <field name="mandor_id"/>
+                <field name="total_bunches" sum="Total"/>
+                <field name="total_kg" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total_pay" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_harvest_form" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.form</field>
+        <field name="model">athera.plantation.harvest</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'" groups="athera_plantation.group_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"
+                            groups="athera_plantation.group_manager"
+                            confirm="The crop is taken out of stock again and the piece-rate pay is removed. Continue?"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="mandor_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="total_bunches"/>
+                            <field name="total_kg"/>
+                            <field name="picking_id" invisible="not picking_id" groups="stock.group_stock_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Harvest" name="lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="block_id"/>
+                                    <field name="bunches" sum="Total"/>
+                                    <field name="kg" sum="Total"/>
+                                    <field name="loose_kg" sum="Total" optional="show"/>
+                                    <field name="total_kg" sum="Total"/>
+                                    <field name="unripe" optional="show"/>
+                                    <field name="long_stalk" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Piece-rate Pay" name="pay" invisible="state != 'done'"
+                              groups="athera_plantation.group_manager">
+                            <field name="wage_ids">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="quantity"/>
+                                    <field name="basis"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="wage" sum="Total"/>
+                                    <field name="premium" sum="Total"/>
+                                    <field name="penalty" sum="Total"/>
+                                    <field name="total" sum="Total"/>
+                                </list>
+                            </field>
+                            <field name="currency_id" invisible="1"/>
+                            <group class="oe_subtotal_footer"><field name="total_pay"/></group>
+                        </page>
+                        <page string="Notes" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_harvest_calendar" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.calendar</field>
+        <field name="model">athera.plantation.harvest</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date" mode="month" color="mandor_id" quick_create="0">
+                <field name="mandor_id"/>
+                <field name="total_kg"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_harvest_search" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.search</field>
+        <field name="model">athera.plantation.harvest</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="mandor_id"/>
+                <field name="line_ids" string="Worker" filter_domain="[('line_ids.employee_id', 'ilike', self)]"/>
+                <filter name="draft" string="To Confirm" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Confirmed" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_mandor" string="Mandor" context="{'group_by': 'mandor_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_harvest" model="ir.actions.act_window">
+        <field name="name">Harvest Sheets</field>
+        <field name="res_model">athera.plantation.harvest</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record today's harvest</p>
+            <p>One sheet per mandor per day: worker, block, bunches and kg. Confirming puts the crop in stock.</p>
+        </field>
+    </record>
+
+    <!-- Harvest lines: production and productivity reports -->
+    <record id="view_harvest_line_list" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.line.list</field>
+        <field name="model">athera.plantation.harvest.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="mandor_id" optional="show"/>
+                <field name="employee_id"/>
+                <field name="afdeling_id" optional="show"/>
+                <field name="block_id"/>
+                <field name="bunches" sum="Total"/>
+                <field name="total_kg" sum="Total"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_harvest_line_pivot" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.line.pivot</field>
+        <field name="model">athera.plantation.harvest.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="block_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="total_kg" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_harvest_line_graph" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.line.graph</field>
+        <field name="model">athera.plantation.harvest.line</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date" interval="month"/>
+                <field name="total_kg" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_harvest_line_search" model="ir.ui.view">
+        <field name="name">athera.plantation.harvest.line.search</field>
+        <field name="model">athera.plantation.harvest.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="block_id"/>
+                <field name="afdeling_id"/>
+                <field name="mandor_id"/>
+                <filter name="done" string="Confirmed" domain="[('state', '=', 'done')]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_block" string="Block" context="{'group_by': 'block_id'}"/>
+                    <filter name="group_afdeling" string="Afdeling" context="{'group_by': 'afdeling_id'}"/>
+                    <filter name="group_worker" string="Worker" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_crop" string="Crop" context="{'group_by': 'crop_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_production" model="ir.actions.act_window">
+        <field name="name">Production</field>
+        <field name="res_model">athera.plantation.harvest.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_done': 1}</field>
+    </record>
+    <record id="action_productivity" model="ir.actions.act_window">
+        <field name="name">Harvester Productivity</field>
+        <field name="res_model">athera.plantation.harvest.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_done': 1, 'pivot_row_groupby': ['employee_id'], 'pivot_column_groupby': ['date:month'], 'pivot_measures': ['total_kg', 'bunches']}</field>
+    </record>
+
+    <!-- Piece-rate pay recap -->
+    <record id="view_wage_list" model="ir.ui.view">
+        <field name="name">athera.plantation.wage.list</field>
+        <field name="model">athera.plantation.wage</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="work_type"/>
+                <field name="quantity"/>
+                <field name="basis"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="wage" sum="Total"/>
+                <field name="premium" sum="Total"/>
+                <field name="penalty" sum="Total"/>
+                <field name="total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wage_pivot" model="ir.ui.view">
+        <field name="name">athera.plantation.wage.pivot</field>
+        <field name="model">athera.plantation.wage</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="employee_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_wage_search" model="ir.ui.view">
+        <field name="name">athera.plantation.wage.search</field>
+        <field name="model">athera.plantation.wage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_worker" string="Worker" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_type" string="Work Type" context="{'group_by': 'work_type'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_wage" model="ir.actions.act_window">
+        <field name="name">Piece-rate Recap</field>
+        <field name="res_model">athera.plantation.wage</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+</odoo>

@@ -1,0 +1,75 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_plantation_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 21:53+0000\n"
+"PO-Revision-Date: 2026-12-21 21:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_plantation_payroll
+#: model:ir.module.module,shortdesc:base.module_athera_plantation_payroll
+msgid "Athera Plantation - Payroll"
+msgstr "Athera Perkebunan - Penggajian"
+
+#. module: athera_plantation_payroll
+#: model:ir.module.module,description:base.module_athera_plantation_payroll
+msgid ""
+"Bridge between Athera Plantation and Athera Payroll: the daily wage and the "
+"premium (less penalties) of confirmed harvest sheets and finished field work"
+" orders in the payslip period become payslip inputs every time the payslip "
+"is computed, so a rerun replaces them and never counts twice. A harvest "
+"sheet already paid on a confirmed payslip cannot be cancelled."
+msgstr "Jembatan antara Athera Perkebunan dan Athera Penggajian: upah harian dan premi (dikurangi denda) dari BKM panen yang sudah dikonfirmasi dan perintah kerja perawatan yang sudah selesai dalam periode slip gaji menjadi input slip gaji setiap kali slip gaji dihitung, sehingga perhitungan ulang menggantikannya dan tidak pernah terhitung dua kali. BKM panen yang sudah dibayar pada slip gaji yang dikonfirmasi tidak dapat dibatalkan."
+
+#. module: athera_plantation_payroll
+#: model:ir.model.fields,field_description:athera_plantation_payroll.field_athera_payslip__display_name
+#: model:ir.model.fields,field_description:athera_plantation_payroll.field_athera_plantation_harvest__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_plantation_payroll
+#: model:athera.payroll.component,name:athera_plantation_payroll.component_piece_premium
+msgid "Harvest / Field Work Premium"
+msgstr "Premi Panen / Perawatan"
+
+#. module: athera_plantation_payroll
+#: model:ir.model,name:athera_plantation_payroll.model_athera_plantation_harvest
+msgid "Harvest Sheet"
+msgstr "BKM Panen"
+
+#. module: athera_plantation_payroll
+#: model:ir.model.fields,field_description:athera_plantation_payroll.field_athera_payslip__id
+#: model:ir.model.fields,field_description:athera_plantation_payroll.field_athera_plantation_harvest__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_plantation_payroll
+#: model:ir.model,name:athera_plantation_payroll.model_athera_payslip
+msgid "Payslip"
+msgstr "Slip Gaji"
+
+#. module: athera_plantation_payroll
+#: model:athera.payroll.component,name:athera_plantation_payroll.component_piece_wage
+msgid "Piece-rate Daily Wage"
+msgstr "Upah Harian Premi/Borongan"
+
+#. module: athera_plantation_payroll
+#: model:ir.module.module,summary:base.module_athera_plantation_payroll
+msgid ""
+"Piece-rate pay from harvest sheets and field work on the Indonesian payslip"
+msgstr "Upah premi/borongan dari BKM panen dan perawatan pada slip gaji Indonesia"
+
+#. module: athera_plantation_payroll
+#. odoo-python
+#: code:addons/athera_plantation_payroll/models/payslip.py:0
+msgid "The piece-rate pay of this sheet is already on a confirmed payslip."
+msgstr "Upah premi/borongan BKM ini sudah ada pada slip gaji yang dikonfirmasi."

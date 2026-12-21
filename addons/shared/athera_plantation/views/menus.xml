@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Plantation" web_icon="athera_plantation,static/description/icon.png" sequence="46"
+              groups="athera_plantation.group_mandor,athera_plantation.group_weighbridge"/>
+
+    <menuitem id="menu_overview" name="Overview" parent="menu_root" action="action_overview" sequence="1"
+              groups="athera_plantation.group_manager"/>
+
+    <menuitem id="menu_operations" name="Operations" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_harvest" name="Harvest" parent="menu_operations" action="action_harvest" sequence="1"
+              groups="athera_plantation.group_mandor"/>
+    <menuitem id="menu_work" name="Field Work" parent="menu_operations" action="action_work" sequence="2"
+              groups="athera_plantation.group_mandor"/>
+    <menuitem id="menu_ticket" name="Weighbridge Tickets" parent="menu_operations" action="action_ticket" sequence="3"
+              groups="athera_plantation.group_weighbridge"/>
+
+    <menuitem id="menu_farmers" name="Farmers" parent="menu_root" sequence="20" groups="athera_plantation.group_manager"/>
+    <menuitem id="menu_farmer" name="Farmers" parent="menu_farmers" action="action_farmer" sequence="1"/>
+    <menuitem id="menu_price" name="Crop Prices" parent="menu_farmers" action="action_price" sequence="2"/>
+    <menuitem id="menu_advance" name="Advances" parent="menu_farmers" action="action_advance" sequence="3"/>
+
+    <menuitem id="menu_reports" name="Reports" parent="menu_root" sequence="30" groups="athera_plantation.group_manager"/>
+    <menuitem id="menu_production" name="Production" parent="menu_reports" action="action_production" sequence="1"/>
+    <menuitem id="menu_productivity" name="Harvester Productivity" parent="menu_reports" action="action_productivity" sequence="2"/>
+    <menuitem id="menu_wage" name="Piece-rate Recap" parent="menu_reports" action="action_wage" sequence="3"/>
+    <menuitem id="menu_purchase_report" name="Farmer Purchases" parent="menu_reports" action="action_ticket_purchase" sequence="4"/>
+    <menuitem id="menu_shrink" name="Mill Shrink" parent="menu_reports" action="action_ticket_shrink" sequence="5"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="athera_plantation.group_manager"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_settings" sequence="1"/>
+    <menuitem id="menu_afdeling" name="Afdeling" parent="menu_config" action="action_afdeling" sequence="2"/>
+    <menuitem id="menu_block" name="Blocks" parent="menu_config" action="action_block" sequence="3"/>
+    <menuitem id="menu_crop" name="Crops" parent="menu_config" action="action_crop" sequence="4"/>
+    <menuitem id="menu_rate" name="Piece-rate Rules" parent="menu_config" action="action_rate" sequence="5"/>
+</odoo>
