@@ -112,6 +112,55 @@ Athera*); track R adds what vehicles need and the onboarding vertical.
 4. Demo company is a new non-PKP UMKM "Rental Mobil Demo Athera"; *Sewa Demo Athera* (equipment) stays as is.
 5. GPS, online booking and identity verification out of Phase 6.
 
+## P — Plantation
+
+Target: smallholder groups and small estates (*kebun sawit, karet, kopi*; one estate per company, up to a few thousand
+ha): blocks, field work and harvest per block and worker, piece-rate wages, purchase of crop from plasma / smallholder
+farmers over the weighbridge, delivery to the mill (PKS) or buyer. Mill processing (CPO) is not in scope.
+
+### What Odoo 20 CE + Athera already cover (image `20.0-0.19.0`)
+| Need | Module | Note |
+|---|---|---|
+| Harvested crop (TBS, lateks, kopi cherry) as stock per kg, sales to mill / buyer, invoices | `stock`, `sale_management`, `account` | Crop = storable product in kg |
+| Fertiliser, pesticide, tools purchase and issue to the field | `purchase`, `stock` | Issue by internal transfer / scrap-like consumption to a block *(gap 4)* |
+| Cost and revenue per block | CE analytic accounts + plans | One analytic account per block *(default)* |
+| Workers, daily-paid BHL, monthly staff, PPh 21 TER | `hr`, `athera_payroll` (B6), `athera_l10n_id_payroll` | Piece-rate amount enters as a *Payslip Input* component *(gap 3)* |
+| Budget per block / season | `athera_budget` | Yield and cost vs budget |
+| Fixed assets, depreciation | `athera_asset` | Mature plantations (TM) as assets *(gap 7)* |
+| PPN (PKP), PPh Final 0.5 % (UMKM), bank, QRIS, reports | release 1 + Phase 5 Track A | |
+
+### Gaps
+| # | Gap | Proposal *(default)* | Size |
+|---|---|---|---|
+| 1 | Estate structure | `athera_plantation` (own app **Perkebunan**): estate → afdeling → block (code, area ha, crop, planting year, tree count, status TBM / TM / replanting), one analytic account per block created automatically | S |
+| 2 | Harvest per block and worker | Daily harvest sheet per mandor (*Buku Kerja Mandor*): lines worker × block × quantity (janjang and/or kg, average bunch weight per block for TBS); *Konfirmasi* posts a stock receipt of the crop into the estate location with the block analytic; one sheet per mandor per day | M |
+| 3 | Piece-rate wages (*premi / borongan*) | Rate table per crop and work type: basis per day, rate per kg / janjang above basis, daily wage for basis met; monthly button *Kirim ke Payroll* sums per worker into a payslip input (glue `athera_plantation_payroll`, auto-install with `athera_payroll`); rerun replaces, never doubles | M |
+| 4 | Field work (*perawatan*) | Work order per block: type (pemupukan, semprot, piringan, pruning, sensus), workers × HK, material issued from stock (dosage per tree / ha) → cost per block on the analytic account; piece-rate rules of gap 3 also apply | S |
+| 5 | Purchase from plasma / smallholder farmers | Weighbridge ticket (*tiket timbang*): farmer, truck plate, gross, tare, net, sortasi deduction %, price per kg of the period (entered by hand, e.g. *harga TBS penetapan Disbun*); tickets → vendor bill per farmer per period; deduction of farmer advances (fertiliser on credit, loans) as bill lines; PPh 22 on purchases of plantation produce where the buyer is an appointed collector (rule checked at build) | M |
+| 6 | Delivery to mill / buyer | Delivery ticket from the estate (own + bought crop): truck, driver, estate net; mill net + mill grading entered on return → customer invoice on mill net; shrink report estate vs mill weight per trip | S |
+| 7 | Immature plantation (TBM) cost | Costs on a TBM block are capitalised (block analytic → *TBM in progress* account); button *Jadikan TM* creates an `athera_asset` with the accumulated cost and the chosen useful life (bearer plant, PSAK 16 *(checked at build)*) | S |
+| 8 | Reports and overview | Production per block / afdeling / month, ton per ha, harvester productivity, cost per kg, plasma purchase recap per farmer, yield vs `athera_budget`; overview cards | S |
+| 9 | Onboarding | Question bank `plantation` × 4 divisions (crop, own blocks vs buying from farmers, piece-rate, mill delivery, TBM) + engine rules → `athera_plantation` + glue + `athera_payroll` + `athera_asset` | S |
+| 10 | GIS maps, drone, mobile offline harvest app, mill processing, RSPO / ISPO traceability | Not in Phase 6 | — |
+
+### Plan (one check per step)
+| Step | Work | Check |
+|---|---|---|
+| P.1 ✅ 2026-12-22 | This plan + SPEC/REFERENCES `docs/modules/athera_plantation/` (public docs only; PPh 22 collector rule, PPN on agricultural produce, bearer-plant accounting checked against the regulation in force) + CE tests of `stock`, `purchase`, `sale`, `analytic`, `hr` on our image | CE tests on `20.0-0.19.0` → 0 failed / 0 errors → DB `ce_plant_p1` 0 failed, 0 error(s) of 1445; SPEC defaults owner "ok default" |
+| P.2 | `athera_plantation` + glue `athera_plantation_payroll` | `make test` 0 failed: block analytic created, one harvest sheet per mandor per day, harvest posts crop stock with block analytic, piece-rate above basis, payroll input rerun does not double, weighbridge net and sortasi, plasma bill with advance deduction, mill net invoice + shrink, TBM → TM asset with accumulated cost, company isolation; clean uninstall; `id_ID` |
+| P.3 | Demo `scripts/demo/plantation.py`, company "Kebun Sawit Demo Athera" (fictitious, *(default: non-PKP UMKM, PPh Final 0.5 %)*): 2 afdeling, 6 blocks (one TBM), 8 harvesters + 1 mandor, a month of harvest sheets, pemupukan with fertiliser issue, 5 plasma farmers over the weighbridge (one with a fertiliser advance), 3 mill deliveries, piece-rate to payroll, one block TBM → TM, P&L + BS | all `CHECK ok` locally, rerun ok |
+| P.4 | Release + install on `demo_prod` (owner OK) | `plantation.py` `CHECK ok` on `demo_prod`; earlier 16 demos still ok |
+| P.5 | Onboarding: question bank `plantation` × 4 divisions + engine rules + expected case | athera-onboarding `make test` 0 fail, `test-odoo CASE=plantation` `CHECK ok` |
+
+### Build defaults (owner "ok default" 2026-12-22)
+1. One estate per company; groups of estates = multi-company (existing).
+2. Block = own model with one CE analytic account each (no parallel cost ledger).
+3. Harvest sheet posts real stock (crop in kg); janjang count kept for TBS with an average bunch weight per block.
+4. Piece-rate goes to payroll as a payslip input via an auto-install glue, so `athera_plantation` works without payroll.
+5. Plasma price per kg is entered per period by hand (no Disbun API).
+6. Demo company is a new non-PKP UMKM "Kebun Sawit Demo Athera" (sawit); karet / kopi covered by crop settings, not a second demo.
+7. GIS, drone, mobile offline app, CPO processing and RSPO / ISPO out of Phase 6.
+
 ## Exit criterion *(default)*
 H, R and P each done per F V3 (modules + demo on `demo_prod` + question bank + engine rules); C documented and tested once
 with a throwaway corporate environment. Brief exit "second client live in a different vertical" is tracked on the Board,
