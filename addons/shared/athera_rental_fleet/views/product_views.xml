@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.athera.rental.fleet</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="athera_rental.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="athera_deposit" position="after">
+                <field name="athera_km_per_day"/>
+                <field name="athera_extra_km_price" invisible="not athera_km_per_day"/>
+                <field name="athera_fuel_fee"/>
+            </field>
+        </field>
+    </record>
+</odoo>

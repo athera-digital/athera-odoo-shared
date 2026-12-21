@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.rental.fleet</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="athera_rental.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_athera_view_vehicles" type="object" class="oe_stat_button" icon="fa-car"
+                        invisible="not athera_vehicle_count">
+                    <field name="athera_vehicle_count" widget="statinfo" string="Vehicles"/>
+                </button>
+            </xpath>
+            <field name="athera_duration_label" position="after">
+                <field name="athera_with_driver" invisible="not athera_is_rental" readonly="state == 'sale'"/>
+                <field name="athera_driver_ids" widget="many2many_tags" invisible="not athera_with_driver"
+                       required="athera_with_driver" readonly="state == 'sale' and athera_rental_status not in ('booked', 'draft')"/>
+            </field>
+            <xpath expr="//field[@name='order_line']/list/field[@name='athera_availability_warning']" position="after">
+                <field name="athera_fleet_warning" optional="show" column_invisible="not parent.athera_is_rental"
+                       decoration-warning="athera_fleet_warning"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_rental_search" model="ir.ui.view">
+        <field name="name">sale.order.search.athera.rental.fleet</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="athera_rental.view_rental_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="athera_driver_ids"/>
+                <filter name="athera_with_driver" string="With Driver" domain="[('athera_with_driver', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_driver_calendar" model="ir.ui.view">
+        <field name="name">sale.order.calendar.athera.rental.driver</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <calendar string="Driver Schedule" date_start="athera_pickup_date" date_stop="athera_return_date"
+                      mode="week" color="partner_id" event_open_popup="1" quick_create="0">
+                <field name="partner_id"/>
+                <field name="athera_driver_ids" filters="1" widget="many2many_tags"/>
+                <field name="athera_rental_status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_driver_schedule" model="ir.actions.act_window">
+        <field name="name">Driver Schedule</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('athera_is_rental', '=', True), ('athera_with_driver', '=', True), ('state', '=', 'sale')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[Command.clear(), (0, 0, {'view_mode': 'calendar', 'view_id': ref('view_driver_calendar')}), (0, 0, {'view_mode': 'list', 'view_id': ref('athera_rental.view_rental_list')})]"/>
+        <field name="search_view_id" ref="athera_rental.view_rental_search"/>
+    </record>
+</odoo>

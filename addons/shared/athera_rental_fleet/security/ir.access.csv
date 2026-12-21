@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_wizard_vehicle_user,athera.rental.wizard.vehicle user,athera.rental.wizard.vehicle,athera_rental.group_user,crud,"[('create_uid', '=', user.id)]"
+access_unit_wizard_manager,athera.rental.fleet.unit.wizard manager,athera.rental.fleet.unit.wizard,athera_rental.group_manager,crud,"[('create_uid', '=', user.id)]"

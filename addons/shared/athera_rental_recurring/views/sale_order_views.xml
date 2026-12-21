@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.rental.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="athera_rental.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <field name="athera_rental_contract" invisible="1"/>
+                <button name="action_athera_swap_unit" type="object" string="Swap Unit"
+                        invisible="not athera_rental_contract or athera_rental_status not in ('picked', 'late')"
+                        groups="athera_rental.group_user"/>
+            </header>
+        </field>
+    </record>
+
+    <record id="view_rental_search" model="ir.ui.view">
+        <field name="name">sale.order.search.athera.rental.recurring</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="athera_rental.view_rental_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="athera_rental_contract" string="Contracts" domain="[('athera_rental_contract', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

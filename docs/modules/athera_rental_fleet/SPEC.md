@@ -14,9 +14,11 @@ anyway). No own menu root: adds to *Sewa* and to the vehicle form. Defaults mark
 | `athera_rental`: rental products tracked by serial, `_athera_free_units`, `_athera_busy_lots`, pick-up / return wizard, late fee lines via `_athera_add_line` | One serial = one vehicle; availability, wizard and fee lines are extended, not copied |
 | `hr.employee` + `hr.employee.category` | Drivers = employees tagged *Sopir* (tag from data) |
 
-New fields only: `fleet.vehicle.athera_lot_id` (one-to-one with `stock.lot`), product km / fuel / driver settings,
-odometer + fuel on wizard lines and sale lines, driver on the order. New model: none *(default)*; driver bookings are
-read from confirmed orders (same approach as rental availability).
+New fields only: `fleet.vehicle.athera_lot_id` (one-to-one with `stock.lot`), product km / fuel settings, odometer
+log fields (`athera_sale_line_id`, event pick-up / return, fuel, km driven), driver fields on the order, company *driver
+hours*. No new stored business model; transient wizard models for the vehicle lines of the pick-up / return wizard and
+for *Buat unit sewa*. Driver bookings are read from confirmed orders (same approach as rental availability).
+*(As built in R.2.)*
 
 ## 2. Users and access
 No new group. *Sewa / User* reads vehicles (`fleet.fleet_group_user` implied *(default)*), logs odometers through the
@@ -38,7 +40,7 @@ Record rules = CE fleet + sale company rules.
 - Product tab *Sewa*: *Km termasuk per hari* (0 = unlimited), *Harga per km lebih*, *Biaya BBM per 1/8 kurang*.
 - Pick-up wizard: per vehicle odometer (default = last fleet odometer, must not be lower) and fuel level (0/8 … 8/8,
   default 8/8). Return wizard: odometer (≥ pick-up) and fuel level. Each value writes a `fleet.vehicle.odometer` log
-  (date = wizard date, driver = customer) and is stored on the sale line per serial.
+  (date = wizard date, driver = customer, linked to the sale line, with fuel level and km driven).
 - On return: extra km = (km driven − km included × rented days) × price; fuel short = (pick-up level − return level) ×
   fee; each as a fee line *Kelebihan km* / *Kekurangan BBM* (kind `fee`, taxed like the product). Wizard tick
   *Tagih kelebihan km / BBM* (default on; only managers may untick = waive, logged in chatter) — same pattern as the
@@ -51,8 +53,9 @@ Record rules = CE fleet + sale company rules.
   editable) added as a line = days × drivers on confirm *(default: automatic, like the deposit line)*.
 - Driver not double-booked: confirm refused when a driver is on another confirmed rental overlapping the period
   (managers may override only with *Izinkan overbooking*).
-- Overtime: company setting *Jam kerja sopir per hari* (default 12) and product *Lembur sopir per jam*; return wizard
-  computes hours beyond rented days × 12 h → line *Lembur sopir* (waivable). Out-of-town allowance and meals = manual
+- Overtime: company setting *Jam kerja sopir per hari* (default 12) and the price of service product *Lembur sopir per
+  jam* (data); at the final return hours = returned − pick-up − (days − 1) × 24 h − 12 h, × drivers → line *Lembur
+  sopir* (waivable). Out-of-town allowance and meals = manual
   lines.
 - Driver schedule: calendar of drivers per order (from the orders, no own model).
 

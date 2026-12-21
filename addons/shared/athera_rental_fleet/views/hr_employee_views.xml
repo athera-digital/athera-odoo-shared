@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.athera.rental.fleet</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <field name="athera_is_driver" invisible="1"/>
+                <button name="action_view_athera_rentals" type="object" class="oe_stat_button" icon="fa-car"
+                        invisible="not athera_is_driver" groups="athera_rental.group_user">
+                    <field name="athera_rental_count" widget="statinfo" string="Rentals"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

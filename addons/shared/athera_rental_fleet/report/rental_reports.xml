@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_rental_receipt_document" inherit_id="athera_rental.report_rental_receipt_document">
+        <xpath expr="//table[hasclass('o_main_table')]" position="after">
+            <t t-set="vehicle_logs" t-value="o._athera_vehicle_logs(mode)"/>
+            <table class="table table-sm" t-if="vehicle_logs">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Plate</th>
+                        <th class="text-end">Odometer (km)</th>
+                        <th class="text-end">Fuel</th>
+                        <th class="text-end" t-if="mode == 'return'">Km Driven</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="vehicle_logs" t-as="log">
+                        <td><span t-out="log.vehicle_id.model_id.display_name"/></td>
+                        <td><span t-out="log.vehicle_id.license_plate"/></td>
+                        <td class="text-end"><span t-out="log.value" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                        <td class="text-end"><span t-out="'%s/8' % log.athera_fuel"/></td>
+                        <td class="text-end" t-if="mode == 'return'"><span t-out="log.athera_km_driven" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-if="o.athera_with_driver">Driver: <span t-out="', '.join(o.athera_driver_ids.mapped('name'))"/></p>
+        </xpath>
+    </template>
+</odoo>
