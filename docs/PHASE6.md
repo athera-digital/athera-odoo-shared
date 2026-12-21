@@ -199,7 +199,7 @@ Rp5,000,000/month, the client pays its full server; F SLA: 24 h for critical, fi
 | C.6 | athera-infra: `PROFILE=corporate`, runbook *Corporate server*, inventory group; throwaway `corp1` created, promoted, checked, removed (owner OK, touches production VPS) | `corp1` container limits = profile (`docker inspect`), `/web/login` 200, `client-remove` leaves no DB / role / router |
 | C.7 | athera-onboarding: corporate rules + expected case | `make test` pass, `test-odoo CASE=corporate` `CHECK ok` |
 
-### Build defaults *(default — wait for owner)*
+### Build defaults (owner "ok default" 2026-12-22)
 1. Corporate test runs on the current VPS (throwaway `corp1`); no second server until a corporate client pays for it.
 2. Consolidation only for 100 %-owned subsidiaries in IDR on the same CoA; elimination by partner = group company.
 3. Corporate price = CE pricelist in Athera ERP; the quote amount stays a manual decision (custom from Rp5,000,000).
