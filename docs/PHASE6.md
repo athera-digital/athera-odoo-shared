@@ -146,13 +146,13 @@ farmers over the weighbridge, delivery to the mill (PKS) or buyer. Mill processi
 ### Plan (one check per step)
 | Step | Work | Check |
 |---|---|---|
-| P.1 | This plan + SPEC/REFERENCES `docs/modules/athera_plantation/` (public docs only; PPh 22 collector rule, PPN on agricultural produce, bearer-plant accounting checked against the regulation in force) + CE tests of `stock`, `purchase`, `sale`, `analytic`, `hr` on our image | CE tests on `20.0-0.19.0` → 0 failed / 0 errors; SPEC defaults owner "ok default" |
+| P.1 ✅ 2026-12-22 | This plan + SPEC/REFERENCES `docs/modules/athera_plantation/` (public docs only; PPh 22 collector rule, PPN on agricultural produce, bearer-plant accounting checked against the regulation in force) + CE tests of `stock`, `purchase`, `sale`, `analytic`, `hr` on our image | CE tests on `20.0-0.19.0` → 0 failed / 0 errors → DB `ce_plant_p1` 0 failed, 0 error(s) of 1445; SPEC defaults owner "ok default" |
 | P.2 | `athera_plantation` + glue `athera_plantation_payroll` | `make test` 0 failed: block analytic created, one harvest sheet per mandor per day, harvest posts crop stock with block analytic, piece-rate above basis, payroll input rerun does not double, weighbridge net and sortasi, plasma bill with advance deduction, mill net invoice + shrink, TBM → TM asset with accumulated cost, company isolation; clean uninstall; `id_ID` |
 | P.3 | Demo `scripts/demo/plantation.py`, company "Kebun Sawit Demo Athera" (fictitious, *(default: non-PKP UMKM, PPh Final 0.5 %)*): 2 afdeling, 6 blocks (one TBM), 8 harvesters + 1 mandor, a month of harvest sheets, pemupukan with fertiliser issue, 5 plasma farmers over the weighbridge (one with a fertiliser advance), 3 mill deliveries, piece-rate to payroll, one block TBM → TM, P&L + BS | all `CHECK ok` locally, rerun ok |
 | P.4 | Release + install on `demo_prod` (owner OK) | `plantation.py` `CHECK ok` on `demo_prod`; earlier 16 demos still ok |
 | P.5 | Onboarding: question bank `plantation` × 4 divisions + engine rules + expected case | athera-onboarding `make test` 0 fail, `test-odoo CASE=plantation` `CHECK ok` |
 
-### Build defaults *(default, waiting for owner "ok default")*
+### Build defaults (owner "ok default" 2026-12-22)
 1. One estate per company; groups of estates = multi-company (existing).
 2. Block = own model with one CE analytic account each (no parallel cost ledger).
 3. Harvest sheet posts real stock (crop in kg); janjang count kept for TBS with an average bunch weight per block.
