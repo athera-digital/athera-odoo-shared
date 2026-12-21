@@ -99,13 +99,13 @@ Athera*); track R adds what vehicles need and the onboarding vertical.
 ### Plan (one check per step)
 | Step | Work | Check |
 |---|---|---|
-| R.1 | This plan + SPEC/REFERENCES `docs/modules/athera_rental_fleet/` (glue covers gaps 1, 2, 4) + `athera_rental_recurring` (gap 3) + CE tests of `fleet`, `fleet_maintenance`, `account_fleet`, `hr_fleet` on our image | CE tests on `20.0-0.18.0` → 0 failed / 0 errors; SPEC defaults owner "ok default" |
+| R.1 | This plan + SPEC/REFERENCES `docs/modules/athera_rental_fleet/` (glue covers gaps 1, 2, 4) + `athera_rental_recurring` (gap 3) + CE tests of `fleet`, `fleet_maintenance`, `account_fleet`, `hr_fleet` on our image | CE tests on `20.0-0.18.0` → 0 failed / 0 errors → DB `ce_fleet_r1` 0 failed, 0 error(s) of 35; SPEC defaults wait for the owner |
 | R.2 | `athera_rental_fleet` + `athera_rental_recurring` | `make test` 0 failed: serial ↔ vehicle unique per company, vehicle in service / expired document not available, odometer + fuel logged on pick-up / return, extra-km and fuel fees, driver not double-booked, driver fee + overtime, monthly contract blocks the car for N months and invoices monthly, serial swap keeps the contract, company isolation; clean uninstall; `id_ID` |
 | R.3 | Demo `scripts/demo/rental_vehicle.py`, company "Rental Mobil Demo Athera" (fictitious, *(default: non-PKP UMKM, PPh Final 0.5 %)*): 4 cars + 2 motorbikes, daily lepas kunci with extra km + fuel short, with-driver trip, 12-month corporate contract (2 invoices issued), one car in service, late return, P&L + BS | all `CHECK ok` locally, rerun ok |
 | R.4 | Release + install on `demo_prod` (owner OK) | `rental_vehicle.py` `CHECK ok` on `demo_prod`; earlier 15 demos still ok |
 | R.5 | Onboarding: question bank `rental` × 4 divisions + engine rules + expected case | athera-onboarding `make test` 0 fail, `test-odoo CASE=rental` ok |
 
-### Build defaults *(waiting for the owner)*
+### Build defaults (owner "ok default" 2026-12-21)
 1. Vehicle = `athera_rental` product tracked by serial, linked one-to-one to a CE `fleet.vehicle` (no own vehicle model).
 2. Two glues: `athera_rental_fleet` (vehicle, odometer, fuel, driver) and `athera_rental_recurring` (monthly contracts); both auto-install.
 3. Fees for extra km, fuel and driver overtime are order lines on return; a manager may waive them.
