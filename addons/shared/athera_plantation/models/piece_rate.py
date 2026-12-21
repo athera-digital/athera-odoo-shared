@@ -57,7 +57,8 @@ class AtheraPlantationRate(models.Model):
             second = over - first
             premium = first * self.rate + second * (self.rate2 or self.rate)
         penalty = unripe * self.penalty_unripe + stalk * self.penalty_stalk
-        return wage, premium, penalty
+        currency = self.company_id.currency_id
+        return currency.round(wage), currency.round(premium), currency.round(penalty)
 
 
 class AtheraPlantationWage(models.Model):
