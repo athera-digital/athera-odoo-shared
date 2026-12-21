@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_unit_wizard_form" model="ir.ui.view">
+        <field name="name">athera.rental.fleet.unit.wizard.form</field>
+        <field name="model">athera.rental.fleet.unit.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Creates a serial on the rental product, puts it in stock and links it to the vehicle.</p>
+                <group>
+                    <field name="vehicle_id"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="product_id" options="{'no_create': True}"/>
+                    <field name="name"/>
+                    <field name="location_id" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Create" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

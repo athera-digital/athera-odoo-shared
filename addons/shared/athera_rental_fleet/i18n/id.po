@@ -1,0 +1,746 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_rental_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 01:15+0000\n"
+"PO-Revision-Date: 2026-12-21 01:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%(doc)s expires %(date)s"
+msgstr "%(doc)s habis %(date)s"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/wizard/rental_wizard.py:0
+msgid "%(vehicle)s: the odometer cannot be lower than %(last)s km."
+msgstr "%(vehicle)s: odometer tidak boleh lebih kecil dari %(last)s km."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/wizard/unit_wizard.py:0
+msgid "%s already has a rental unit."
+msgstr "%s sudah punya unit sewa."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/wizard/rental_wizard.py:0
+msgid "%s: enter the odometer."
+msgstr "%s: isi odometer."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%s: in service"
+msgstr "%s: sedang servis"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%s: no insurance"
+msgstr "%s: tanpa asuransi"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%s: pick a serial of a rental product."
+msgstr "%s: pilih nomor seri produk sewa."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%s: the rental unit belongs to another company."
+msgstr "%s: unit sewa milik perusahaan lain."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+msgid "%s: written off"
+msgstr "%s: sudah dihapusbukukan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,help:athera_rental_fleet.field_product_product__athera_km_per_day
+#: model:ir.model.fields,help:athera_rental_fleet.field_product_template__athera_km_per_day
+msgid "0 = unlimited km."
+msgstr "0 = km tanpa batas."
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_form
+msgid "<span class=\"o_stat_text\">Utilisation</span>"
+msgstr "<span class=\"o_stat_text\">Utilisasi</span>"
+
+#. module: athera_rental_fleet
+#: model:ir.model.constraint,message:athera_rental_fleet.constraint_fleet_vehicle_athera_lot_unique
+msgid "A rental unit belongs to one vehicle only."
+msgstr "Satu unit sewa hanya untuk satu kendaraan."
+
+#. module: athera_rental_fleet
+#: model_terms:ir.actions.act_window,help:athera_rental_fleet.action_rental_vehicles
+msgid "Add a vehicle and link it to a rental unit"
+msgstr "Tambahkan kendaraan dan hubungkan ke unit sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.module.module,shortdesc:base.module_athera_rental_fleet
+msgid "Athera Rental - Fleet"
+msgstr "Athera Sewa - Armada"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__athera_vehicle_count
+msgid "Athera Vehicle Count"
+msgstr "Jumlah Kendaraan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle__athera_rental_status__available
+msgid "Available"
+msgstr "Tersedia"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_unit_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard__charge_fleet_fees
+msgid "Charge Extra Km, Fuel and Overtime"
+msgstr "Tagih Kelebihan Km, BBM dan Lembur"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,help:athera_rental_fleet.field_product_product__athera_fuel_fee
+#: model:ir.model.fields,help:athera_rental_fleet.field_product_template__athera_fuel_fee
+msgid "Charged per eighth of a tank below the pick-up level."
+msgstr "Ditagih per 1/8 tangki di bawah level saat serah terima."
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Choose the driver(s) of %s."
+msgstr "Pilih sopir untuk %s."
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_res_company
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_unit_wizard_form
+msgid "Create"
+msgstr "Buat"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/fleet_vehicle.py:0
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_form
+msgid "Create Rental Unit"
+msgstr "Buat Unit Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_athera_rental_fleet_unit_wizard
+msgid "Create Rental Unit for a Vehicle"
+msgstr "Buat Unit Sewa untuk Kendaraan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__create_date
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_unit_wizard_form
+msgid ""
+"Creates a serial on the rental product, puts it in stock and links it to the"
+" vehicle."
+msgstr "Membuat nomor seri pada produk sewa, memasukkannya ke stok dan menghubungkannya ke kendaraan."
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_line__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_template__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_search
+msgid "Documents Expire in 30 Days"
+msgstr "Dokumen Habis dalam 30 Hari"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle__athera_rental_status__documents
+msgid "Documents Expired"
+msgstr "Dokumen Habis"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__documents_expiring
+msgid "Documents Expiring in 30 Days"
+msgstr "Dokumen Habis dalam 30 Hari"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee__athera_rental_count
+msgid "Driven Rentals"
+msgstr "Sewa yang Disopiri"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__sale_order_line__athera_rental_kind__driver
+msgid "Driver"
+msgstr "Sopir"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/res_config_settings.py:0
+msgid "Driver Fees"
+msgstr "Biaya Sopir"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_company__athera_driver_hours
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_config_settings__athera_driver_hours
+msgid "Driver Hours per Day"
+msgstr "Jam Kerja Sopir per Hari"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__sale_order_line__athera_rental_kind__overtime
+msgid "Driver Overtime"
+msgstr "Lembur Sopir"
+
+#. module: athera_rental_fleet
+#: model:product.template,name:athera_rental_fleet.product_overtime
+msgid "Driver Overtime per Hour (rental)"
+msgstr "Lembur Sopir per Jam (sewa)"
+
+#. module: athera_rental_fleet
+#: model:ir.actions.act_window,name:athera_rental_fleet.action_driver_schedule
+#: model:ir.ui.menu,name:athera_rental_fleet.menu_driver_schedule
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_driver_calendar
+msgid "Driver Schedule"
+msgstr "Jadwal Sopir"
+
+#. module: athera_rental_fleet
+#: model:product.template,name:athera_rental_fleet.product_driver
+msgid "Driver Service (rental)"
+msgstr "Jasa Sopir (sewa)"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Driver already booked from %(start)s to %(end)s: %(names)s"
+msgstr "Sopir sudah dipesan dari %(start)s sampai %(end)s: %(names)s"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.res_config_settings_view_form
+msgid "Driver fee and overtime prices"
+msgstr "Harga jasa sopir dan lembur"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.res_config_settings_view_form
+msgid "Driver hours per day"
+msgstr "Jam kerja sopir per hari"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Driver overtime: %(hours)s hour(s) × %(count)s driver(s)"
+msgstr "Lembur sopir: %(hours)s jam × %(count)s sopir"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Driver:"
+msgstr "Sopir:"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Driver: %(days)s day(s) × %(count)s driver(s) (%(names)s)"
+msgstr "Sopir: %(days)s hari × %(count)s sopir (%(names)s)"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__athera_driver_ids
+msgid "Drivers"
+msgstr "Sopir"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.actions.act_window,help:athera_rental_fleet.action_rental_vehicles
+msgid ""
+"Each vehicle is one serial of a rental product. Vehicles in service or with "
+"an expired STNK or KIR are not offered on rental orders."
+msgstr "Setiap kendaraan adalah satu nomor seri produk sewa. Kendaraan yang sedang servis atau STNK / KIR-nya habis tidak ditawarkan di pesanan sewa."
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_hr_employee
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/wizard/rental_wizard.py:0
+msgid "Enter odometer and fuel for: %s"
+msgstr "Isi odometer dan BBM untuk: %s"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__sale_order_line__athera_rental_kind__km
+msgid "Extra Km"
+msgstr "Kelebihan Km"
+
+#. module: athera_rental_fleet
+#: model:product.template,name:athera_rental_fleet.product_km
+msgid "Extra Km (rental)"
+msgstr "Kelebihan Km (sewa)"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Extra km %(vehicle)s: %(km)s km driven, %(free)s included"
+msgstr "Kelebihan km %(vehicle)s: %(km)s km ditempuh, %(free)s termasuk"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Fees waived by %(user)s: %(fees)s"
+msgstr "Biaya dibebaskan oleh %(user)s: %(fees)s"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_overview_kanban
+msgid "Fleet"
+msgstr "Armada"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__fuel
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__athera_fuel
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__sale_order_line__athera_rental_kind__fuel
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Fuel"
+msgstr "BBM"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_product__athera_fuel_fee
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_template__athera_fuel_fee
+msgid "Fuel Fee per 1/8 Short"
+msgstr "Biaya BBM per 1/8 Kurang"
+
+#. module: athera_rental_fleet
+#: model:product.template,name:athera_rental_fleet.product_fuel
+msgid "Fuel Short (rental)"
+msgstr "Kekurangan BBM (sewa)"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__pickup_fuel
+msgid "Fuel at Pick-up"
+msgstr "BBM saat Serah Terima"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "Fuel short %(vehicle)s: %(short)s/8"
+msgstr "Kekurangan BBM %(vehicle)s: %(short)s/8"
+
+#. module: athera_rental_fleet
+#: model:ir.module.module,description:base.module_athera_rental_fleet
+msgid ""
+"Glue between Athera Rental and Fleet: a rental serial is linked to a fleet "
+"vehicle; vehicles in service, written off or with an expired STNK / KIR are "
+"not available; pick-up and return record odometer and fuel level, extra km "
+"and fuel fees are added on return; rentals with a driver add the driver fee,"
+" refuse double-booked drivers and charge driver overtime."
+msgstr "Penghubung Athera Sewa dan Armada: nomor seri sewa dihubungkan ke kendaraan; kendaraan yang servis, dihapusbukukan atau STNK / KIR-nya habis tidak tersedia; serah terima dan pengembalian mencatat odometer dan BBM, biaya kelebihan km dan BBM ditambahkan saat kembali; sewa dengan sopir menambah jasa sopir, menolak sopir yang bentrok dan menagih lembur sopir."
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.res_config_settings_view_form
+msgid ""
+"Hours of driver duty included per rented day; hours beyond are charged as "
+"overtime on the last day."
+msgstr "Jam kerja sopir yang termasuk per hari sewa; kelebihannya ditagih sebagai lembur pada hari terakhir."
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_line__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_template__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_company__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_res_config_settings__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order_line__id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_stock_lot__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle__athera_rental_status__service
+msgid "In Service"
+msgstr "Servis"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_search
+msgid "In Service or Documents Expired"
+msgstr "Servis atau Dokumen Habis"
+
+#. module: athera_rental_fleet
+#: model:fleet.service.type,name:athera_rental_fleet.service_type_kir
+msgid "KIR"
+msgstr "KIR"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_odometer_usage_list
+msgid "Km"
+msgstr "Km"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__km_driven
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__athera_km_driven
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Km Driven"
+msgstr "Km Ditempuh"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_product__athera_km_per_day
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_template__athera_km_per_day
+msgid "Km Included per Day"
+msgstr "Km Termasuk per Hari"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__write_date
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__location_id
+msgid "Location"
+msgstr "Lokasi"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__mode
+msgid "Mode"
+msgstr "Mode"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__odometer
+msgid "Odometer"
+msgstr "Odometer"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Odometer (km)"
+msgstr "Odometer (km)"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__pickup_odometer
+msgid "Odometer at Pick-up"
+msgstr "Odometer saat Serah Terima"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_fleet_vehicle_odometer
+msgid "Odometer log for a vehicle"
+msgstr "Log odometer kendaraan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle__athera_rental_status__rented
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_search
+msgid "Out on Rent"
+msgstr "Sedang Disewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle_odometer__athera_event__pickup
+msgid "Pick-up"
+msgstr "Serah Terima"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Plate"
+msgstr "Plat"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_product__athera_extra_km_price
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_product_template__athera_extra_km_price
+msgid "Price per Extra Km"
+msgstr "Harga per Km Lebih"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_product_template
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Karyawan Publik"
+
+#. module: athera_rental_fleet
+#: model:ir.module.module,summary:base.module_athera_rental_fleet
+msgid ""
+"Rent out cars and motorbikes: vehicle link, documents, odometer and fuel, "
+"drivers"
+msgstr "Sewakan mobil dan motor: kendaraan, dokumen, odometer dan BBM, sopir"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_form
+msgid "Rental"
+msgstr "Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee__athera_is_driver
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_hr_employee_public__athera_is_driver
+msgid "Rental Driver"
+msgstr "Sopir Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__athera_event
+msgid "Rental Event"
+msgstr "Kejadian Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__athera_sale_line_id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order_line__athera_rental_kind
+msgid "Rental Line"
+msgstr "Baris Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle_odometer__athera_order_id
+msgid "Rental Order"
+msgstr "Pesanan Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_athera_rental_overview
+msgid "Rental Overview"
+msgstr "Ikhtisar Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_athera_rental_wizard
+msgid "Rental Pick-up or Return"
+msgstr "Serah Terima atau Pengembalian Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_athera_rental_wizard_line
+msgid "Rental Pick-up or Return Line"
+msgstr "Baris Serah Terima atau Pengembalian Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_athera_rental_wizard_vehicle
+msgid "Rental Pick-up or Return Vehicle"
+msgstr "Kendaraan Serah Terima atau Pengembalian Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__product_id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__athera_rental_product_id
+msgid "Rental Product"
+msgstr "Produk Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__athera_rental_status
+msgid "Rental Status"
+msgstr "Status Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__athera_lot_id
+msgid "Rental Unit"
+msgstr "Unit Sewa"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_search
+msgid "Rental Units"
+msgstr "Unit Sewa"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/hr_employee.py:0
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__athera_rental_count
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.fleet_vehicle_view_form
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_employee_form
+msgid "Rentals"
+msgstr "Sewa"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields.selection,name:athera_rental_fleet.selection__fleet_vehicle_odometer__athera_event__return
+msgid "Return"
+msgstr "Pengembalian"
+
+#. module: athera_rental_fleet
+#: model:fleet.service.type,name:athera_rental_fleet.service_type_stnk
+msgid "STNK"
+msgstr "STNK"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__sale_line_id
+msgid "Sale Line"
+msgstr "Baris Penjualan"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_sale_order
+msgid "Sales Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Pesanan Penjualan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__name
+msgid "Serial"
+msgstr "Nomor Seri"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,help:athera_rental_fleet.field_fleet_vehicle__athera_lot_id
+msgid ""
+"Serial of the rental product that stands for this vehicle on rental orders."
+msgstr "Nomor seri produk sewa yang mewakili kendaraan ini di pesanan sewa."
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__lot_id
+msgid "Unit"
+msgstr "Unit"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_fleet_vehicle__athera_utilisation_month
+msgid "Utilisation This Month (%)"
+msgstr "Utilisasi Bulan Ini (%)"
+
+#. module: athera_rental_fleet
+#: model:ir.model,name:athera_rental_fleet.model_fleet_vehicle
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_fleet_unit_wizard__vehicle_id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__vehicle_id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order_line__athera_vehicle_id
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_stock_lot__athera_vehicle_id
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.report_rental_receipt_document
+msgid "Vehicle"
+msgstr "Kendaraan"
+
+#. module: athera_rental_fleet
+#: model:fleet.service.type,name:athera_rental_fleet.service_type_insurance
+msgid "Vehicle Insurance"
+msgstr "Asuransi Kendaraan"
+
+#. module: athera_rental_fleet
+#: model:ir.actions.act_window,name:athera_rental_fleet.action_vehicle_usage
+#: model:ir.ui.menu,name:athera_rental_fleet.menu_vehicle_usage
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_odometer_usage_list
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_odometer_usage_pivot
+msgid "Vehicle Usage"
+msgstr "Pemakaian Kendaraan"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+#: code:addons/athera_rental_fleet/wizard/rental_wizard.py:0
+msgid "Vehicle not available: %s"
+msgstr "Kendaraan tidak tersedia: %s"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+#: model:ir.actions.act_window,name:athera_rental_fleet.action_rental_vehicles
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard__vehicle_line_ids
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__athera_vehicle_ids
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order_line__athera_fleet_warning
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_stock_lot__athera_vehicle_ids
+#: model:ir.ui.menu,name:athera_rental_fleet.menu_vehicles
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_order_form
+msgid "Vehicles"
+msgstr "Kendaraan"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__vehicles_available
+msgid "Vehicles Available"
+msgstr "Kendaraan Tersedia"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__vehicles_rented
+msgid "Vehicles Out"
+msgstr "Kendaraan Disewa"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.res_config_settings_view_form
+msgid "Vehicles and Drivers"
+msgstr "Kendaraan dan Sopir"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_overview__vehicles_service
+msgid "Vehicles in Service"
+msgstr "Kendaraan Servis"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_sale_order__athera_with_driver
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_rental_search
+msgid "With Driver"
+msgstr "Dengan Sopir"
+
+#. module: athera_rental_fleet
+#: model:ir.model.fields,field_description:athera_rental_fleet.field_athera_rental_wizard_vehicle__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_overview_kanban
+msgid "available"
+msgstr "tersedia"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_overview_kanban
+msgid "documents expire in 30 days"
+msgstr "dokumen habis dalam 30 hari"
+
+#. module: athera_rental_fleet
+#. odoo-python
+#: code:addons/athera_rental_fleet/models/res_config_settings.py:0
+#: code:addons/athera_rental_fleet/models/sale_order.py:0
+msgid "id"
+msgstr "id"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_overview_kanban
+msgid "in service / documents expired"
+msgstr "servis / dokumen habis"
+
+#. module: athera_rental_fleet
+#: model_terms:ir.ui.view,arch_db:athera_rental_fleet.view_overview_kanban
+msgid "out on rent"
+msgstr "sedang disewa"

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.athera.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_athera_rentals" type="object" class="oe_stat_button" icon="fa-calendar"
+                        invisible="not athera_lot_id" groups="athera_rental.group_user">
+                    <field name="athera_rental_count" widget="statinfo" string="Rentals"/>
+                </button>
+                <div class="oe_stat_button" invisible="not athera_lot_id" groups="athera_rental.group_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="athera_utilisation_month" widget="float" digits="[16, 0]"/> %</span>
+                        <span class="o_stat_text">Utilisation</span>
+                    </div>
+                </div>
+            </div>
+            <xpath expr="//field[@name='write_off_date']/.." position="after">
+                <group string="Rental" name="athera_rental" groups="athera_rental.group_user">
+                    <field name="athera_lot_id" groups="athera_rental.group_manager" options="{'no_create': True}"/>
+                    <field name="athera_rental_product_id" invisible="not athera_lot_id"/>
+                    <field name="athera_rental_status" widget="badge" invisible="not athera_lot_id"
+                           decoration-success="athera_rental_status == 'available'" decoration-info="athera_rental_status == 'rented'"
+                           decoration-warning="athera_rental_status == 'service'" decoration-danger="athera_rental_status == 'documents'"/>
+                    <button name="action_athera_create_unit" type="object" string="Create Rental Unit" class="btn-link"
+                            invisible="athera_lot_id" groups="athera_rental.group_manager" colspan="2"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.athera.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="license_plate" position="after">
+                <field name="athera_lot_id" column_invisible="1"/>
+                <field name="athera_rental_status" widget="badge" optional="show" invisible="not athera_lot_id"
+                       decoration-success="athera_rental_status == 'available'" decoration-info="athera_rental_status == 'rented'"
+                       decoration-warning="athera_rental_status == 'service'" decoration-danger="athera_rental_status == 'documents'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_kanban" model="ir.ui.view">
+        <field name="name">fleet.vehicle.kanban.athera.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_kanban"/>
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="athera_lot_id" invisible="1"/>
+                <field name="athera_rental_status" widget="badge" invisible="not athera_lot_id"
+                       decoration-success="athera_rental_status == 'available'" decoration-info="athera_rental_status == 'rented'"
+                       decoration-warning="athera_rental_status == 'service'" decoration-danger="athera_rental_status == 'documents'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_search" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.athera.rental</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="planned" position="before">
+                <filter name="athera_rental_unit" string="Rental Units" domain="[('athera_lot_id', '!=', False)]"/>
+                <filter name="athera_rented" string="Out on Rent" domain="[('athera_rental_status', '=', 'rented')]"/>
+                <filter name="athera_service" string="In Service or Documents Expired"
+                        domain="[('athera_rental_status', 'in', ('service', 'documents'))]"/>
+                <filter name="athera_documents_30" string="Documents Expire in 30 Days"
+                        domain="[('log_contracts.state', '!=', 'closed'), ('log_contracts.expiration_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_rental_vehicles" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">kanban,list,form,pivot</field>
+        <field name="context">{'search_default_athera_rental_unit': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a vehicle and link it to a rental unit</p>
+            <p>Each vehicle is one serial of a rental product. Vehicles in service or with an expired STNK or KIR are not offered on rental orders.</p>
+        </field>
+    </record>
+
+    <record id="view_odometer_usage_pivot" model="ir.ui.view">
+        <field name="name">fleet.vehicle.odometer.pivot.athera.rental</field>
+        <field name="model">fleet.vehicle.odometer</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicle Usage" sample="1">
+                <field name="vehicle_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="athera_km_driven" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_odometer_usage_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.odometer.list.athera.rental</field>
+        <field name="model">fleet.vehicle.odometer</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Usage" create="0">
+                <field name="date"/>
+                <field name="vehicle_id"/>
+                <field name="athera_order_id"/>
+                <field name="athera_event"/>
+                <field name="value"/>
+                <field name="athera_fuel"/>
+                <field name="athera_km_driven" sum="Km"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_vehicle_usage" model="ir.actions.act_window">
+        <field name="name">Vehicle Usage</field>
+        <field name="res_model">fleet.vehicle.odometer</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('athera_event', '=', 'return')]</field>
+        <field name="view_ids" eval="[Command.clear(), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_odometer_usage_pivot')}), (0, 0, {'view_mode': 'list', 'view_id': ref('view_odometer_usage_list')})]"/>
+    </record>
+</odoo>

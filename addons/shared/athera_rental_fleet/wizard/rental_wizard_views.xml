@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rental_wizard_form" model="ir.ui.view">
+        <field name="name">athera.rental.wizard.form.fleet</field>
+        <field name="model">athera.rental.wizard</field>
+        <field name="inherit_id" ref="athera_rental.view_rental_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="refund_deposit" position="after">
+                <field name="charge_fleet_fees" invisible="not vehicle_line_ids" groups="athera_rental.group_manager"/>
+            </field>
+            <field name="condition_note" position="before">
+                <field name="vehicle_line_ids" invisible="not vehicle_line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="mode" column_invisible="1"/>
+                        <field name="vehicle_id"/>
+                        <field name="lot_id"/>
+                        <field name="pickup_odometer" column_invisible="parent.mode != 'return'"/>
+                        <field name="pickup_fuel" column_invisible="parent.mode != 'return'"/>
+                        <field name="odometer"/>
+                        <field name="fuel"/>
+                        <field name="km_driven" column_invisible="parent.mode != 'return'"/>
+                    </list>
+                </field>
+            </field>
+        </field>
+    </record>
+</odoo>

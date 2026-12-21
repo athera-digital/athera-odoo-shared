@@ -1,0 +1,234 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_rental_recurring
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 01:23+0000\n"
+"PO-Revision-Date: 2026-12-21 01:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+msgid ""
+"%(order)s: mark %(products)s as recurring with a price for plan %(plan)s."
+msgstr "%(order)s: tandai %(products)s sebagai berulang dengan harga untuk paket %(plan)s."
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+msgid ""
+"%s is booked by another rental after the contract end: the contract cannot "
+"be extended."
+msgstr "%s sudah dipesan sewa lain setelah kontrak berakhir: kontrak tidak bisa diperpanjang."
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/wizard/swap_wizard.py:0
+msgid "%s is not free for the rest of the contract."
+msgstr "%s tidak tersedia untuk sisa kontrak."
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/wizard/swap_wizard.py:0
+msgid "%s is not out on this rental."
+msgstr "%s tidak sedang keluar di sewa ini."
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,help:athera_rental_recurring.field_sale_order__athera_rental_contract
+msgid ""
+"A rental order with a subscription plan: invoiced per period, unit blocked "
+"for the whole term."
+msgstr "Pesanan sewa dengan paket langganan: ditagih per periode, unit terblokir selama masa kontrak."
+
+#. module: athera_rental_recurring
+#: model:ir.module.module,shortdesc:base.module_athera_rental_recurring
+msgid "Athera Rental - Monthly Contracts"
+msgstr "Athera Sewa - Kontrak Bulanan"
+
+#. module: athera_rental_recurring
+#: model_terms:ir.ui.view,arch_db:athera_rental_recurring.view_swap_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+msgid "Contract until %s"
+msgstr "Kontrak sampai %s"
+
+#. module: athera_rental_recurring
+#: model_terms:ir.ui.view,arch_db:athera_rental_recurring.view_rental_search
+msgid "Contracts"
+msgstr "Kontrak"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__display_name
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_rental_recurring
+#: model:ir.module.module,description:base.module_athera_rental_recurring
+msgid ""
+"Glue between Athera Rental and Athera Subscriptions: a rental order with a "
+"plan is a rental contract. The unit is blocked from the start date to the "
+"end of the term, each period is invoiced by the subscription engine (the "
+"deposit with the first invoice), renewals and early closes move the return "
+"date, and a unit can be swapped for another one of the same product during "
+"the contract."
+msgstr "Penghubung Athera Sewa dan Athera Langganan: pesanan sewa dengan paket adalah kontrak sewa. Unit terblokir dari tanggal mulai sampai akhir masa kontrak, setiap periode ditagih oleh mesin langganan (deposit bersama tagihan pertama), perpanjangan dan penutupan lebih awal menggeser tanggal kembali, dan unit dapat diganti dengan unit lain dari produk yang sama selama kontrak."
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__id
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__line_id
+msgid "Line"
+msgstr "Baris"
+
+#. module: athera_rental_recurring
+#: model:ir.module.module,summary:base.module_athera_rental_recurring
+msgid ""
+"Long rentals billed every period: the unit stays blocked for the whole "
+"contract"
+msgstr "Sewa jangka panjang ditagih per periode: unit terblokir selama kontrak"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+msgid "Open-ended contract"
+msgstr "Kontrak tanpa batas waktu"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__order_id
+msgid "Order"
+msgstr "Pesanan"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__out_lot_ids
+msgid "Out Lot"
+msgstr "Unit Keluar"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__product_id
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_sale_order__athera_rental_contract
+msgid "Rental Contract"
+msgstr "Kontrak Sewa"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+msgid "Rental extended to %s by the renewal."
+msgstr "Sewa diperpanjang sampai %s oleh perpanjangan kontrak."
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__new_lot_id
+msgid "Replacement Unit"
+msgstr "Unit Pengganti"
+
+#. module: athera_rental_recurring
+#: model:ir.model,name:athera_rental_recurring.model_sale_order
+msgid "Sales Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_rental_recurring
+#: model:ir.model,name:athera_rental_recurring.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Pesanan Penjualan"
+
+#. module: athera_rental_recurring
+#: model_terms:ir.ui.view,arch_db:athera_rental_recurring.view_swap_wizard_form
+msgid "Swap"
+msgstr "Ganti"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:athera_rental_recurring.view_order_form
+msgid "Swap Unit"
+msgstr "Ganti Unit"
+
+#. module: athera_rental_recurring
+#: model:ir.model,name:athera_rental_recurring.model_athera_rental_swap_wizard
+msgid "Swap a Rented Unit"
+msgstr "Ganti Unit yang Disewa"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/wizard/swap_wizard.py:0
+msgid "The replacement must be a unit of %s."
+msgstr "Unit pengganti harus unit dari %s."
+
+#. module: athera_rental_recurring
+#: model_terms:ir.ui.view,arch_db:athera_rental_recurring.view_swap_wizard_form
+msgid ""
+"The unit out goes back to stock and the replacement goes out on the same "
+"line; the contract and its invoices do not change."
+msgstr "Unit yang keluar kembali ke stok dan unit pengganti keluar di baris yang sama; kontrak dan tagihannya tidak berubah."
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,field_description:athera_rental_recurring.field_athera_rental_swap_wizard__old_lot_id
+msgid "Unit Out"
+msgstr "Unit Keluar"
+
+#. module: athera_rental_recurring
+#. odoo-python
+#: code:addons/athera_rental_recurring/wizard/swap_wizard.py:0
+msgid ""
+"Unit swapped on %(date)s: %(old)s → %(new)s (%(reason)s). Transfers: "
+"%(back)s, %(out)s"
+msgstr "Unit diganti pada %(date)s: %(old)s → %(new)s (%(reason)s). Transfer: %(back)s, %(out)s"
+
+#. module: athera_rental_recurring
+#: model:ir.model.fields,help:athera_rental_recurring.field_athera_rental_swap_wizard__reason
+msgid "e.g. service, breakdown"
+msgstr "mis. servis, mogok"

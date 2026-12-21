@@ -15,18 +15,22 @@ Works for vehicles (with `athera_rental_fleet`) and for equipment. Defaults mark
 No new model. Fields: `sale.order.athera_rental_contract` (computed: rental and subscription), serial-swap log lines in
 chatter.
 
-## 2. Features
-- *Sewa → Pesanan → Baru*, tick *Sewa* and choose a plan (plan of N months): pick-up = start date 08:00 local *(default)*,
-  return = end date (start + minimum term) 17:00; the rental price breakdown is replaced by the plan price per period;
-  invoice lines come from the recurring engine (one per period), never from the rental price.
-- Availability: the unit is blocked from start to end (and to the renewed end when renewed: renewal extends the return
-  date); closing the contract early sets the return date to the close date. Open-ended plan (min term 0) blocks until
-  closed *(default)*.
-- Deposit line: invoiced once with the first period invoice; refunded on the final return as in `athera_rental`.
-- Late / damage / km / fuel fees at the final return go on a one-off invoice (CE invoice of the delivered fee lines).
-- Replacement unit (*Ganti unit*) wizard: during service the reserved serial is swapped for a free one of the same
-  product from a date; the order keeps one line, chatter logs from / to / date, both serials' schedules split at that
-  date *(default: same product only)*.
+## 2. Features (as built in R.2)
+- *Sewa → Pesanan → Baru*, tick *Sewa* and choose a plan: pick-up = start date 08:00 local, return = end date
+  (start + minimum term − 1 day) 17:00; open-ended plan (min term 0) → return 31/12/2099 17:00 = blocked until closed;
+  duration shows *Kontrak sampai dd/mm/yyyy* / *Kontrak tanpa batas waktu*.
+- The rental product must be *Berulang* with a price for the plan (confirm refused otherwise); the line price is the
+  plan price, invoice lines come only from the recurring engine (one per period), never from the rental price.
+- Availability: the unit is blocked from start to end. Automatic renewal (daily job extends the end date) moves the
+  return date; if the unit is booked after the old end the chatter gets a warning. Manual renewal: the renewal quotation
+  is **not** a rental (only invoices, no delivery, no pick-up); confirming it moves the original contract's return date
+  to the new end and is refused when the unit is booked after the old end. The units stay out on the original order.
+- Early close (close date) moves the return date to the close date 17:00; the unit is returned with the return wizard.
+- Deposit line: invoiced with the first period invoice; refunded at the final return as in `athera_rental`.
+- Late / damage / km / fuel fees at the final return are one-off lines (CE *Create Invoice* or next period invoice).
+- *Ganti unit* wizard (while picked up): unit out → stock, a free unit of the same product → out on the same line
+  (two validated internal transfers), reserved / out serials updated, chatter logs date, units, reason and transfers.
+  The schedule keeps one row per line (no split per unit).
 
 ## 3. Out of scope
 Price changes mid-contract other than the recurring change order (upsell / downsell already in B4); several products

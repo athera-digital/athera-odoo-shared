@@ -189,7 +189,7 @@ class SaleOrder(models.Model):
 
     def _athera_add_line(self, kind, amount, name, quantity=1):
         self.ensure_one()
-        product = self.env.ref(f"athera_rental.product_{kind}")
+        product = self._athera_line_product(kind)
         return self.env["sale.order.line"].create(
             {
                 "order_id": self.id,
@@ -202,6 +202,10 @@ class SaleOrder(models.Model):
                 "athera_rental_kind": kind,
             }
         )
+
+    def _athera_line_product(self, kind):
+        """Service product of an added rental line (deposit / late / damage); glue modules add kinds."""
+        return self.env.ref(f"athera_rental.product_{kind}")
 
     # ------------------------------------------------------------------ pick-up / return
 

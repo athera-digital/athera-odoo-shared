@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="service_type_stnk" model="fleet.service.type">
+            <field name="name">STNK</field>
+            <field name="category">contract</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="service_type_kir" model="fleet.service.type">
+            <field name="name">KIR</field>
+            <field name="category">contract</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="service_type_insurance" model="fleet.service.type">
+            <field name="name">Vehicle Insurance</field>
+            <field name="category">contract</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="employee_category_driver" model="hr.employee.category">
+            <field name="name">Driver</field>
+        </record>
+
+        <record id="product_driver" model="product.template">
+            <field name="name">Driver Service (rental)</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="list_price">250000</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="product_overtime" model="product.template">
+            <field name="name">Driver Overtime per Hour (rental)</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="list_price">30000</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="product_km" model="product.template">
+            <field name="name">Extra Km (rental)</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="product_fuel" model="product.template">
+            <field name="name">Fuel Short (rental)</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

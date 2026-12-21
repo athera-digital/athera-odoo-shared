@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vehicles" name="Vehicles" parent="athera_rental.menu_root" action="action_rental_vehicles" sequence="16"/>
+    <menuitem id="menu_driver_schedule" name="Driver Schedule" parent="athera_rental.menu_orders_top" action="action_driver_schedule" sequence="40"/>
+    <menuitem id="menu_vehicle_usage" name="Vehicle Usage" parent="athera_rental.menu_reporting" action="action_vehicle_usage" sequence="30"
+              groups="athera_rental.group_manager"/>
+</odoo>
