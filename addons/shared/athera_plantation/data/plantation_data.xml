@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="analytic_plan_block" model="account.analytic.plan">
+        <field name="name">Plantation Blocks</field>
+        <field name="default_applicability">optional</field>
+    </record>
+
+    <record id="seq_ticket" model="ir.sequence">
+        <field name="name">Weighbridge Ticket</field>
+        <field name="code">athera.plantation.ticket</field>
+        <field name="prefix">TMB/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_advance" model="ir.sequence">
+        <field name="name">Farmer Advance</field>
+        <field name="code">athera.plantation.advance</field>
+        <field name="prefix">PJP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="product_tbs" model="product.product">
+        <field name="name">Fresh Fruit Bunches (TBS)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="invoice_policy">delivery</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_latex" model="product.product">
+        <field name="name">Rubber Latex (lump)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="invoice_policy">delivery</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_coffee" model="product.product">
+        <field name="name">Coffee Cherries</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="invoice_policy">delivery</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <record id="crop_oil_palm" model="athera.plantation.crop">
+        <field name="name">Oil Palm</field>
+        <field name="sequence">1</field>
+        <field name="product_id" ref="product_tbs"/>
+        <field name="count_unit">bunch</field>
+        <field name="maturity_years">3</field>
+        <field name="life_years">25</field>
+    </record>
+    <record id="crop_rubber" model="athera.plantation.crop">
+        <field name="name">Rubber</field>
+        <field name="sequence">2</field>
+        <field name="product_id" ref="product_latex"/>
+        <field name="maturity_years">5</field>
+        <field name="life_years">25</field>
+    </record>
+    <record id="crop_coffee" model="athera.plantation.crop">
+        <field name="name">Coffee</field>
+        <field name="sequence">3</field>
+        <field name="product_id" ref="product_coffee"/>
+        <field name="maturity_years">3</field>
+        <field name="life_years">15</field>
+    </record>
+
+    <record id="tag_plasma" model="res.partner.category">
+        <field name="name">Plasma Farmer</field>
+    </record>
+    <record id="tag_independent" model="res.partner.category">
+        <field name="name">Independent Farmer</field>
+    </record>
+</odoo>

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">athera.plantation.ticket.list</field>
+        <field name="model">athera.plantation.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="direction"/>
+                <field name="partner_id"/>
+                <field name="crop_id" optional="hide"/>
+                <field name="plate" optional="show"/>
+                <field name="net" sum="Total" optional="show"/>
+                <field name="net_final" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price" optional="show"/>
+                <field name="amount" sum="Total" optional="show"/>
+                <field name="mill_net_final" sum="Total" optional="hide"/>
+                <field name="shrink_kg" sum="Total" optional="hide"/>
+                <field name="billed" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">athera.plantation.ticket.form</field>
+        <field name="model">athera.plantation.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direction" widget="radio" options="{'horizontal': true}" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="sale_id" invisible="direction != 'out'" required="direction == 'out'"
+                                   readonly="state != 'draft'" domain="[('state', '=', 'sale'), ('partner_id', '=', partner_id)]"/>
+                            <field name="crop_id" readonly="state != 'draft'"/>
+                            <field name="plate"/>
+                            <field name="driver"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="date_out"/>
+                            <field name="gross" readonly="state != 'draft'"/>
+                            <field name="tare" readonly="state != 'draft'"/>
+                            <field name="net"/>
+                            <field name="sortasi_pct" readonly="state != 'draft'"/>
+                            <field name="sortasi_kg"/>
+                            <field name="net_final" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Purchase" invisible="direction != 'in' or state != 'done'">
+                            <field name="price_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="price"/>
+                            <field name="amount"/>
+                            <field name="purchase_id"/>
+                            <field name="billed"/>
+                        </group>
+                        <group string="At the Mill" invisible="direction != 'out' or state != 'done'">
+                            <field name="mill_net"/>
+                            <field name="mill_grading_pct"/>
+                            <field name="mill_net_final" class="fw-bold"/>
+                            <field name="shrink_kg"/>
+                            <field name="shrink_pct"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_ticket_pivot" model="ir.ui.view">
+        <field name="name">athera.plantation.ticket.pivot</field>
+        <field name="model">athera.plantation.ticket</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="partner_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="net_final" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ticket_graph" model="ir.ui.view">
+        <field name="name">athera.plantation.ticket.graph</field>
+        <field name="model">athera.plantation.ticket</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date" interval="month"/>
+                <field name="net_final" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">athera.plantation.ticket.search</field>
+        <field name="model">athera.plantation.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plate"/>
+                <filter name="in" string="In (purchase)" domain="[('direction', '=', 'in')]"/>
+                <filter name="out" string="Out (delivery)" domain="[('direction', '=', 'out')]"/>
+                <separator/>
+                <filter name="done" string="Confirmed" domain="[('state', '=', 'done')]"/>
+                <filter name="unbilled" string="Not Billed" domain="[('direction', '=', 'in'), ('state', '=', 'done'), ('billed', '=', False)]"/>
+                <filter name="no_mill" string="Mill Weight Missing" domain="[('direction', '=', 'out'), ('state', '=', 'done'), ('mill_net', '=', 0)]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_crop" string="Crop" context="{'group_by': 'crop_id'}"/>
+                    <filter name="group_price" string="Price Period" context="{'group_by': 'price_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_ticket" model="ir.actions.act_window">
+        <field name="name">Weighbridge Tickets</field>
+        <field name="res_model">athera.plantation.ticket</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="action_ticket_purchase" model="ir.actions.act_window">
+        <field name="name">Farmer Purchases</field>
+        <field name="res_model">athera.plantation.ticket</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="context">{'search_default_in': 1, 'search_default_done': 1, 'default_direction': 'in'}</field>
+    </record>
+    <record id="action_ticket_shrink" model="ir.actions.act_window">
+        <field name="name">Mill Shrink</field>
+        <field name="res_model">athera.plantation.ticket</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_out': 1, 'search_default_done': 1, 'default_direction': 'out', 'pivot_measures': ['net_final', 'mill_net_final', 'shrink_kg']}</field>
+    </record>
+
+    <!-- Price periods -->
+    <record id="view_price_list" model="ir.ui.view">
+        <field name="name">athera.plantation.price.list</field>
+        <field name="model">athera.plantation.price</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="crop_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="group_id" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price"/>
+                <field name="purchase_count" optional="show"/>
+                <field name="note" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_price_form" model="ir.ui.view">
+        <field name="name">athera.plantation.price.form</field>
+        <field name="model">athera.plantation.price</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_bill_all" type="object" string="Bill All Farmers" class="btn-primary"
+                            groups="athera_plantation.group_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="purchase_count" widget="statinfo" string="Purchases"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="crop_id"/>
+                            <field name="group_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="note"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_price" model="ir.actions.act_window">
+        <field name="name">Crop Prices</field>
+        <field name="res_model">athera.plantation.price</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

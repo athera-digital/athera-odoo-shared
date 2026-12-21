@@ -1,0 +1,45 @@
+id,name,model_id,group_id/id,operation,domain
+access_crop_mandor,athera.plantation.crop mandor,athera.plantation.crop,group_mandor,r,
+access_crop_weighbridge,athera.plantation.crop weighbridge,athera.plantation.crop,group_weighbridge,r,
+access_crop_manager,athera.plantation.crop manager,athera.plantation.crop,group_manager,crud,
+access_crop_comp_rule,athera.plantation.crop multi-company,athera.plantation.crop,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_afdeling_mandor,athera.plantation.afdeling mandor,athera.plantation.afdeling,group_mandor,r,
+access_afdeling_weighbridge,athera.plantation.afdeling weighbridge,athera.plantation.afdeling,group_weighbridge,r,
+access_afdeling_manager,athera.plantation.afdeling manager,athera.plantation.afdeling,group_manager,crud,
+access_afdeling_comp_rule,athera.plantation.afdeling multi-company,athera.plantation.afdeling,,crud,"[('company_id', 'in', company_ids)]"
+access_block_mandor,athera.plantation.block mandor,athera.plantation.block,group_mandor,r,
+access_block_weighbridge,athera.plantation.block weighbridge,athera.plantation.block,group_weighbridge,r,
+access_block_manager,athera.plantation.block manager,athera.plantation.block,group_manager,crud,
+access_block_comp_rule,athera.plantation.block multi-company,athera.plantation.block,,crud,"[('company_id', 'in', company_ids)]"
+access_rate_manager,athera.plantation.rate manager,athera.plantation.rate,group_manager,crud,
+access_rate_comp_rule,athera.plantation.rate multi-company,athera.plantation.rate,,crud,"[('company_id', 'in', company_ids)]"
+access_wage_manager,athera.plantation.wage manager,athera.plantation.wage,group_manager,r,
+access_wage_comp_rule,athera.plantation.wage multi-company,athera.plantation.wage,,crud,"[('company_id', 'in', company_ids)]"
+access_harvest_mandor,athera.plantation.harvest mandor,athera.plantation.harvest,group_mandor,cru,"[('mandor_user_id', '=', user.id)]"
+access_harvest_manager,athera.plantation.harvest manager,athera.plantation.harvest,group_manager,crud,
+access_harvest_comp_rule,athera.plantation.harvest multi-company,athera.plantation.harvest,,crud,"[('company_id', 'in', company_ids)]"
+access_harvest_line_mandor,athera.plantation.harvest.line mandor,athera.plantation.harvest.line,group_mandor,crud,"[('sheet_id.mandor_user_id', '=', user.id)]"
+access_harvest_line_manager,athera.plantation.harvest.line manager,athera.plantation.harvest.line,group_manager,crud,
+access_harvest_line_comp_rule,athera.plantation.harvest.line multi-company,athera.plantation.harvest.line,,crud,"[('company_id', 'in', company_ids)]"
+access_work_mandor,athera.plantation.work mandor,athera.plantation.work,group_mandor,cru,"[('mandor_user_id', '=', user.id)]"
+access_work_manager,athera.plantation.work manager,athera.plantation.work,group_manager,crud,
+access_work_comp_rule,athera.plantation.work multi-company,athera.plantation.work,,crud,"[('company_id', 'in', company_ids)]"
+access_work_worker_mandor,athera.plantation.work.worker mandor,athera.plantation.work.worker,group_mandor,crud,"[('work_id.mandor_user_id', '=', user.id)]"
+access_work_worker_manager,athera.plantation.work.worker manager,athera.plantation.work.worker,group_manager,crud,
+access_work_worker_comp_rule,athera.plantation.work.worker multi-company,athera.plantation.work.worker,,crud,"[('company_id', 'in', company_ids)]"
+access_work_material_mandor,athera.plantation.work.material mandor,athera.plantation.work.material,group_mandor,crud,"[('work_id.mandor_user_id', '=', user.id)]"
+access_work_material_manager,athera.plantation.work.material manager,athera.plantation.work.material,group_manager,crud,
+access_work_material_comp_rule,athera.plantation.work.material multi-company,athera.plantation.work.material,,crud,"[('company_id', 'in', company_ids)]"
+access_price_weighbridge,athera.plantation.price weighbridge,athera.plantation.price,group_weighbridge,r,
+access_price_manager,athera.plantation.price manager,athera.plantation.price,group_manager,crud,
+access_price_comp_rule,athera.plantation.price multi-company,athera.plantation.price,,crud,"[('company_id', 'in', company_ids)]"
+access_ticket_weighbridge,athera.plantation.ticket weighbridge,athera.plantation.ticket,group_weighbridge,cru,
+access_ticket_manager,athera.plantation.ticket manager,athera.plantation.ticket,group_manager,crud,
+access_ticket_comp_rule,athera.plantation.ticket multi-company,athera.plantation.ticket,,crud,"[('company_id', 'in', company_ids)]"
+access_advance_manager,athera.plantation.advance manager,athera.plantation.advance,group_manager,crud,
+access_advance_comp_rule,athera.plantation.advance multi-company,athera.plantation.advance,,crud,"[('company_id', 'in', company_ids)]"
+access_capitalisation_manager,athera.plantation.capitalisation manager,athera.plantation.capitalisation,group_manager,r,
+access_capitalisation_comp_rule,athera.plantation.capitalisation multi-company,athera.plantation.capitalisation,,crud,"[('company_id', 'in', company_ids)]"
+access_overview_manager,athera.plantation.overview manager,athera.plantation.overview,group_manager,r,
+access_overview_comp_rule,athera.plantation.overview multi-company,athera.plantation.overview,,crud,"[('company_id', 'in', company_ids)]"
+access_mature_wizard_manager,athera.plantation.mature.wizard manager,athera.plantation.mature.wizard,group_manager,cru,"[('create_uid', '=', user.id)]"

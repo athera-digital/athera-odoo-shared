@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.athera.plantation</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="42"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Plantation" string="Plantation" name="athera_plantation" groups="athera_plantation.group_manager">
+                    <block title="Estate" name="athera_plantation_estate">
+                        <setting id="athera_plt_estate" string="Estate" company_dependent="1">
+                            <field name="athera_plt_estate"/>
+                        </setting>
+                        <setting id="athera_plt_daily_rate" string="Labour Rate per HK" company_dependent="1"
+                                 help="Estimate of one working day, for the labour cost of field work orders.">
+                            <field name="athera_plt_daily_rate"/>
+                        </setting>
+                    </block>
+                    <block title="Accounting" name="athera_plantation_accounting">
+                        <setting id="athera_plt_material" string="Field Material Expense" company_dependent="1"
+                                 help="Expense account of fertiliser and chemicals issued to a block (with the block's analytic account).">
+                            <field name="athera_plt_material_account_id"/>
+                        </setting>
+                        <setting id="athera_plt_tbm" string="Immature Plantations (TBM)" company_dependent="1"
+                                 help="TBM asset account and the contra-expense credited when block cost is capitalised (PSAK 216).">
+                            <div class="o_row"><field name="athera_plt_tbm_account_id" placeholder="TBM account"/></div>
+                            <div class="o_row"><field name="athera_plt_tbm_contra_account_id" placeholder="Capitalised cost"/></div>
+                        </setting>
+                        <setting id="athera_plt_advance" string="Farmer Advances" company_dependent="1">
+                            <field name="athera_plt_advance_account_id"/>
+                        </setting>
+                    </block>
+                    <block title="Taxes" name="athera_plantation_tax">
+                        <setting id="athera_plt_pph22" string="PPh 22 on Plantation Produce" company_dependent="1"
+                                 help="Only for industries and exporters buying unprocessed produce for their own industry or export (PMK 51/2025). Farmer bills then withhold PPh 22 once the farmer's month passes the threshold.">
+                            <field name="athera_plt_pph22_collector"/>
+                            <div class="content-group" invisible="not athera_plt_pph22_collector">
+                                <div class="o_row"><field name="athera_plt_pph22_rate"/> %</div>
+                                <div class="o_row">Threshold <field name="athera_plt_pph22_threshold"/></div>
+                                <div class="o_row"><field name="athera_plt_pph22_account_id" placeholder="PPh 22 payable"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'athera_plantation'}</field>
+    </record>
+</odoo>

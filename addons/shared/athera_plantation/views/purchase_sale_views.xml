@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">purchase.order.form.athera.plantation</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_athera_farmer_bill" type="object" string="Farmer Bill" class="btn-primary"
+                        invisible="not athera_price_id or state != 'purchase' or invoice_status != 'to invoice'"
+                        groups="athera_plantation.group_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_athera_open_tickets" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="not athera_ticket_count">
+                    <field name="athera_ticket_count" widget="statinfo" string="Tickets"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="athera_price_id" invisible="not athera_price_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.athera.plantation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_athera_open_tickets" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="not athera_ticket_count">
+                    <field name="athera_ticket_count" widget="statinfo" string="Tickets"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="asset_category_form" model="ir.ui.view">
+        <field name="name">athera.asset.category.form.athera.plantation</field>
+        <field name="model">athera.asset.category</field>
+        <field name="inherit_id" ref="athera_asset.view_asset_category_form"/>
+        <field name="arch" type="xml">
+            <field name="fiscal_group" position="after">
+                <field name="athera_plantation"/>
+            </field>
+        </field>
+    </record>
+</odoo>

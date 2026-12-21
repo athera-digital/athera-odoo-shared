@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_work_list" model="ir.ui.view">
+        <field name="name">athera.plantation.work.list</field>
+        <field name="model">athera.plantation.work</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="date"/>
+                <field name="block_id"/>
+                <field name="afdeling_id" optional="show"/>
+                <field name="work_type"/>
+                <field name="mandor_id" optional="show"/>
+                <field name="total_hk" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="labour_cost" sum="Total" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_work_form" model="ir.ui.view">
+        <field name="name">athera.plantation.work.form</field>
+        <field name="model">athera.plantation.work</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Done" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="block_id" readonly="state != 'draft'"/>
+                            <field name="work_type" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="mandor_id" readonly="state != 'draft'"/>
+                            <field name="total_hk"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="labour_cost"/>
+                            <field name="picking_id" invisible="not picking_id" groups="stock.group_stock_user"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Workers" name="workers">
+                            <field name="worker_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="hk" sum="Total"/>
+                                    <field name="quantity" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Materials" name="materials">
+                            <field name="material_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="dosage_type"/>
+                                    <field name="dosage"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Piece-rate Pay" name="pay" invisible="not wage_ids" groups="athera_plantation.group_manager">
+                            <field name="wage_ids">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="quantity"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="total" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_work_calendar" model="ir.ui.view">
+        <field name="name">athera.plantation.work.calendar</field>
+        <field name="model">athera.plantation.work</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date" mode="month" color="work_type" quick_create="0">
+                <field name="block_id"/>
+                <field name="work_type"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_work_search" model="ir.ui.view">
+        <field name="name">athera.plantation.work.search</field>
+        <field name="model">athera.plantation.work</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="block_id"/>
+                <field name="afdeling_id"/>
+                <field name="mandor_id"/>
+                <filter name="draft" string="Open" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_type" string="Work Type" context="{'group_by': 'work_type'}"/>
+                    <filter name="group_block" string="Block" context="{'group_by': 'block_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_work" model="ir.actions.act_window">
+        <field name="name">Field Work</field>
+        <field name="res_model">athera.plantation.work</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+</odoo>

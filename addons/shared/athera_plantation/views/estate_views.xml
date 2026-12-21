@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Crops -->
+    <record id="view_crop_list" model="ir.ui.view">
+        <field name="name">athera.plantation.crop.list</field>
+        <field name="model">athera.plantation.crop</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="count_unit"/>
+                <field name="maturity_years"/>
+                <field name="life_years"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_crop" model="ir.actions.act_window">
+        <field name="name">Crops</field>
+        <field name="res_model">athera.plantation.crop</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Afdeling -->
+    <record id="view_afdeling_list" model="ir.ui.view">
+        <field name="name">athera.plantation.afdeling.list</field>
+        <field name="model">athera.plantation.afdeling</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="block_count"/>
+                <field name="area" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_afdeling_form" model="ir.ui.view">
+        <field name="name">athera.plantation.afdeling.form</field>
+        <field name="model">athera.plantation.afdeling</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_blocks" type="object" class="oe_stat_button" icon="fa-th">
+                            <field name="block_count" widget="statinfo" string="Blocks"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="area"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_afdeling" model="ir.actions.act_window">
+        <field name="name">Afdeling</field>
+        <field name="res_model">athera.plantation.afdeling</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Make mature wizard -->
+    <record id="view_mature_wizard_form" model="ir.ui.view">
+        <field name="name">athera.plantation.mature.wizard.form</field>
+        <field name="model">athera.plantation.mature.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>The TBM cost of the block is capitalised up to this date and moved to a bearer-plant asset
+                    (PSAK 216; fiscal Kelompok 4, 20 years, PMK 72/2023).</p>
+                <group>
+                    <field name="block_id" readonly="1"/>
+                    <field name="date"/>
+                    <field name="category_id"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Make Mature" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_mature_wizard" model="ir.actions.act_window">
+        <field name="name">Make Block Mature</field>
+        <field name="res_model">athera.plantation.mature.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Blocks -->
+    <record id="view_block_list" model="ir.ui.view">
+        <field name="name">athera.plantation.block.list</field>
+        <field name="model">athera.plantation.block</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'inactive'" decoration-info="state == 'tbm'">
+                <field name="code"/>
+                <field name="afdeling_id"/>
+                <field name="crop_id"/>
+                <field name="planting_year"/>
+                <field name="area" sum="Total"/>
+                <field name="tree_count" optional="show"/>
+                <field name="density" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'tm'" decoration-info="state == 'tbm'"/>
+                <field name="kg_month" optional="show"/>
+                <field name="ton_per_ha" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_block_kanban" model="ir.ui.view">
+        <field name="name">athera.plantation.block.kanban</field>
+        <field name="model">athera.plantation.block</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="afdeling_id">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="code" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge" decoration-success="state == 'tm'" decoration-info="state == 'tbm'"/>
+                        </div>
+                        <div><field name="crop_id"/> · <field name="planting_year"/></div>
+                        <div class="text-muted"><field name="area"/> ha · <field name="tree_count"/> trees</div>
+                        <div>This month <field name="kg_month"/> kg</div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_block_form" model="ir.ui.view">
+        <field name="name">athera.plantation.block.form</field>
+        <field name="model">athera.plantation.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_capitalise" type="object" string="Capitalise TBM Cost" invisible="state != 'tbm'"
+                            groups="athera_plantation.group_manager"/>
+                    <button name="%(action_mature_wizard)d" type="action" string="Make Mature (TM)" class="btn-primary"
+                            invisible="state != 'tbm'" groups="athera_plantation.group_manager"
+                            context="{'default_block_id': id}"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="tbm,tm,replant"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_harvest" type="object" class="oe_stat_button" icon="fa-leaf">
+                            <field name="harvest_count" widget="statinfo" string="Harvest"/>
+                        </button>
+                        <button name="action_open_work" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="work_count" widget="statinfo" string="Field Work"/>
+                        </button>
+                        <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                                groups="athera_plantation.group_manager" string="Costs"/>
+                        <button name="action_open_asset" type="object" class="oe_stat_button" icon="fa-tree"
+                                invisible="not asset_id" groups="athera_plantation.group_manager" string="Asset"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="afdeling_id"/>
+                            <field name="crop_id"/>
+                            <field name="count_unit" invisible="1"/>
+                            <field name="planting_year"/>
+                            <field name="mature_date" invisible="not mature_date"/>
+                        </group>
+                        <group>
+                            <field name="area"/>
+                            <field name="tree_count"/>
+                            <field name="density"/>
+                            <field name="bunch_weight" invisible="count_unit != 'bunch'"/>
+                            <field name="analytic_account_id" groups="analytic.group_analytic_accounting"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Figures" groups="athera_plantation.group_manager">
+                        <group>
+                            <field name="kg_month"/>
+                            <field name="kg_year"/>
+                            <field name="ton_per_ha"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="cost_month"/>
+                            <field name="cost_per_kg"/>
+                            <field name="tbm_balance" invisible="state != 'tbm'"/>
+                            <field name="tbm_capitalised_to" invisible="state != 'tbm'"/>
+                            <field name="asset_id" invisible="not asset_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_block_pivot" model="ir.ui.view">
+        <field name="name">athera.plantation.block.pivot</field>
+        <field name="model">athera.plantation.block</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="afdeling_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="area" type="measure"/>
+                <field name="tree_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_block_search" model="ir.ui.view">
+        <field name="name">athera.plantation.block.search</field>
+        <field name="model">athera.plantation.block</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="afdeling_id"/>
+                <field name="crop_id"/>
+                <filter name="tbm" string="Immature (TBM)" domain="[('state', '=', 'tbm')]"/>
+                <filter name="tm" string="Mature (TM)" domain="[('state', '=', 'tm')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_afdeling" string="Afdeling" context="{'group_by': 'afdeling_id'}"/>
+                    <filter name="group_crop" string="Crop" context="{'group_by': 'crop_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_year" string="Planting Year" context="{'group_by': 'planting_year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_block" model="ir.actions.act_window">
+        <field name="name">Blocks</field>
+        <field name="res_model">athera.plantation.block</field>
+        <field name="view_mode">kanban,list,form,pivot</field>
+    </record>
+
+    <!-- Piece-rate rules -->
+    <record id="view_rate_list" model="ir.ui.view">
+        <field name="name">athera.plantation.rate.list</field>
+        <field name="model">athera.plantation.rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="crop_id"/>
+                <field name="work_type"/>
+                <field name="unit"/>
+                <field name="basis"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="daily_wage"/>
+                <field name="rate"/>
+                <field name="rate2" optional="show"/>
+                <field name="penalty_unripe" optional="show"/>
+                <field name="penalty_stalk" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_rate" model="ir.actions.act_window">
+        <field name="name">Piece-rate Rules</field>
+        <field name="res_model">athera.plantation.rate</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

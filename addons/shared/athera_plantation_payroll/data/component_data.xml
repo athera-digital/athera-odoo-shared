@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="component_piece_wage" model="athera.payroll.component">
+            <field name="name">Piece-rate Daily Wage</field>
+            <field name="code">PLT_WAGE</field>
+            <field name="sequence">42</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">input</field>
+            <field name="taxable" eval="True"/>
+            <field name="prorate" eval="False"/>
+        </record>
+        <record id="component_piece_premium" model="athera.payroll.component">
+            <field name="name">Harvest / Field Work Premium</field>
+            <field name="code">PLT_PREMIUM</field>
+            <field name="sequence">43</field>
+            <field name="kind">earning</field>
+            <field name="compute_mode">input</field>
+            <field name="taxable" eval="True"/>
+            <field name="prorate" eval="False"/>
+        </record>
+    </data>
+</odoo>

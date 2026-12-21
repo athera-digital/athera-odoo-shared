@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_advance_list" model="ir.ui.view">
+        <field name="name">athera.plantation.advance.list</field>
+        <field name="model">athera.plantation.advance</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="description"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="deducted" sum="Total"/>
+                <field name="balance" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_advance_form" model="ir.ui.view">
+        <field name="name">athera.plantation.advance.form</field>
+        <field name="model">athera.plantation.advance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="description" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="counterpart_account_id" readonly="state != 'draft'"/>
+                            <field name="account_id" readonly="state != 'draft'"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="deducted"/>
+                            <field name="balance" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <field name="deduction_line_ids" readonly="1">
+                        <list>
+                            <field name="move_id"/>
+                            <field name="date"/>
+                            <field name="price_subtotal"/>
+                            <field name="parent_state"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_advance_search" model="ir.ui.view">
+        <field name="name">athera.plantation.advance.search</field>
+        <field name="model">athera.plantation.advance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="open" string="Open Balance" domain="[('state', '=', 'posted'), ('balance', '>', 0)]"/>
+                <group>
+                    <filter name="group_partner" string="Farmer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_advance" model="ir.actions.act_window">
+        <field name="name">Farmer Advances</field>
+        <field name="res_model">athera.plantation.advance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Farmers -->
+    <record id="action_farmer" model="ir.actions.act_window">
+        <field name="name">Farmers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('category_id', 'in', [ref('athera_plantation.tag_plasma'), ref('athera_plantation.tag_independent')])]</field>
+        <field name="context">{'default_category_id': [ref('athera_plantation.tag_plasma')], 'res_partner_search_mode': 'supplier'}</field>
+    </record>
+</odoo>

@@ -137,3 +137,28 @@ deduction capped at the balance; PPh 22 line only when the company is a collecto
 reports shrink; TBM capitalisation per period once, *Jadikan TM* creates the asset with the TBM balance; access (mandor
 sees no prices, only own sheets); company isolation; view helper (all views and menus load as Mandor / Krani /
 Manager), overview figures; clean uninstall; `id_ID`.
+
+## Build notes (P.2, 2026-12-22)
+Where the build differs from the text above, and why:
+- **Piece-rate to payroll** has no *Kirim ke Payroll* button: like `athera_payroll_attendance`, the glue adds the inputs
+  *Piece-rate Daily Wage* (`PLT_WAGE`) and *Harvest / Field Work Premium* (`PLT_PREMIUM`, premium − penalties) every time
+  a payslip is computed, from the pay in the payslip period; a rerun replaces them. The components are linked to the
+  slip's salary structure when a worker has pay; their debit account is set once by the user. Cancelling a harvest
+  sheet is refused when the pay is on a confirmed payslip.
+- **Basis** is per piece-rate rule only (no per-block override): one worker may harvest several blocks a day, and the
+  basis applies to the worker-day.
+- **Harvest receipts** carry the block on each stock move (one move per block, moves not merged) but no analytic
+  distribution: the block analytic holds costs only, so *cost per block* and *TBM* read it without revenue mixed in.
+- **Analytic lines** of plan *Plantation Blocks* are stored in the plan column (`x_plan<id>_id`), not `account_id`;
+  block queries use `plan._column_name()`.
+- **Material issue** goes to a per-company virtual location *Plantation Field Use* (valuation account = the material
+  expense account when set), so CE stock valuation creates the analytic cost line of the block.
+- **Farmer advance account** must be a current asset, not a receivable: Odoo refuses receivable accounts on vendor bills.
+- **PPh 22** is a negative bill line on the PPh 22 payable account (not a CE tax): the threshold is per farmer per
+  month over all crop bills, which a line tax cannot see.
+- **Mill delivery**: the sale order line's delivered quantity = sum of the mill net after grading of its confirmed
+  tickets (0 until the mill weight is entered); the stock move keeps the estate net, the difference is the shrink.
+- **TBM**: *Kapitalisasi* posts Dr TBM / Cr capitalised-cost (contra-expense) for the block's analytic cost since the
+  last capitalisation; *Jadikan TM* posts Dr asset account of the bearer-plant category / Cr TBM and confirms an
+  `athera_asset` (commercial life from the crop, fiscal group `g4`). Plantation managers also get *Assets / User*.
+- **Trucks** are a free-text plate and driver on the ticket (no `fleet` dependency).

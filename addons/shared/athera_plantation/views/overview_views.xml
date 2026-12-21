@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overview_kanban" model="ir.ui.view">
+        <field name="name">athera.plantation.overview.kanban</field>
+        <field name="model">athera.plantation.overview</field>
+        <field name="arch" type="xml">
+            <kanban create="0" can_open="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="p-3">
+                        <div class="d-flex align-items-baseline mb-3">
+                            <h3 class="me-3"><field name="company_id"/></h3>
+                            <span class="text-muted"><field name="estate"/></span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-3">
+                                <h5>Harvest</h5>
+                                <div>Today <field name="kg_today"/> kg</div>
+                                <div class="fs-4">This month <field name="kg_month"/> kg</div>
+                                <div>Ton per ha (12 months) <field name="ton_per_ha"/></div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>Farmers and Mill</h5>
+                                <div>Bought <field name="bought_kg_month"/> kg · <field name="bought_amount_month"/></div>
+                                <div><field name="trips_month"/> trips to the mill</div>
+                                <div>Shrink <field name="shrink_pct_month"/> %</div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>To Do</h5>
+                                <div class="text-warning"><field name="sheets_open"/> harvest sheets to confirm</div>
+                                <div class="text-danger"><field name="tickets_unbilled"/> tickets not billed</div>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <h5>Cost</h5>
+                                <div>Cost per kg this month <field name="cost_per_kg"/></div>
+                                <div>Immature plantations <field name="tbm_balance"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_overview" model="ir.actions.server">
+        <field name="name">Estate Overview</field>
+        <field name="model_id" ref="model_athera_plantation_overview"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+</odoo>

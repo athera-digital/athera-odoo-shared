@@ -1,0 +1,2512 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_plantation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 21:53+0000\n"
+"PO-Revision-Date: 2026-12-21 21:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+msgid "%s is not a farmer purchase."
+msgstr "%s bukan pembelian dari petani."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "A confirmed harvest sheet cannot be changed."
+msgstr "BKM Panen yang sudah dikonfirmasi tidak dapat diubah."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid ""
+"A confirmed ticket cannot be cancelled; return the goods on its purchase or "
+"sale."
+msgstr "Tiket yang sudah dikonfirmasi tidak dapat dibatalkan; retur barangnya melalui pembelian atau penjualannya."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "A confirmed ticket cannot be deleted."
+msgstr "Tiket yang sudah dikonfirmasi tidak dapat dihapus."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "A confirmed ticket cannot change its weights or partner."
+msgstr "Tiket yang sudah dikonfirmasi tidak dapat diubah berat atau mitranya."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/work.py:0
+msgid ""
+"A finished work order cannot be cancelled; return the material by hand."
+msgstr "Perintah kerja yang sudah selesai tidak dapat dibatalkan; kembalikan material secara manual."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/work.py:0
+msgid "A finished work order cannot be deleted."
+msgstr "Perintah kerja yang sudah selesai tidak dapat dihapus."
+
+#. module: athera_plantation
+#: model:ir.module.module,description:base.module_athera_plantation
+msgid ""
+"A separate Plantation app for oil palm, rubber and coffee estates and "
+"smallholder groups (one estate per company): afdeling and blocks with their "
+"own analytic account, daily harvest sheets per mandor posting the crop to "
+"stock, field work orders issuing fertiliser and chemicals to a block, piece-"
+"rate pay (basis, premium, penalties), weighbridge tickets for crop bought "
+"from plasma and independent farmers at the price of the period and for trips"
+" to the mill invoiced on the mill net weight, farmer advances deducted from "
+"their bills, optional PPh 22 for collectors, immature plantation (TBM) cost "
+"capitalised and turned into a bearer-plant asset when the block matures, and"
+" production, productivity and cost reports."
+msgstr "Aplikasi Perkebunan tersendiri untuk kebun kelapa sawit, karet dan kopi serta kelompok petani kecil (satu kebun per perusahaan): afdeling dan blok dengan akun analitiknya sendiri, BKM panen harian per mandor yang membukukan hasil panen ke stok, perintah kerja perawatan yang mengeluarkan pupuk dan bahan kimia ke blok, upah premi/borongan (basis, premi, denda), tiket timbang untuk hasil panen yang dibeli dari petani plasma dan petani swadaya dengan harga periode berjalan serta untuk pengiriman ke PKS yang ditagihkan berdasarkan netto PKS, pinjaman petani yang dipotong dari tagihannya, PPh 22 opsional untuk pemungut, biaya Tanaman Belum Menghasilkan (TBM) yang dikapitalisasi dan dijadikan aset tanaman produktif saat blok menghasilkan, serta laporan produksi, produktivitas dan biaya."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_needaction
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_needaction
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_needaction
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_needaction
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__active
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__active
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__active
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Add the harvest of the workers first."
+msgstr "Tambahkan dulu hasil panen para pekerja."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/work.py:0
+msgid "Add the workers or the materials first."
+msgstr "Tambahkan dulu pekerja atau materialnya."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/advance.py:0
+msgid "Advance %s was already deducted from a bill."
+msgstr "Pinjaman %s sudah dipotong dari sebuah tagihan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__account_id
+msgid "Advance Account"
+msgstr "Akun Pinjaman"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+msgid "Advance deduction %s"
+msgstr "Potongan pinjaman %s"
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_advance
+msgid "Advances"
+msgstr "Pinjaman"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_afdeling
+#: model:ir.model,name:athera_plantation.model_athera_plantation_afdeling
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__afdeling_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__afdeling_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__afdeling_id
+#: model:ir.ui.menu,name:athera_plantation.menu_afdeling
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+msgid "Afdeling"
+msgstr "Afdeling"
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_afdeling_code_unique
+msgid "Afdeling code must be unique per company."
+msgstr "Kode afdeling harus unik per perusahaan."
+
+#. module: athera_plantation
+#: model:res.groups,comment:athera_plantation.group_manager
+msgid ""
+"Also estate structure, piece-rate rules, prices, confirm harvest sheets, "
+"farmer bills and advances, TBM, reports."
+msgstr "Juga struktur kebun, aturan premi, harga, konfirmasi BKM panen, tagihan dan pinjaman petani, TBM, laporan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__amount
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__amount
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__analytic_account_id
+msgid "Analytic Account"
+msgstr "Akun Analitik"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Another price of this crop overlaps this period."
+msgstr "Harga lain untuk tanaman ini tumpang tindih dengan periode ini."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__area
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__area
+msgid "Area (ha)"
+msgstr "Luas (ha)"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Asset"
+msgstr "Aset"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_asset_category
+msgid "Asset Category"
+msgstr "Kategori Aset"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__manager_id
+msgid "Assistant"
+msgstr "Asisten"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+msgid "At the Mill"
+msgstr "Di PKS"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move_line__athera_advance_id
+msgid "Athera Advance"
+msgstr "Pinjaman Athera"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_move__athera_analytic
+msgid "Athera Analytic"
+msgstr "Analitik Athera"
+
+#. module: athera_plantation
+#: model:ir.module.module,shortdesc:base.module_athera_plantation
+msgid "Athera Plantation"
+msgstr "Athera Perkebunan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_location__athera_plantation_kind
+msgid "Athera Plantation Kind"
+msgstr "Jenis Perkebunan Athera"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move_line__athera_plt_pph22
+msgid "Athera Plt Pph22"
+msgstr "PPh 22 Perkebunan Athera"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_purchase_order__athera_ticket_count
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order__athera_ticket_count
+msgid "Athera Ticket Count"
+msgstr "Jumlah Tiket Athera"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_attachment_count
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_attachment_count
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_attachment_count
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_attachment_count
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__bunch_weight
+msgid "Average Bunch Weight (kg)"
+msgstr "BJR - Berat Janjang Rata-rata (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__bunch_weight
+msgid "BJR: kg per bunch, used when a harvest line has no kg."
+msgstr "BJR: kg per janjang, dipakai bila baris panen tidak memiliki kg."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__balance
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__basis
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__basis
+msgid "Basis"
+msgstr "Basis"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_asset_category__athera_plantation
+msgid "Bearer Plants"
+msgstr "Tanaman Produktif"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_price_form
+msgid "Bill All Farmers"
+msgstr "Tagih Semua Petani"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__billed
+msgid "Billed"
+msgstr "Sudah Ditagih"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__block_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__block_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__block_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__block_id
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_move__athera_block_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Block"
+msgstr "Blok"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Block %(block)s is capitalised up to %(date)s."
+msgstr "Blok %(block)s sudah dikapitalisasi sampai %(date)s."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Block %(block)s mature (TM) %(date)s"
+msgstr "Blok %(block)s menghasilkan (TM) %(date)s"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Block %s is not immature (TBM)."
+msgstr "Blok %s bukan Tanaman Belum Menghasilkan (TBM)."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Block %s is not mature (TM)."
+msgstr "Blok %s bukan Tanaman Menghasilkan (TM)."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__block_count
+msgid "Block Count"
+msgstr "Jumlah Blok"
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_block_code_unique
+msgid "Block code must be unique per company."
+msgstr "Kode blok harus unik per perusahaan."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+#: model:ir.actions.act_window,name:athera_plantation.action_block
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__block_ids
+#: model:ir.ui.menu,name:athera_plantation.menu_block
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_afdeling_form
+msgid "Blocks"
+msgstr "Blok"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_material_account_id
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_material_account_id
+msgid "Booked when material is issued to a block."
+msgstr "Dibukukan saat material dikeluarkan ke blok."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Bought"
+msgstr "Dibeli"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__bought_amount_month
+msgid "Bought from Farmers"
+msgstr "Dibeli dari Petani"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__bought_kg_month
+msgid "Bought from Farmers (kg)"
+msgstr "Dibeli dari Petani (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest_line__loose_kg
+msgid "Brondolan."
+msgstr "Brondolan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__bunches
+msgid "Bunches"
+msgstr "Janjang"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_crop__count_unit__bunch
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__unit__bunch
+msgid "Bunches (janjang)"
+msgstr "Janjang"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_advance_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_mature_wizard_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Cancel a confirmed harvest sheet instead of deleting it."
+msgstr "Batalkan BKM panen yang sudah dikonfirmasi alih-alih menghapusnya."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_advance__state__cancel
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_harvest__state__cancel
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_ticket__state__cancel
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__state__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__capitalisation_ids
+msgid "Capitalisation"
+msgstr "Kapitalisasi"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Capitalise TBM Cost"
+msgstr "Kapitalisasi Biaya TBM"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_tbm_contra_account_id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_tbm_contra_account_id
+msgid "Capitalised TBM Cost Account"
+msgstr "Akun Biaya TBM yang Dikapitalisasi"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Capitalised cost"
+msgstr "Biaya dikapitalisasi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__journal_id
+msgid ""
+"Cash / bank paid out; for fertiliser on credit a general journal with the "
+"counterpart account."
+msgstr "Kas / bank yang dibayarkan; untuk pupuk secara kredit gunakan jurnal umum dengan akun lawan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__category_id
+msgid "Category"
+msgstr "Kategori"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Category %s has no asset account."
+msgstr "Kategori %s tidak memiliki akun aset."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__census
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__census
+msgid "Census"
+msgstr "Sensus"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/advance.py:0
+msgid "Choose the counterpart account."
+msgstr "Pilih akun lawan."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Choose the sale order of the mill or buyer."
+msgstr "Pilih pesanan penjualan PKS atau pembeli."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__circle
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__circle
+msgid "Circle Weeding (piringan)"
+msgstr "Piringan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__code
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: athera_plantation
+#: model:athera.plantation.crop,name:athera_plantation.crop_coffee
+msgid "Coffee"
+msgstr "Kopi"
+
+#. module: athera_plantation
+#: model:product.template,name:athera_plantation.product_coffee_product_template
+msgid "Coffee Cherries"
+msgstr "Kopi Gelondong"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_crop__life_years
+msgid "Commercial useful life once mature."
+msgstr "Umur ekonomis komersial setelah menghasilkan."
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_res_company
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__company_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Company %s has no miscellaneous journal."
+msgstr "Perusahaan %s tidak memiliki jurnal lain-lain."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/stock_move.py:0
+msgid "Company %s has no warehouse."
+msgstr "Perusahaan %s tidak memiliki gudang."
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_config
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_harvest__state__done
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_ticket__state__done
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_tbm_contra_account_id
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_tbm_contra_account_id
+msgid ""
+"Contra-expense credited when the period cost of an immature block is "
+"capitalised."
+msgstr "Akun kontra-beban yang dikredit saat biaya periode blok TBM dikapitalisasi."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Cost"
+msgstr "Biaya"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__cost_month
+msgid "Cost This Month"
+msgstr "Biaya Bulan Ini"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__cost_per_kg
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__cost_per_kg
+msgid "Cost per kg This Month"
+msgstr "Biaya per kg Bulan Ini"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Cost per kg this month"
+msgstr "Biaya per kg bulan ini"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Costs"
+msgstr "Biaya"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__count_unit
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__count_unit
+msgid "Count Unit"
+msgstr "Satuan Hitung"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__counterpart_account_id
+msgid "Counterpart Account"
+msgstr "Akun Lawan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Create an asset category for bearer plants (marked Plantation) first."
+msgstr "Buat dulu kategori aset untuk tanaman produktif (ditandai Perkebunan)."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__create_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__create_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__counterpart_account_id
+msgid "Credit account; empty = the journal's default account."
+msgstr "Akun kredit; kosong = akun default jurnal."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__crop_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__crop_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__crop_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__crop_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__crop_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Crop"
+msgstr "Tanaman"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Crop %s has no crop product."
+msgstr "Tanaman %s tidak memiliki produk hasil panen."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_purchase_order__athera_price_id
+msgid "Crop Price Period"
+msgstr "Periode Harga Komoditas"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_price
+#: model:ir.ui.menu,name:athera_plantation.menu_price
+msgid "Crop Prices"
+msgstr "Harga Komoditas"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__product_id
+msgid "Crop Product"
+msgstr "Produk Hasil Panen"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_price
+msgid "Crop Purchase Price"
+msgstr "Harga Beli Komoditas"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_crop
+#: model:ir.ui.menu,name:athera_plantation.menu_crop
+msgid "Crops"
+msgstr "Tanaman"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__currency_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_advance_account_id
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_advance_account_id
+msgid ""
+"Current asset (not receivable): it is credited on the farmer's vendor bill."
+msgstr "Aset lancar (bukan piutang): dikredit pada tagihan vendor petani."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__daily_wage
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__wage
+msgid "Daily Wage"
+msgstr "Upah Harian"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__date
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_wage_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__date_from
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__date_from
+msgid "Date From"
+msgstr "Dari Tanggal"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__date_to
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__date_to
+msgid "Date To"
+msgstr "Sampai Tanggal"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__deducted
+msgid "Deducted"
+msgstr "Sudah Dipotong"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__sortasi_pct
+msgid "Deduction for quality at the weighbridge."
+msgstr "Potongan kualitas di timbangan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__deduction_line_ids
+msgid "Deductions"
+msgstr "Potongan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Deductions are a percentage between 0 and 100."
+msgstr "Potongan berupa persentase antara 0 dan 100."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work_material__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Satuan ukuran default yang digunakan untuk semua operasi stok."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__description
+msgid "Description"
+msgstr "Deskripsi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__direction
+msgid "Direction"
+msgstr "Arah"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_asset_category__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_location__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_move__display_name
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__state__done
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Done"
+msgstr "Selesai"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__dosage
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__dosage_type
+msgid "Dosage"
+msgstr "Dosis"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_advance__state__draft
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_harvest__state__draft
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_ticket__state__draft
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__state__draft
+msgid "Draft"
+msgstr "Draf"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__driver
+msgid "Driver"
+msgstr "Sopir"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_price__note
+msgid "E.g. the Disbun decision this price follows."
+msgstr "Mis. keputusan Disbun yang menjadi acuan harga ini."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__employee_id
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest_line__kg
+msgid "Empty: bunches × average bunch weight."
+msgstr "Kosong: janjang × BJR (berat janjang rata-rata)."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_price__group_id
+msgid "Empty: every farmer. A group price wins over it."
+msgstr "Kosong: semua petani. Harga kelompok lebih diutamakan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_crop__company_id
+msgid "Empty: shared by every company."
+msgstr "Kosong: dipakai bersama oleh semua perusahaan."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Enter the gross and tare weight."
+msgstr "Masukkan berat bruto dan tara."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Enter the kg (or bunches with an average bunch weight) of each line."
+msgstr "Masukkan kg (atau janjang dengan BJR) pada setiap baris."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Estate"
+msgstr "Kebun"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__estate
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_estate
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_estate
+msgid "Estate Name"
+msgstr "Nama Kebun"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/overview.py:0
+#: model:ir.actions.server,name:athera_plantation.action_overview
+msgid "Estate Overview"
+msgstr "Ikhtisar Kebun"
+
+#. module: athera_plantation
+#: model:ir.module.module,summary:base.module_athera_plantation
+msgid ""
+"Estates and smallholders: blocks, harvest sheets, piece-rate, weighbridge, "
+"plasma farmers, mill delivery, TBM"
+msgstr "Kebun dan petani kecil: blok, BKM panen, premi/borongan, timbangan, petani plasma, pengiriman ke PKS, TBM"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_daily_rate
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_daily_rate
+msgid "Estimate of one working day (HK), for the cost-per-block report only."
+msgstr "Perkiraan satu hari kerja (HK), hanya untuk laporan biaya per blok."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Estimate of one working day, for the labour cost of field work orders."
+msgstr "Perkiraan satu hari kerja, untuk biaya tenaga kerja perintah kerja perawatan."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid ""
+"Expense account of fertiliser and chemicals issued to a block (with the "
+"block's analytic account)."
+msgstr "Akun beban pupuk dan bahan kimia yang dikeluarkan ke blok (dengan akun analitik blok)."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_advance_search
+msgid "Farmer"
+msgstr "Petani"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_advance
+msgid "Farmer Advance"
+msgstr "Pinjaman Petani"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_advance_account_id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_advance_account_id
+msgid "Farmer Advance Account"
+msgstr "Akun Pinjaman Petani"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_advance
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Farmer Advances"
+msgstr "Pinjaman Petani"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.purchase_order_form
+msgid "Farmer Bill"
+msgstr "Tagihan Petani"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Farmer Bills"
+msgstr "Tagihan Petani"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__group_id
+msgid "Farmer Group"
+msgstr "Kelompok Tani"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+#: model:ir.actions.act_window,name:athera_plantation.action_ticket_purchase
+#: model:ir.ui.menu,name:athera_plantation.menu_purchase_report
+msgid "Farmer Purchases"
+msgstr "Pembelian dari Petani"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_farmer
+#: model:ir.ui.menu,name:athera_plantation.menu_farmer
+#: model:ir.ui.menu,name:athera_plantation.menu_farmers
+msgid "Farmers"
+msgstr "Petani"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Farmers and Mill"
+msgstr "Petani dan PKS"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__fertilise
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__fertilise
+msgid "Fertilising"
+msgstr "Pemupukan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_daily_rate
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_daily_rate
+msgid "Field Labour Rate per HK"
+msgstr "Tarif Tenaga Kerja Perawatan per HK"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Field Material Expense"
+msgstr "Beban Material Perawatan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_material_account_id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_material_account_id
+msgid "Field Material Expense Account"
+msgstr "Akun Beban Material Perawatan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+#: model:ir.actions.act_window,name:athera_plantation.action_work
+#: model:ir.ui.menu,name:athera_plantation.menu_work
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Field Work"
+msgstr "Perawatan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_work_material
+msgid "Field Work Material"
+msgstr "Material Perawatan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_work
+msgid "Field Work Order"
+msgstr "Perintah Kerja Perawatan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_work_worker
+msgid "Field Work Worker"
+msgstr "Pekerja Perawatan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Figures"
+msgstr "Angka"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_follower_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_follower_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_follower_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_follower_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_partner_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_partner_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_partner_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_partner_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: athera_plantation
+#: model:product.template,name:athera_plantation.product_tbs_product_template
+msgid "Fresh Fruit Bunches (TBS)"
+msgstr "Tandan Buah Segar (TBS)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__gross
+msgid "Gross (kg)"
+msgstr "Bruto (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__hk
+msgid "HK"
+msgstr "HK"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__harvest
+#: model:ir.ui.menu,name:athera_plantation.menu_harvest
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Harvest"
+msgstr "Panen"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__harvest_count
+msgid "Harvest Count"
+msgstr "Jumlah Panen"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__kg_year
+msgid "Harvest Last 12 Months (kg)"
+msgstr "Panen 12 Bulan Terakhir (kg)"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_harvest_line
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__harvest_line_ids
+msgid "Harvest Line"
+msgstr "Baris Panen"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_harvest
+msgid "Harvest Sheet"
+msgstr "BKM Panen"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_harvest
+msgid "Harvest Sheets"
+msgstr "BKM Panen"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__sheets_open
+msgid "Harvest Sheets to Confirm"
+msgstr "BKM Panen untuk Dikonfirmasi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__kg_month
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__kg_month
+msgid "Harvest This Month (kg)"
+msgstr "Panen Bulan Ini (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__kg_today
+msgid "Harvest Today (kg)"
+msgstr "Panen Hari Ini (kg)"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Harvest figures cannot be negative."
+msgstr "Angka panen tidak boleh negatif."
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_productivity
+#: model:ir.ui.menu,name:athera_plantation.menu_productivity
+msgid "Harvester Productivity"
+msgstr "Produktivitas Pemanen"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__has_message
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__has_message
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__has_message
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__has_message
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move__id
+#: model:ir.model.fields,field_description:athera_plantation.field_account_move_line__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_asset_category__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__id
+#: model:ir.model.fields,field_description:athera_plantation.field_purchase_order__id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__id
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order__id
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order_line__id
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_location__id
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_move__id
+#: model:ir.model.fields,field_description:athera_plantation.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__message_needaction
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__message_needaction
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__message_needaction
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__message_needaction
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__message_has_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__message_has_sms_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__message_has_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__message_has_sms_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__message_has_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__message_has_sms_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__message_has_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__message_has_sms_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__message_has_error
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami galat pengiriman."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_block__state__tbm
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+msgid "Immature (TBM)"
+msgstr "Tanaman Belum Menghasilkan (TBM)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_tbm_account_id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_tbm_account_id
+msgid "Immature Plantation (TBM) Account"
+msgstr "Akun Tanaman Belum Menghasilkan (TBM)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__tbm_balance
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Immature Plantations (TBM)"
+msgstr "Tanaman Belum Menghasilkan (TBM)"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Immature plantations"
+msgstr "Tanaman belum menghasilkan"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_ticket__direction__in
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "In (purchase)"
+msgstr "Masuk (pembelian)"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_block__state__inactive
+msgid "Inactive"
+msgstr "Tidak Aktif"
+
+#. module: athera_plantation
+#: model:res.partner.category,name:athera_plantation.tag_independent
+msgid "Independent Farmer"
+msgstr "Petani Swadaya"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_stock_location
+msgid "Inventory Location"
+msgstr "Lokasi Persediaan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_is_follower
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_is_follower
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_is_follower
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_is_follower
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__journal_id
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_account_move
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__move_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__move_id
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_account_move_line
+msgid "Journal Item"
+msgstr "Item Jurnal"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__kg
+msgid "Kg"
+msgstr "Kg"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__labour_cost
+msgid "Labour Cost (estimate)"
+msgstr "Biaya Tenaga Kerja (perkiraan)"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Labour Rate per HK"
+msgstr "Tarif Tenaga Kerja per HK"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__write_uid
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_capitalisation__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_mature_wizard__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__write_date
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__line_ids
+msgid "Lines"
+msgstr "Baris"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__long_stalk
+msgid "Long Stalks"
+msgstr "Tangkai Panjang"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__loose_kg
+msgid "Loose Fruit (kg)"
+msgstr "Brondolan (kg)"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_mature_wizard
+#: model:ir.model,name:athera_plantation.model_athera_plantation_mature_wizard
+msgid "Make Block Mature"
+msgstr "Jadikan Blok Menghasilkan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_mature_wizard_form
+msgid "Make Mature"
+msgstr "Jadikan Menghasilkan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_form
+msgid "Make Mature (TM)"
+msgstr "Jadikan Menghasilkan (TM)"
+
+#. module: athera_plantation
+#: model:res.groups,name:athera_plantation.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__mandor_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__mandor_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__mandor_id
+#: model:res.groups,name:athera_plantation.group_mandor
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+msgid "Mandor"
+msgstr "Mandor"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__mandor_user_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__mandor_user_id
+msgid "Mandor User"
+msgstr "Pengguna Mandor"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__picking_id
+msgid "Material Issue"
+msgstr "Pengeluaran Material"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_stock_move__athera_analytic
+msgid "Material issued to the block: cost on its analytic account."
+msgstr "Material yang dikeluarkan ke blok: biaya dibebankan ke akun analitiknya."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__material_ids
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Materials"
+msgstr "Material"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_block__state__tm
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+msgid "Mature (TM)"
+msgstr "Tanaman Menghasilkan (TM)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__mature_date
+msgid "Mature Date"
+msgstr "Tanggal Menghasilkan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__asset_id
+msgid "Mature Plantation Asset"
+msgstr "Aset Tanaman Menghasilkan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_has_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_has_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_has_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_has_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_has_error
+msgid "Message Delivery error"
+msgstr "Galat pengiriman pesan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__mill_grading_pct
+msgid "Mill Grading (%)"
+msgstr "Grading PKS (%)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__mill_net
+msgid "Mill Net (kg)"
+msgstr "Netto PKS (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__mill_net_final
+msgid "Mill Net after Grading (kg)"
+msgstr "Netto PKS setelah Grading (kg)"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_ticket_shrink
+#: model:ir.ui.menu,name:athera_plantation.menu_shrink
+msgid "Mill Shrink"
+msgstr "Susut PKS"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Mill Weight Missing"
+msgstr "Berat PKS Belum Ada"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_wage_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_afdeling__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__name
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__net
+msgid "Net (kg)"
+msgstr "Netto (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__net_final
+msgid "Net after Sortasi (kg)"
+msgstr "Netto setelah Sortasi (kg)"
+
+#. module: athera_plantation
+#: model:res.groups.privilege,placeholder:athera_plantation.res_groups_privilege_athera_plantation
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "No purchase price of %(crop)s for %(day)s."
+msgstr "Tidak ada harga beli %(crop)s untuk %(day)s."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_crop__count_unit__none
+msgid "None"
+msgstr "Tidak Ada"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Not Billed"
+msgstr "Belum Ditagih"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__note
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__note
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__note
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Notes"
+msgstr "Catatan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+msgid "Notes..."
+msgstr "Catatan..."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah galat"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__message_needaction_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__message_needaction_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__message_needaction_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__message_needaction_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_advance__message_has_error_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_block__message_has_error_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__message_has_error_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_ticket__message_has_error_counter
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan galat pengiriman"
+
+#. module: athera_plantation
+#: model:athera.plantation.crop,name:athera_plantation.crop_oil_palm
+msgid "Oil Palm"
+msgstr "Kelapa Sawit"
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_harvest_mandor_day_unique
+msgid "One harvest sheet per mandor per day."
+msgstr "Satu BKM panen per mandor per hari."
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_overview_company_unique
+msgid "One overview per company."
+msgstr "Satu ikhtisar per perusahaan."
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_rate_rule_unique
+msgid "One piece-rate rule per crop and work type."
+msgstr "Satu aturan premi per tanaman dan jenis pekerjaan."
+
+#. module: athera_plantation
+#: model_terms:ir.actions.act_window,help:athera_plantation.action_harvest
+msgid ""
+"One sheet per mandor per day: worker, block, bunches and kg. Confirming puts"
+" the crop in stock."
+msgstr "Satu BKM per mandor per hari: pekerja, blok, janjang dan kg. Konfirmasi memasukkan hasil panen ke stok."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/harvest.py:0
+msgid "Only a plantation manager can confirm or cancel a harvest sheet."
+msgstr "Hanya manajer perkebunan yang dapat mengonfirmasi atau membatalkan BKM panen."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid ""
+"Only for industries and exporters buying unprocessed produce for their own "
+"industry or export (PMK 51/2025). Farmer bills then withhold PPh 22 once the"
+" farmer's month passes the threshold."
+msgstr "Hanya untuk industri dan eksportir yang membeli hasil perkebunan yang belum diolah untuk industri atau ekspornya sendiri (PMK 51/2025). Tagihan petani kemudian memotong PPh 22 setelah pembelian bulanan petani melewati batas."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Only immature (TBM) blocks are capitalised."
+msgstr "Hanya blok Tanaman Belum Menghasilkan (TBM) yang dikapitalisasi."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_pph22_collector
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_pph22_collector
+msgid ""
+"Only industries and exporters buying unprocessed produce for their own "
+"industry or export collect PPh 22 (PMK 51/2025). An estate that resells TBS "
+"to a mill does not."
+msgstr "Hanya industri dan eksportir yang membeli hasil perkebunan yang belum diolah untuk industri atau ekspornya sendiri yang memungut PPh 22 (PMK 51/2025). Kebun yang menjual kembali TBS ke PKS tidak memungut."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Open"
+msgstr "Terbuka"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_advance_search
+msgid "Open Balance"
+msgstr "Saldo Terbuka"
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_operations
+msgid "Operations"
+msgstr "Operasional"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__other
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_ticket__direction__out
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Out (delivery)"
+msgstr "Keluar (pengiriman)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work_worker__quantity
+msgid "Output for piece-rate work (e.g. trees, ha)."
+msgstr "Hasil kerja untuk pekerjaan borongan (mis. pokok, ha)."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_rate__basis
+msgid "Output per day that earns the full daily wage."
+msgstr "Hasil kerja per hari yang mendapat upah harian penuh."
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+msgid "PPh 22 %(rate)s %%"
+msgstr "PPh 22 %(rate)s %%"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_pph22_collector
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_pph22_collector
+msgid "PPh 22 Collector (Plantation Produce)"
+msgstr "Pemungut PPh 22 (Hasil Perkebunan)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_pph22_account_id
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_pph22_account_id
+msgid "PPh 22 Payable Account"
+msgstr "Akun Utang PPh 22"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_pph22_rate
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_pph22_rate
+msgid "PPh 22 Rate (%)"
+msgstr "Tarif PPh 22 (%)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_res_company__athera_plt_pph22_threshold
+#: model:ir.model.fields,field_description:athera_plantation.field_res_config_settings__athera_plt_pph22_threshold
+msgid "PPh 22 Threshold per Month"
+msgstr "Batas PPh 22 per Bulan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "PPh 22 on Plantation Produce"
+msgstr "PPh 22 atas Hasil Perkebunan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "PPh 22 payable"
+msgstr "Utang PPh 22"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_rate__daily_wage
+msgid ""
+"Paid when the basis is met; below it, pro rata. 0 when the contract pays it."
+msgstr "Dibayar bila basis tercapai; di bawahnya, secara proporsional. 0 bila dibayar oleh kontrak."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__partner_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Partner"
+msgstr "Mitra"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__penalty
+msgid "Penalty"
+msgstr "Denda"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__penalty_stalk
+msgid "Penalty per Long Stalk"
+msgstr "Denda per Tangkai Panjang"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__penalty_unripe
+msgid "Penalty per Unripe Bunch"
+msgstr "Denda per Buah Mentah"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work_material__dosage_type__tree
+msgid "Per Tree"
+msgstr "Per Pokok"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work_material__dosage_type__ha
+msgid "Per ha"
+msgstr "Per ha"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_rate__rate
+msgid "Per unit above the basis, up to twice the basis."
+msgstr "Per satuan di atas basis, sampai dua kali basis."
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_rate__rate2
+msgid "Per unit above twice the basis; empty = same rate."
+msgstr "Per satuan di atas dua kali basis; kosong = tarif yang sama."
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_wage
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__wage_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__wage_ids
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Piece-rate Pay"
+msgstr "Upah Premi/Borongan"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_wage
+#: model:ir.ui.menu,name:athera_plantation.menu_wage
+msgid "Piece-rate Recap"
+msgstr "Rekap Premi"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_rate
+msgid "Piece-rate Rule"
+msgstr "Aturan Premi"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_rate
+#: model:ir.ui.menu,name:athera_plantation.menu_rate
+msgid "Piece-rate Rules"
+msgstr "Aturan Premi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__total_pay
+msgid "Piece-rate Total"
+msgstr "Total Premi"
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_root
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Plantation"
+msgstr "Perkebunan"
+
+#. module: athera_plantation
+#: model:res.groups.privilege,name:athera_plantation.res_groups_privilege_athera_plantation
+msgid "Plantation App"
+msgstr "Aplikasi Perkebunan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_block
+msgid "Plantation Block"
+msgstr "Blok Kebun"
+
+#. module: athera_plantation
+#: model:account.analytic.plan,name:athera_plantation.analytic_plan_block
+msgid "Plantation Blocks"
+msgstr "Blok Kebun"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_crop
+msgid "Plantation Crop"
+msgstr "Tanaman Perkebunan"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__stock_location__athera_plantation_kind__field
+msgid "Plantation Field Use"
+msgstr "Pemakaian Lapangan Perkebunan"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__stock_location__athera_plantation_kind__harvest
+msgid "Plantation Harvest"
+msgstr "Panen Perkebunan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_overview
+msgid "Plantation Overview"
+msgstr "Ikhtisar Perkebunan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Plantation block %s"
+msgstr "Blok kebun %s"
+
+#. module: athera_plantation
+#: model:res.groups,comment:athera_plantation.group_mandor
+msgid ""
+"Plantation: own harvest sheets and field work orders; no prices or wages."
+msgstr "Perkebunan: BKM panen dan perintah kerja perawatan sendiri; tanpa harga atau upah."
+
+#. module: athera_plantation
+#: model:res.groups,comment:athera_plantation.group_weighbridge
+msgid "Plantation: weighbridge tickets in and out (krani timbang)."
+msgstr "Perkebunan: tiket timbang masuk dan keluar (krani timbang)."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__plant
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__plant
+msgid "Planting"
+msgstr "Penanaman"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__planting_year
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+msgid "Planting Year"
+msgstr "Tahun Tanam"
+
+#. module: athera_plantation
+#: model:res.partner.category,name:athera_plantation.tag_plasma
+msgid "Plasma Farmer"
+msgstr "Petani Plasma"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_capitalisation__amount
+msgid "Positive: capitalised; negative: transferred to the asset."
+msgstr "Positif: dikapitalisasi; negatif: dipindahkan ke aset."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_advance_form
+msgid "Post"
+msgstr "Posting"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_advance__state__posted
+msgid "Posted"
+msgstr "Diposting"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__premium
+msgid "Premium"
+msgstr "Premi"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__price_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_search
+msgid "Price Period"
+msgstr "Periode Harga"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__price
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__price
+msgid "Price per kg"
+msgstr "Harga per kg"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__product_id
+msgid "Product"
+msgstr "Produk"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_production
+#: model:ir.ui.menu,name:athera_plantation.menu_production
+msgid "Production"
+msgstr "Produksi"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__prune
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__prune
+msgid "Pruning"
+msgstr "Tunas/Pruning"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+msgid "Purchase"
+msgstr "Pembelian"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__purchase_count
+msgid "Purchase Count"
+msgstr "Jumlah Pembelian"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__purchase_line_id
+msgid "Purchase Line"
+msgstr "Baris Pembelian"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_purchase_order
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__purchase_id
+msgid "Purchase Order"
+msgstr "Pesanan Pembelian"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_price__purchase_ids
+msgid "Purchase Orders"
+msgstr "Pesanan Pembelian"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_price_form
+msgid "Purchases"
+msgstr "Pembelian"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_res_company__athera_plt_pph22_threshold
+#: model:ir.model.fields,help:athera_plantation.field_res_config_settings__athera_plt_pph22_threshold
+msgid "Purchases up to this amount per month are exempt."
+msgstr "Pembelian sampai jumlah ini per bulan dibebaskan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__quantity
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__quantity
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__quantity
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__unit__qty
+msgid "Quantity"
+msgstr "Kuantitas"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__rate_id
+msgid "Rate"
+msgstr "Tarif"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__rate2
+msgid "Rate above 2× Basis"
+msgstr "Tarif di atas 2× Basis"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__rate
+msgid "Rate above Basis"
+msgstr "Tarif di atas Basis"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__picking_id
+msgid "Receipt"
+msgstr "Penerimaan"
+
+#. module: athera_plantation
+#: model_terms:ir.actions.act_window,help:athera_plantation.action_harvest
+msgid "Record today's harvest"
+msgstr "Catat panen hari ini"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_harvest__mandor_user_id
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work__mandor_user_id
+msgid "Related user name for the resource to manage its access."
+msgstr "Nama pengguna terkait untuk sumber daya guna mengelola aksesnya."
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_block__state__replant
+msgid "Replanting"
+msgstr "Peremajaan"
+
+#. module: athera_plantation
+#: model:ir.ui.menu,name:athera_plantation.menu_reports
+msgid "Reports"
+msgstr "Laporan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__return_picking_id
+msgid "Reversal"
+msgstr "Pembalikan"
+
+#. module: athera_plantation
+#: model:athera.plantation.crop,name:athera_plantation.crop_rubber
+msgid "Rubber"
+msgstr "Karet"
+
+#. module: athera_plantation
+#: model:product.template,name:athera_plantation.product_latex_product_template
+msgid "Rubber Latex (lump)"
+msgstr "Lateks Karet (lump/ojol)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Galat Pengiriman SMS"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__sale_line_id
+msgid "Sale Line"
+msgstr "Baris Penjualan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__sale_id
+msgid "Sale Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Sale order %s has no line for this crop."
+msgstr "Pesanan penjualan %s tidak memiliki baris untuk tanaman ini."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Sale order %s has nothing left to deliver."
+msgstr "Pesanan penjualan %s tidak memiliki sisa untuk dikirim."
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_sale_order
+msgid "Sales Order"
+msgstr "Pesanan Penjualan"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Pesanan Penjualan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+msgid "Set the PPh 22 payable account in the Plantation settings."
+msgstr "Atur akun utang PPh 22 di pengaturan Perkebunan."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "Set the TBM accounts in the Plantation settings."
+msgstr "Atur akun TBM di pengaturan Perkebunan."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Set to Draft"
+msgstr "Jadikan Draf"
+
+#. module: athera_plantation
+#: model:ir.actions.act_window,name:athera_plantation.action_settings
+#: model:ir.ui.menu,name:athera_plantation.menu_settings
+msgid "Settings"
+msgstr "Pengaturan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__sheet_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__sheet_id
+msgid "Sheet"
+msgstr "BKM"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Shrink"
+msgstr "Susut"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__shrink_pct
+msgid "Shrink (%)"
+msgstr "Susut (%)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__shrink_kg
+msgid "Shrink (kg)"
+msgstr "Susut (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__shrink_pct_month
+msgid "Shrink This Month (%)"
+msgstr "Susut Bulan Ini (%)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__sortasi_pct
+msgid "Sortasi (%)"
+msgstr "Sortasi (%)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__sortasi_kg
+msgid "Sortasi (kg)"
+msgstr "Sortasi (kg)"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__work_type__spray
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work__work_type__spray
+msgid "Spraying"
+msgstr "Penyemprotan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_advance__state
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__state
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__state
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__state
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__state
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_search
+msgid "Status"
+msgstr "Status"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_stock_move
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__move_id
+msgid "Stock Move"
+msgstr "Pergerakan Stok"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_crop__product_id
+msgid ""
+"Storable product in kg received by the harvest sheets and the weighbridge."
+msgstr "Produk yang dapat disimpan dalam kg yang diterima melalui BKM panen dan timbangan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__tbm_balance
+msgid "TBM Balance"
+msgstr "Saldo TBM"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_capitalisation
+msgid "TBM Capitalisation"
+msgstr "Kapitalisasi TBM"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__tbm_capitalised_to
+msgid "TBM Capitalised Up To"
+msgstr "TBM Dikapitalisasi Sampai"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "TBM account"
+msgstr "Akun TBM"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid ""
+"TBM asset account and the contra-expense credited when block cost is "
+"capitalised (PSAK 216)."
+msgstr "Akun aset TBM dan kontra-beban yang dikredit saat biaya blok dikapitalisasi (PSAK 216)."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/tbm.py:0
+msgid "TBM capitalisation %(block)s up to %(date)s"
+msgstr "Kapitalisasi TBM %(block)s sampai %(date)s"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__tare
+msgid "Tare (kg)"
+msgstr "Tara (kg)"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Taxes"
+msgstr "Pajak"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_mature_wizard_form
+msgid ""
+"The TBM cost of the block is capitalised up to this date and moved to a bearer-plant asset\n"
+"                    (PSAK 216; fiscal Kelompok 4, 20 years, PMK 72/2023)."
+msgstr ""
+"Biaya TBM blok dikapitalisasi sampai tanggal ini dan dipindahkan ke aset tanaman produktif\n"
+"                    (PSAK 216; fiskal Kelompok 4, 20 tahun, PMK 72/2023)."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/advance.py:0
+msgid "The advance must be positive."
+msgstr "Pinjaman harus bernilai positif."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+msgid "The afdeling belongs to another company."
+msgstr "Afdeling ini milik perusahaan lain."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+msgid "The analytic plan for blocks is missing; update the Plantation module."
+msgstr "Rencana analitik untuk blok tidak ada; perbarui modul Perkebunan."
+
+#. module: athera_plantation
+#: model:ir.model.constraint,message:athera_plantation.constraint_athera_plantation_block_area_positive
+msgid "The area of a block must be positive."
+msgstr "Luas blok harus bernilai positif."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+msgid ""
+"The crop is taken out of stock again and the piece-rate pay is removed. "
+"Continue?"
+msgstr "Hasil panen akan dikeluarkan lagi dari stok dan upah premi dihapus. Lanjutkan?"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "The period ends before it starts."
+msgstr "Periode berakhir sebelum dimulai."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "The receipt of %s was not created."
+msgstr "Penerimaan untuk %s tidak dibuat."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/stock_move.py:0
+msgid "The stock transfer %s could not be validated."
+msgstr "Transfer stok %s tidak dapat divalidasi."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "The tare cannot be above the gross weight."
+msgstr "Tara tidak boleh melebihi berat bruto."
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_kanban
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "This month"
+msgstr "Bulan ini"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.res_config_settings_view_form
+msgid "Threshold"
+msgstr "Batas"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.purchase_order_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.sale_order_form
+msgid "Tickets"
+msgstr "Tiket"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__tickets_unbilled
+msgid "Tickets Not Billed"
+msgstr "Tiket Belum Ditagih"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+msgid "To Confirm"
+msgstr "Untuk Dikonfirmasi"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "To Do"
+msgstr "Untuk Dikerjakan"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Today"
+msgstr "Hari Ini"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__ton_per_ha
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__ton_per_ha
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "Ton per ha (12 months)"
+msgstr "Ton per ha (12 bulan)"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__total
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_work_material__dosage_type__total
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_advance_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_afdeling_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_ticket_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_wage_list
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__total_bunches
+msgid "Total Bunches"
+msgstr "Total Janjang"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__total_hk
+msgid "Total HK"
+msgstr "Total HK"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest__total_kg
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__total_kg
+msgid "Total kg"
+msgstr "Total kg"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__tree_count
+msgid "Trees"
+msgstr "Pokok"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__density
+msgid "Trees per ha"
+msgstr "Pokok per ha"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_overview__trips_month
+msgid "Trips to Mill"
+msgstr "Pengiriman ke PKS"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__plate
+msgid "Truck Plate"
+msgstr "Nomor Polisi Truk"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__unit
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__uom_id
+msgid "Unit"
+msgstr "Satuan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__unripe
+msgid "Unripe Bunches"
+msgstr "Buah Mentah"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_asset_category__athera_plantation
+msgid "Used when a plantation block becomes mature."
+msgstr "Digunakan saat blok kebun menjadi menghasilkan."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__life_years
+msgid "Useful Life (years)"
+msgstr "Umur Ekonomis (tahun)"
+
+#. module: athera_plantation
+#: model:res.groups,name:athera_plantation.group_weighbridge
+msgid "Weighbridge Clerk"
+msgstr "Krani Timbang"
+
+#. module: athera_plantation
+#: model:ir.model,name:athera_plantation.model_athera_plantation_ticket
+msgid "Weighbridge Ticket"
+msgstr "Tiket Timbang"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+#: code:addons/athera_plantation/models/sale.py:0
+#: model:ir.actions.act_window,name:athera_plantation.action_ticket
+#: model:ir.model.fields,field_description:athera_plantation.field_purchase_order__athera_ticket_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order__athera_ticket_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_sale_order_line__athera_ticket_ids
+#: model:ir.ui.menu,name:athera_plantation.menu_ticket
+msgid "Weighbridge Tickets"
+msgstr "Tiket Timbang"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__date
+msgid "Weighed In"
+msgstr "Timbang Masuk"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_ticket__date_out
+msgid "Weighed Out"
+msgstr "Timbang Keluar"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "Weights cannot be negative."
+msgstr "Berat tidak boleh negatif."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__work_ids
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__work_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_material__work_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__work_id
+msgid "Work"
+msgstr "Pekerjaan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_block__work_count
+msgid "Work Count"
+msgstr "Jumlah Pekerjaan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_rate__work_type
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_wage__work_type
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__work_type
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_wage_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_search
+msgid "Work Type"
+msgstr "Jenis Pekerjaan"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__employee_id
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work_worker__employee_id
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_line_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_harvest_search
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_wage_search
+msgid "Worker"
+msgstr "Pekerja"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_work__worker_ids
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_work_form
+msgid "Workers"
+msgstr "Pekerja"
+
+#. module: athera_plantation
+#: model:ir.model.fields,help:athera_plantation.field_athera_plantation_work_worker__hk
+msgid "Working days (hari kerja)."
+msgstr "Hari kerja (HK)."
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/work.py:0
+msgid "Working days and output cannot be negative."
+msgstr "Hari kerja dan hasil kerja tidak boleh negatif."
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_crop__maturity_years
+msgid "Years to Maturity"
+msgstr "Tahun hingga Menghasilkan"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "athera_price_id"
+msgstr "athera_price_id"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/estate.py:0
+msgid "block_id"
+msgstr "block_id"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_kanban
+msgid "ha ·"
+msgstr "ha ·"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "harvest sheets to confirm"
+msgstr "BKM panen untuk dikonfirmasi"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/ticket.py:0
+msgid "id"
+msgstr "id"
+
+#. module: athera_plantation
+#: model:ir.model.fields.selection,name:athera_plantation.selection__athera_plantation_rate__unit__kg
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_kanban
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "kg"
+msgstr "kg"
+
+#. module: athera_plantation
+#: model:ir.model.fields,field_description:athera_plantation.field_athera_plantation_harvest_line__kg_per_ha
+msgid "kg per ha"
+msgstr "kg per ha"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "kg ·"
+msgstr "kg ·"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/purchase.py:0
+msgid "purchase_id"
+msgstr "purchase_id"
+
+#. module: athera_plantation
+#. odoo-python
+#: code:addons/athera_plantation/models/sale.py:0
+msgid "sale_id"
+msgstr "sale_id"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "tickets not billed"
+msgstr "tiket belum ditagih"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_block_kanban
+msgid "trees"
+msgstr "pokok"
+
+#. module: athera_plantation
+#: model_terms:ir.ui.view,arch_db:athera_plantation.view_overview_kanban
+msgid "trips to the mill"
+msgstr "pengiriman ke PKS"
