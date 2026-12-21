@@ -60,7 +60,7 @@ R, P and C get their own audit + plan section (like H below) when they start.
 | H.2 ✅ 2026-12-20 | `athera_hotel` (own app **Hotel**) + glue `athera_hotel_pos` (build notes in SPEC) | `make test` 0 failed: no double booking of a room, availability per night incl. out-of-order, night audit posts each night once, no-show fee, check-out refused on an unpaid folio, POS charge to room lands on the folio, PBJT on room nights, occupancy/ADR/RevPAR from a fixed set, multi-company isolation; clean uninstall; `id_ID` |
 | H.3 ✅ 2026-12-21 | Demo script `scripts/demo/hotel.py`, company "Hotel Demo Athera" (fictitious, PKP? *(default: non-PKP UMKM, PPh Final 0.5 % + PBJT 10 %)*): 8 rooms in 2 types, walk-in + OTA + corporate reservations, check-in, restaurant charge to room, night audit 3 nights, one no-show, check-out paid (cash + QRIS statis) and one billed to a company, housekeeping, month-end PBJT recap, PPh Final, laba rugi + neraca | all `CHECK ok` locally, rerun ok |
 | H.4 ✅ 2026-12-21 | Release + install on `demo_prod` (owner OK) | `hotel.py` `CHECK ok` on `demo_prod`; earlier 14 demos still ok |
-| H.5 | Onboarding: question bank `hospitality` × 4 divisions + engine rules (→ `athera_hotel`, `pos_restaurant` + `athera_fnb` when there is a restaurant) + expected case | athera-onboarding `make test` 0 fail, `test-odoo` case ok |
+| H.5 ✅ 2026-12-21 | Onboarding: question bank `hospitality` × 4 divisions + engine rules (→ `athera_hotel`, `pos_restaurant` + `athera_fnb` when there is a restaurant) + expected case | athera-onboarding `make test` 0 fail, `test-odoo` case ok |
 
 ### Build defaults (owner "ok default" 2026-12-20)
 1. One property per company; chains = multi-company (existing).
