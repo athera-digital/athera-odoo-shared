@@ -467,9 +467,11 @@ def verify(env, company):
         env["athera.helpdesk.overview"].with_context(allowed_company_ids=[company.id]).action_open()
         overview = env["athera.helpdesk.overview"].search([("company_id", "=", company.id)])
         [figures] = overview.overview_figures()
+    # T6 stays open: once its deadline passes, the daily job marks its SLA failed (4 met of 6 instead of 4 of 5).
+    t6_failed = tickets[T6].sudo().sla_status_ids.filtered(lambda s: s.status == "failed")
     check(
         figures["closed_month"] == 5
-        and figures["sla_success_rate"] == 80.0
+        and round(figures["sla_success_rate"], 2) == (66.67 if t6_failed else 80.0)
         and figures["avg_first_response"] == 2.4375
         and figures["avg_close"] == 14.7,
         f"overview at the demo month: closed {figures['closed_month']}, SLA met {figures['sla_success_rate']:.0f} %, "
