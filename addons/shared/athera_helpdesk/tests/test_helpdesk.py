@@ -337,11 +337,15 @@ class TestHelpdesk(HelpdeskCase):
         self.assertEqual(ticket.partner_ticket_count, 1)
         self.assertEqual(self.customer_co.athera_ticket_count, 1)
         self.assertEqual(ticket.sla_count, 1)
-        ticket.with_user(self.agent).message_post(body="Hi", message_type="comment", subtype_xmlid="mail.mt_comment")
-        ticket.action_close()
-        self.env["athera.helpdesk.overview"].action_open()
-        overview = self.env["athera.helpdesk.overview"].search([("company_id", "=", self.company.id)])
-        [figures] = overview.overview_figures()
+        # Reply within the 4 h deadline (Monday 10:00 WIB): run at a fixed time, not the real clock.
+        with freeze_time(FRIDAY_3PM + timedelta(hours=1)):
+            ticket.with_user(self.agent).message_post(
+                body="Hi", message_type="comment", subtype_xmlid="mail.mt_comment"
+            )
+            ticket.action_close()
+            self.env["athera.helpdesk.overview"].action_open()
+            overview = self.env["athera.helpdesk.overview"].search([("company_id", "=", self.company.id)])
+            [figures] = overview.overview_figures()
         self.assertEqual(figures["open_count"], 0)
         self.assertEqual(figures["closed_month"], 1)
         self.assertEqual(figures["sla_success_rate"], 100.0)
