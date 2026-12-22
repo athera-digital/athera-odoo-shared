@@ -11,7 +11,7 @@ Loading the l10n_id chart for a new company gives its default PPN to every produ
 - Purchase taxes are not changed. Other companies keep their PPN. A branch follows its parent.
 
 ## Where
-Accounting → Configuration → Settings → Taxes → *Tidak Kena PPN*. Onboarding writes it from the company template's *PKP* column (*Tidak* → on).
+Accounting → Configuration → Settings → Taxes → *Tidak Kena PPN*. Onboarding rule `fin.non_pkp` installs the module and turns it on when the client answers *Belum PKP*.
 
 ## Checks (tests)
 Available for an Indonesian company; without the setting the second company gets PPN on a shared product (the gap); with it: no sales tax of that company, none on the shared product, the PKP company keeps its PPN, an invoice of the shared product has no tax (total = price), a new product created in that company has no tax; turning it off restores tax and default.
