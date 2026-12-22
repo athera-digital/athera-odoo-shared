@@ -101,3 +101,15 @@ balanced adjustments in the period count; consolidated P&L net profit = sum of m
 inter-company margin; balance sheet balances (assets = liabilities + equity) after elimination; access (user missing
 one member company sees neither the group nor its report, JSON-2 refused); XLSX / PDF render; overview figures; view
 helper (views and menus load as Pengguna / Manager); clean uninstall; `id_ID`.
+
+## Build notes (C.2, 2026-12-22)
+- Odoo 20 account codes are stored per **root company** (`code_store` company-dependent, read through
+  `company.root_id`): member balances are read with `with_company(member)`; reports never rely on `env.company`.
+  Members must be root companies (branches refused, included with their main company).
+- Investment elimination uses the parent's items on the investment account up to the report date; when several
+  subsidiaries share the account, only items with that subsidiary as partner (GUIDE step 2).
+- Unmatched inter-company amounts go to pseudo lines `IC-LABARUGI` (other expense) / `IC-NERACA` (current liability)
+  and `INV-SELISIH` (equity), so every worksheet column still balances.
+- Record rules are global rows in `ir.access.csv` (Odoo 20 has no `ir.rule` model).
+- Not built from §3e: drill-down from a report line to journal items (QWeb report, no client action) and a comparison
+  period; both can come later without a model change.

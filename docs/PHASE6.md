@@ -192,7 +192,7 @@ Rp5,000,000/month, the client pays its full server; F SLA: 24 h for critical, fi
 | Step | Work | Check |
 |---|---|---|
 | C.1 | This plan + SPEC/REFERENCES `docs/modules/athera_consolidation/` (PSAK 110 laporan keuangan konsolidasian, public docs only) | SPEC defaults owner "ok default" |
-| C.2 | `athera_consolidation` | `make test` 0 failed: sum of two companies per account, elimination of inter-company AR/AP and revenue/expense, mismatch listed, user sees only groups whose companies are all allowed to them, clean uninstall |
+| C.2 ✅ 2026-12-22 | `athera_consolidation` | `make test` 0 failed: sum of two companies per account, elimination of inter-company AR/AP and revenue/expense, mismatch listed, user sees only groups whose companies are all allowed to them, clean uninstall → `make test` DB `test` 0/22, `test_gl_tb` 0 failed / 0 errors of 367 (13 new); uninstall 0 xmlids / tables / models; `id_ID` labels ok |
 | C.3 | Demo `scripts/demo/corporate_group.py`: fictitious PKP group "Grup Demo Athera" (holding + trading + services subsidiary), inter-company sale + management fee, consolidated P&L + BS | all `CHECK ok` locally, rerun ok |
 | C.4 | Release + install on `demo_prod` (owner OK) | `corporate_group.py` `CHECK ok` on `demo_prod`; earlier 17 demos still ok |
 | C.5 | Athera ERP (athera-erp): segment field, pricelist *Korporat*, product *Server khusus*, SLA tags / calendars / policies | athera-erp `make test` 0 failed; on ERP a test ticket of a corporate client gets the 30-min target |

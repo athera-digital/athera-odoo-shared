@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="tag_intercompany" model="account.account.tag">
+        <field name="name">Inter-company</field>
+        <field name="applicability">accounts</field>
+    </record>
+</odoo>

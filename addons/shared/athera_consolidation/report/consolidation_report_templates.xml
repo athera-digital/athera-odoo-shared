@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_a4_landscape" model="report.paperformat">
+        <field name="name">A4 landscape (consolidation)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_consolidation" model="ir.actions.report">
+        <field name="name">Consolidation Report</field>
+        <field name="model">athera.consolidation.report.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">athera_consolidation.report_consolidation</field>
+    </record>
+
+    <record id="action_report_consolidation_pdf" model="ir.actions.report">
+        <field name="name">Consolidation Report (PDF)</field>
+        <field name="model">athera.consolidation.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">athera_consolidation.report_consolidation_pdf</field>
+        <field name="paperformat_id" ref="paperformat_a4_landscape"/>
+    </record>
+
+    <template id="report_consolidation_body">
+        <h3 t-out="statement['title']"/>
+        <p class="text-muted">
+            <t t-out="statement['group']"/> · <t t-out="statement['currency']"/> · <span>posted entries only, worksheet (nothing posted)</span>
+        </p>
+        <div t-foreach="statement['warnings']" t-as="warning" class="alert alert-warning py-1" t-out="warning"/>
+        <table t-if="kind == 'intercompany'" class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Company A</th>
+                    <th>Company B</th>
+                    <th>Side</th>
+                    <th class="text-end">A</th>
+                    <th class="text-end">B</th>
+                    <th class="text-end">Difference</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="statement['rows']" t-as="row"
+                    t-att-class="'table-warning' if row['difference'] else ''">
+                    <td t-out="row['company_a']"/>
+                    <td t-out="row['company_b']"/>
+                    <td t-out="row['side_label']"/>
+                    <td class="text-end"><span t-out="row['amount_a']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                    <td class="text-end"><span t-out="row['amount_b']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                    <td class="text-end fw-bold"><span t-out="row['difference']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                </tr>
+                <tr t-if="not statement['rows']"><td colspan="6" class="text-muted">No inter-company items.</td></tr>
+            </tbody>
+        </table>
+        <table t-else="" class="table table-sm small">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Description</th>
+                    <th t-foreach="statement['columns']" t-as="col" class="text-end" t-out="col['label']"/>
+                </tr>
+            </thead>
+            <tbody t-if="kind == 'trial_balance'">
+                <tr t-foreach="statement['rows']" t-as="row">
+                    <td t-out="row['code']"/>
+                    <td t-out="row['name']"/>
+                    <td t-foreach="row['amounts']" t-as="amount" class="text-end">
+                        <span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    </td>
+                </tr>
+                <tr class="fw-bold">
+                    <td colspan="2">Total</td>
+                    <td t-foreach="statement['totals']" t-as="amount" class="text-end" style="border-top: 2px solid">
+                        <span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody t-else="">
+                <tr t-foreach="statement['lines']" t-as="line"
+                    t-att-class="'fw-bold' if line['type'] != 'account' else ''">
+                    <t t-if="line['type'] == 'section'">
+                        <td colspan="2" class="pt-3" t-out="line['label']"/>
+                        <td t-foreach="statement['columns']" t-as="col"/>
+                    </t>
+                    <t t-else="">
+                        <td t-out="line['code']"/>
+                        <td t-out="line['label']" t-att-class="'ps-4' if line['type'] == 'account' else ''"/>
+                        <td t-foreach="line['amounts']" t-as="amount" class="text-end"
+                            t-att-style="'border-top: 2px solid' if line['type'] == 'total' else ''">
+                            <span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        </td>
+                    </t>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_consolidation">
+        <t t-call="web.html_container">
+            <div class="page container-fluid py-3">
+                <t t-call="athera_consolidation.report_consolidation_body"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_consolidation_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-call="athera_consolidation.report_consolidation_body"/>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
