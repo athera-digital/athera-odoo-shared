@@ -1,0 +1,14 @@
+// On XXL screens web lays the form out as a row (sheet | chatter) with its own scroll areas.
+// With the chatter below the sheet, stack them in one column, let the page scroll as on smaller
+// screens, and let the sheet use the full width instead of web's 1400px cap. The COMBO layout
+// (attachment preview on the side, chatter inside the sheet background) is not matched.
+.o_form_view.o_xxl_form_view .o_form_renderer:has(> .o-mail-Form-chatter:not(.o-aside)) {
+    flex-direction: column !important;
+    height: auto !important;
+
+    > .o_form_sheet_bg {
+        flex: 0 0 auto;
+        overflow: visible;
+        max-width: none;
+    }
+}
