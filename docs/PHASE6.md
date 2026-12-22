@@ -197,7 +197,7 @@ Rp5,000,000/month, the client pays its full server; F SLA: 24 h for critical, fi
 | C.4 ✅ 2026-12-22 | Release + install on `demo_prod` (owner OK) | `corporate_group.py` `CHECK ok` on `demo_prod`; earlier 17 demos still ok → `v0.21.0` deployed, `demo_prod` 27 `CHECK ok` (group id 1), rerun 27; 17 earlier demos all `CHECK ok` |
 | C.5 | Athera ERP (athera-erp): segment field, pricelist *Korporat*, product *Server khusus*, SLA tags / calendars / policies | athera-erp `make test` 0 failed; on ERP a test ticket of a corporate client gets the 30-min target |
 | C.6 ✅ 2026-12-22 | athera-infra: `PROFILE=corporate`, runbook *Corporate server*, inventory group; throwaway `corp1` created, promoted, checked, removed (owner OK, touches production VPS) | athera-infra #186 + client-template #3 (base pin 0.1.0 → 0.21.0, root had no GHCR login); `corp1` mem 4g, workers 4, cron 2, `db_maxconn` 24, 8 Odoo processes, healthy, `/web/login` 200; after `client-remove` no DB / role / router / container / image / allowlist / DNS, repo archived |
-| C.7 | athera-onboarding: corporate rules + expected case | `make test` pass, `test-odoo CASE=corporate` `CHECK ok` |
+| C.7 ✅ 2026-12-22 | athera-onboarding: corporate rules + expected case | onboarding #64: segment condition, `hosting` (corporate → dedicated, profile corporate, SLA Korporat), `fin.group_companies` + `fin.consolidation`; `make test` 86 pass 0 fail, `test-odoo CASE=corporate` 4 `CHECK ok`, kedai 7 ok; `v0.14.0` deployed (run 50976015103) |
 
 ### Build defaults (owner "ok default" 2026-12-22)
 1. Corporate test runs on the current VPS (throwaway `corp1`); no second server until a corporate client pays for it.
