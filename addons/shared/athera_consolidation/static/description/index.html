@@ -1,0 +1,29 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Athera Consolidation</h2>
+        <h3 class="oe_slogan">Consolidated statements for a group of companies on Odoo Community 20</h3>
+        <p>
+            For a parent company and its wholly owned subsidiaries kept in one database: a consolidated trial balance,
+            profit and loss and balance sheet built from posted journal items, following the PSAK 110 / SAK EP
+            procedure. The consolidation is a worksheet: nothing is posted to any company's ledger.
+        </p>
+        <ul>
+            <li><b>Consolidation groups</b>: parent + subsidiaries (same currency, same chart of accounts codes),
+                branches included with their main company.</li>
+            <li><b>Worksheet columns</b>: one per member, <i>Elimination</i>, <i>Adjustments</i>,
+                <i>Consolidated</i>; Indonesian statement layout (Laba Rugi, Neraca).</li>
+            <li><b>Investment elimination</b>: the parent's investment account against the subsidiary's paid-in
+                capital; any difference is shown and flagged.</li>
+            <li><b>Inter-company elimination</b>: items whose partner is another member company on receivable,
+                payable, income and expense accounts (and accounts tagged <i>Inter-company</i>); unmatched amounts stay
+                visible on their own line and in the <b>reconciliation report</b> per pair of companies.</li>
+            <li><b>Consolidation adjustments</b>: balanced, unposted worksheet entries for unrealised profit,
+                goodwill or dividends, with draft / confirmed states and copy to the next month.</li>
+            <li>Screen, <b>PDF</b> and <b>XLSX</b>; JSON-2 API (<code>athera.consolidation.report</code>) and an
+                overview per group (revenue, net profit, total assets, inter-company differences).</li>
+            <li>Access: <i>Consolidation / User</i> and <i>Manager</i>; a group is visible only to users allowed in
+                every member company.</li>
+        </ul>
+        <p>Depends on Athera Laporan Keuangan Indonesia (Athera trial balance). Indonesian translation included.</p>
+    </div>
+</section>

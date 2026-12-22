@@ -1,0 +1,1007 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* athera_consolidation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 23:56+0000\n"
+"PO-Revision-Date: 2026-12-21 23:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid ""
+"%(company)s: investment and paid-in capital differ by %(amount)s; book "
+"goodwill or other differences as a consolidation adjustment."
+msgstr "%(company)s: investasi dan modal disetor berbeda %(amount)s; catat goodwill atau selisih lain sebagai penyesuaian konsolidasi."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "%s does not balance: debit and credit must be equal."
+msgstr "%s tidak seimbang: debit dan kredit harus sama."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "%s is not a member of the group."
+msgstr "%s bukan anggota grup."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "%s: no investment account, capital not eliminated."
+msgstr "%s: akun investasi belum diisi, modal tidak dieliminasi."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "<span class=\"o_stat_text\">Reports</span>"
+msgstr "<span class=\"o_stat_text\">Laporan</span>"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "A"
+msgstr "A"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid "A company can be a member of %s only once."
+msgstr "Satu perusahaan hanya boleh sekali menjadi anggota %s."
+
+#. module: athera_consolidation
+#: model:ir.model.constraint,message:athera_consolidation.constraint_athera_consolidation_group_name_unique
+msgid "A group name is used once per parent company."
+msgstr "Nama grup hanya boleh dipakai sekali per perusahaan induk."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "A line has either a positive debit or a positive credit."
+msgstr "Satu baris berisi debit positif atau kredit positif."
+
+#. module: athera_consolidation
+#: model_terms:ir.actions.act_window,help:athera_consolidation.action_athera_consolidation_overview
+msgid ""
+"A manager creates a group of a parent company and its subsidiaries in "
+"Configuration."
+msgstr "Manajer membuat grup berisi perusahaan induk dan entitas anaknya di menu Grup."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__account_id
+msgid "Account"
+msgstr "Akun"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_member__investment_account_id
+msgid ""
+"Account in the parent's books holding the investment in this subsidiary. Its"
+" balance is eliminated against the subsidiary's paid-in capital (accounts of"
+" type Equity). When several subsidiaries share the account, only its items "
+"with the subsidiary as partner count."
+msgstr "Akun di pembukuan induk yang mencatat investasi pada entitas anak ini. Saldonya dieliminasi terhadap modal disetor entitas anak (akun bertipe Ekuitas). Bila beberapa entitas anak memakai akun yang sama, hanya item dengan entitas anak tersebut sebagai partner yang dihitung."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment_line__account_id
+msgid ""
+"Account of the parent's chart; the line goes to the consolidated line with "
+"the same code."
+msgstr "Akun dari bagan akun induk; baris masuk ke baris konsolidasi dengan kode yang sama."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_needaction
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Add at least one subsidiary to %s."
+msgstr "Tambahkan minimal satu entitas anak ke %s."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "Add lines to %s first."
+msgstr "Tambahkan baris ke %s terlebih dahulu."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid ""
+"Add the main company, not its branch: %s. Branches are included with their "
+"main company."
+msgstr "Tambahkan perusahaan utama, bukan cabangnya: %s. Cabang sudah ikut bersama perusahaan utamanya."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__adjustment_id
+msgid "Adjustment"
+msgstr "Penyesuaian"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__adjustment_ids
+#: model:ir.ui.menu,name:athera_consolidation.menu_adjustments
+msgid "Adjustments"
+msgstr "Penyesuaian"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid "All members must use %(currency)s, like the parent: %(companies)s."
+msgstr "Semua anggota harus memakai %(currency)s seperti induk: %(companies)s."
+
+#. module: athera_consolidation
+#: model:res.groups,comment:athera_consolidation.group_manager
+msgid "Also configure groups and members and make consolidation adjustments."
+msgstr "Juga mengatur grup dan anggota serta membuat penyesuaian konsolidasi."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_search
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#. module: athera_consolidation
+#: model:ir.module.module,shortdesc:base.module_athera_consolidation
+msgid "Athera Consolidation"
+msgstr "Athera Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_report_athera_consolidation_report_consolidation_pdf
+msgid "Athera consolidation PDF report"
+msgstr "Laporan konsolidasi Athera (PDF)"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_report
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_report_wizard
+msgid "Athera consolidation report"
+msgstr "Laporan konsolidasi Athera"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_report_athera_consolidation_report_consolidation
+msgid "Athera consolidation screen report"
+msgstr "Laporan konsolidasi Athera (layar)"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_attachment_count
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "B"
+msgstr "B"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Code"
+msgstr "Kode"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__company_id
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Company A"
+msgstr "Perusahaan A"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Company B"
+msgstr "Perusahaan B"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_adjustment__state__confirmed
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_report_wizard__report__balance_sheet
+msgid "Consolidated Balance Sheet"
+msgstr "Neraca Konsolidasian"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_report_wizard__report__profit_loss
+msgid "Consolidated Profit and Loss"
+msgstr "Laba Rugi Konsolidasian"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_report_wizard__report__trial_balance
+msgid "Consolidated Trial Balance"
+msgstr "Neraca Saldo Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.module.module,summary:base.module_athera_consolidation
+msgid ""
+"Consolidated trial balance, profit and loss and balance sheet for a group of"
+" companies"
+msgstr "Neraca saldo, laba rugi dan neraca konsolidasian untuk grup perusahaan"
+
+#. module: athera_consolidation
+#: model:ir.ui.menu,name:athera_consolidation.menu_root
+#: model:res.groups.privilege,name:athera_consolidation.res_groups_privilege_athera_consolidation
+msgid "Consolidation"
+msgstr "Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_adjustment
+msgid "Consolidation Adjustment"
+msgstr "Penyesuaian Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_adjustment_line
+msgid "Consolidation Adjustment Line"
+msgstr "Baris Penyesuaian Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.actions.act_window,name:athera_consolidation.action_athera_consolidation_adjustment
+msgid "Consolidation Adjustments"
+msgstr "Penyesuaian Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_group
+msgid "Consolidation Group"
+msgstr "Grup Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model,name:athera_consolidation.model_athera_consolidation_member
+msgid "Consolidation Group Member"
+msgstr "Anggota Grup Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.actions.act_window,name:athera_consolidation.action_athera_consolidation_group
+msgid "Consolidation Groups"
+msgstr "Grup Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.actions.act_window,name:athera_consolidation.action_athera_consolidation_overview
+msgid "Consolidation Overview"
+msgstr "Ikhtisar Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.actions.report,name:athera_consolidation.action_report_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid "Consolidation Report"
+msgstr "Laporan Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.actions.report,name:athera_consolidation.action_report_consolidation_pdf
+msgid "Consolidation Report (PDF)"
+msgstr "Laporan Konsolidasi (PDF)"
+
+#. module: athera_consolidation
+#: model:ir.actions.act_window,name:athera_consolidation.action_athera_consolidation_report_wizard
+msgid "Consolidation Reports"
+msgstr "Laporan Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.module.module,description:base.module_athera_consolidation
+msgid ""
+"Consolidation groups of a parent and its wholly owned subsidiaries in one "
+"database: consolidated trial balance, profit and loss and balance sheet from"
+" posted journal items (worksheet only, nothing posted), investment against "
+"subsidiary capital elimination, inter-company elimination by company partner"
+" with a reconciliation report, manual consolidation adjustments, screen, "
+"PDF, XLSX and JSON-2 API."
+msgstr "Grup konsolidasi berisi induk dan entitas anak yang dimiliki penuh dalam satu database: neraca saldo, laba rugi dan neraca konsolidasian dari item jurnal berstatus Posted (kertas kerja, tidak ada yang diposting), eliminasi investasi terhadap modal entitas anak, eliminasi antar perusahaan berdasarkan partner perusahaan dengan laporan rekonsiliasi, penyesuaian konsolidasi manual, layar, PDF, XLSX dan API JSON-2."
+
+#. module: athera_consolidation
+#: model:res.groups,comment:athera_consolidation.group_user
+msgid ""
+"Consolidation: open the reports of groups whose companies are all allowed to"
+" the user."
+msgstr "Konsolidasi: membuka laporan grup yang semua perusahaannya diizinkan untuk pengguna."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Copy to Next Month"
+msgstr "Salin ke Bulan Berikut"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__create_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__create_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__create_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__create_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__create_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__create_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__create_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__create_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__credit
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Credit"
+msgstr "Kredit"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__currency_id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__currency_id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__debit
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Debit"
+msgstr "Debit"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__name
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Description"
+msgstr "Keterangan"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Difference"
+msgstr "Selisih"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_report_athera_consolidation_report_consolidation__display_name
+#: model:ir.model.fields,field_description:athera_consolidation.field_report_athera_consolidation_report_consolidation_pdf__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_adjustment__state__draft
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+msgid "Draft"
+msgstr "Draft"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__adjustment_draft_count
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "Draft Adjustments"
+msgstr "Penyesuaian Draft"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Eliminasi"
+msgstr "Eliminasi"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_follower_ids
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_partner_ids
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__date_from
+msgid "From"
+msgstr "Dari"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__group_id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__group_id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__group_id
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+msgid "Group"
+msgstr "Grup"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__parent_company_id
+msgid "Group Parent"
+msgstr "Induk Grup"
+
+#. module: athera_consolidation
+#: model:ir.ui.menu,name:athera_consolidation.menu_groups
+msgid "Groups"
+msgstr "Grup"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__has_message
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__has_message
+msgid "Has Message"
+msgstr "Ada Pesan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_report_athera_consolidation_report_consolidation__id
+#: model:ir.model.fields,field_description:athera_consolidation.field_report_athera_consolidation_report_consolidation_pdf__id
+msgid "ID"
+msgstr "ID"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__message_needaction
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__message_has_error
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__message_has_sms_error
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__message_has_error
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan gagal terkirim."
+
+#. module: athera_consolidation
+#: model:account.account.tag,name:athera_consolidation.tag_intercompany
+msgid "Inter-company"
+msgstr "Antar perusahaan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__mismatch_total
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "Inter-company Differences"
+msgstr "Selisih Antar Perusahaan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields.selection,name:athera_consolidation.selection__athera_consolidation_report_wizard__report__intercompany
+msgid "Inter-company Reconciliation"
+msgstr "Rekonsiliasi Antar Perusahaan"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_kanban
+msgid "Inter-company differences<br/>"
+msgstr "Selisih antar perusahaan<br/>"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid ""
+"Inter-company receivables and payables do not match: see the reconciliation "
+"report."
+msgstr "Piutang dan utang antar perusahaan tidak cocok: lihat laporan rekonsiliasi."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid ""
+"Inter-company revenue and expenses do not match: see the reconciliation "
+"report."
+msgstr "Pendapatan dan beban antar perusahaan tidak cocok: lihat laporan rekonsiliasi."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__investment_account_id
+msgid "Investment Account (Parent)"
+msgstr "Akun Investasi (Induk)"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_is_follower
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_is_follower
+msgid "Is Follower"
+msgstr "Pengikut"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Isi tanggal neraca."
+msgstr "Isi tanggal neraca."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Konsolidasi"
+msgstr "Konsolidasi"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Laba (Rugi) Tahun Berjalan"
+msgstr "Laba (Rugi) Tahun Berjalan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__name
+msgid "Label"
+msgstr "Keterangan"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Laporan Laba Rugi Konsolidasian"
+msgstr "Laporan Laba Rugi Konsolidasian"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Laporan Posisi Keuangan Konsolidasian"
+msgstr "Laporan Posisi Keuangan Konsolidasian"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__write_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__write_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__write_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__write_uid
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__write_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__write_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__write_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__write_date
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__line_ids
+msgid "Lines"
+msgstr "Baris"
+
+#. module: athera_consolidation
+#: model:res.groups,name:athera_consolidation.group_manager
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment_line__company_id
+msgid "Member"
+msgstr "Anggota"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__member_company_ids
+msgid "Member Companies"
+msgstr "Perusahaan Anggota"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__member_ids
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "Members"
+msgstr "Anggota"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid ""
+"Members share the parent's chart of accounts codes (l10n_id). Wholly owned subsidiaries\n"
+"                                only, same currency. Branches are included with their main company. The investment\n"
+"                                account is eliminated against the subsidiary's paid-in capital (accounts of type Equity).\n"
+"                                Items whose partner is another member's company are eliminated on receivable, payable,\n"
+"                                income and expense accounts and on accounts tagged Inter-company."
+msgstr "Anggota memakai kode bagan akun yang sama dengan induk (l10n_id). Hanya entitas anak yang dimiliki penuh, mata uang sama. Cabang ikut bersama perusahaan utamanya. Akun investasi dieliminasi terhadap modal disetor entitas anak (akun bertipe Ekuitas). Item yang partnernya perusahaan anggota lain dieliminasi pada akun piutang, utang, pendapatan dan beban serta akun bertag Antar perusahaan."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_has_error
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_ids
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+msgid "Month"
+msgstr "Bulan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Neraca Saldo Konsolidasi"
+msgstr "Neraca Saldo Konsolidasi"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__net_profit_year
+msgid "Net Profit This Year"
+msgstr "Laba Bersih Tahun Ini"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_kanban
+msgid "Net profit this year<br/>"
+msgstr "Laba bersih tahun ini<br/>"
+
+#. module: athera_consolidation
+#: model:res.groups.privilege,placeholder:athera_consolidation.res_groups_privilege_athera_consolidation
+msgid "No"
+msgstr "Tidak"
+
+#. module: athera_consolidation
+#: model_terms:ir.actions.act_window,help:athera_consolidation.action_athera_consolidation_adjustment
+msgid "No consolidation adjustment yet"
+msgstr "Belum ada penyesuaian konsolidasi"
+
+#. module: athera_consolidation
+#: model_terms:ir.actions.act_window,help:athera_consolidation.action_athera_consolidation_overview
+msgid "No consolidation group yet"
+msgstr "Belum ada grup konsolidasi"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "No inter-company items."
+msgstr "Tidak ada item antar perusahaan."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_needaction_counter
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_has_error_counter
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__message_needaction_counter
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__message_has_error_counter
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan yang gagal terkirim"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__ownership
+msgid "Only wholly owned subsidiaries are consolidated."
+msgstr "Hanya entitas anak yang dimiliki penuh yang dikonsolidasi."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment_line__company_id
+msgid "Optional: the member the line is about."
+msgstr "Opsional: anggota yang terkait baris ini."
+
+#. module: athera_consolidation
+#: model:ir.ui.menu,name:athera_consolidation.menu_overview
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__ownership
+msgid "Ownership"
+msgstr "Kepemilikan"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid "PDF"
+msgstr "PDF"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_member__is_parent
+msgid "Parent"
+msgstr "Induk"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__parent_company_id
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__company_id
+msgid "Parent Company"
+msgstr "Perusahaan Induk"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Pendapatan / beban"
+msgstr "Pendapatan / beban"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Penyesuaian"
+msgstr "Penyesuaian"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Piutang / utang"
+msgstr "Piutang / utang"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid ""
+"Posted entries only. Worksheet: nothing is posted to any company. Columns: each\n"
+"                    member, Elimination, Adjustments (confirmed), Consolidated."
+msgstr "Hanya entri berstatus Posted. Kertas kerja: tidak ada yang diposting ke perusahaan mana pun. Kolom: tiap anggota, Eliminasi, Penyesuaian (dikonfirmasi), Konsolidasi."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Rekonsiliasi Antar Perusahaan"
+msgstr "Rekonsiliasi Antar Perusahaan"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__report
+msgid "Report"
+msgstr "Laporan"
+
+#. module: athera_consolidation
+#: model:ir.ui.menu,name:athera_consolidation.menu_reports
+msgid "Reports"
+msgstr "Laporan"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Reset to Draft"
+msgstr "Kembalikan ke Draft"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__revenue_year
+msgid "Revenue This Year"
+msgstr "Pendapatan Tahun Ini"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_kanban
+msgid "Revenue this year<br/>"
+msgstr "Pendapatan tahun ini<br/>"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__message_has_sms_error
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Selisih antar perusahaan (laba rugi)"
+msgstr "Selisih antar perusahaan (laba rugi)"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Selisih antar perusahaan (neraca)"
+msgstr "Selisih antar perusahaan (neraca)"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "Selisih eliminasi investasi"
+msgstr "Selisih eliminasi investasi"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "Set the adjustment back to draft before changing it."
+msgstr "Kembalikan penyesuaian ke draft sebelum mengubahnya."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid "Show"
+msgstr "Tampilkan"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "Side"
+msgstr "Sisi"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__state
+msgid "State"
+msgstr "Status"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_adjustment__parent_company_id
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_group__company_id
+#: model:ir.model.fields,help:athera_consolidation.field_athera_consolidation_member__parent_company_id
+msgid ""
+"The group's parent. Always a member; its chart of accounts gives the account"
+" codes of the reports."
+msgstr "Induk grup. Selalu menjadi anggota; bagan akunnya menentukan kode akun laporan."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid "The investment account must belong to the parent company."
+msgstr "Akun investasi harus milik perusahaan induk."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid "The parent company must be a member of %s."
+msgstr "Perusahaan induk harus menjadi anggota %s."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_group.py:0
+msgid "The parent has no investment account to eliminate."
+msgstr "Induk tidak memiliki akun investasi untuk dieliminasi."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+msgid "This Month"
+msgstr "Bulan Ini"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_search
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "This Year"
+msgstr "Tahun Ini"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "This consolidation group does not exist."
+msgstr "Grup konsolidasi ini tidak ada."
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__date_to
+msgid "To"
+msgstr "Sampai"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_list
+msgid "Total"
+msgstr "Total"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_group__total_assets
+msgid "Total Assets"
+msgstr "Total Aset"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__total_credit
+msgid "Total Credit"
+msgstr "Total Kredit"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_adjustment__total_debit
+msgid "Total Debit"
+msgstr "Total Debit"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_kanban
+msgid "Total assets<br/>"
+msgstr "Total aset<br/>"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_adjustment.py:0
+msgid "Use an account of the parent company %s."
+msgstr "Gunakan akun perusahaan induk %s."
+
+#. module: athera_consolidation
+#: model:res.groups,name:athera_consolidation.group_user
+msgid "User"
+msgstr "Pengguna"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "Why this adjustment (worksheet only, never posted)"
+msgstr "Alasan penyesuaian ini (hanya kertas kerja, tidak pernah diposting)"
+
+#. module: athera_consolidation
+#: model_terms:ir.actions.act_window,help:athera_consolidation.action_athera_consolidation_adjustment
+msgid ""
+"Worksheet entries for what elimination does not cover: unrealised profit, "
+"goodwill, dividends."
+msgstr "Entri kertas kerja untuk hal yang tidak dicakup eliminasi: laba belum terealisasi, goodwill, dividen."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_report_wizard_form
+msgid "XLSX"
+msgstr "XLSX"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__xlsx_file
+msgid "Xlsx File"
+msgstr "File XLSX"
+
+#. module: athera_consolidation
+#: model:ir.model.fields,field_description:athera_consolidation.field_athera_consolidation_report_wizard__xlsx_name
+msgid "Xlsx Name"
+msgstr "Nama XLSX"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "You have no access to every company of %s."
+msgstr "Anda tidak memiliki akses ke semua perusahaan %s."
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/models/consolidation_report.py:0
+msgid "You need the Consolidation / User right to read consolidated reports."
+msgstr "Anda memerlukan hak Konsolidasi / Pengguna untuk membaca laporan konsolidasian."
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_kanban
+msgid "draft adjustments"
+msgstr "penyesuaian draft"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_group_form
+msgid "e.g. Grup Demo Athera"
+msgstr "mis. Grup Demo Athera"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.view_consolidation_adjustment_form
+msgid "e.g. Unrealised profit in inventory"
+msgstr "mis. Laba belum terealisasi di persediaan"
+
+#. module: athera_consolidation
+#. odoo-python
+#: code:addons/athera_consolidation/wizard/consolidation_report_wizard.py:0
+msgid "posted entries only"
+msgstr "hanya entri berstatus Posted"
+
+#. module: athera_consolidation
+#: model_terms:ir.ui.view,arch_db:athera_consolidation.report_consolidation_body
+msgid "· <span>posted entries only, worksheet (nothing posted)</span>"
+msgstr "· <span>hanya entri berstatus Posted, kertas kerja (tidak ada yang diposting)</span>"

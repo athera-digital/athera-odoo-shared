@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_consolidation_adjustment_list" model="ir.ui.view">
+        <field name="name">athera.consolidation.adjustment.list</field>
+        <field name="model">athera.consolidation.adjustment</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total_debit" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_consolidation_adjustment_form" model="ir.ui.view">
+        <field name="name">athera.consolidation.adjustment.form</field>
+        <field name="model">athera.consolidation.adjustment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'confirmed'"/>
+                    <button name="action_copy_next_period" type="object" string="Copy to Next Month"
+                            invisible="not id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Unrealised profit in inventory" readonly="state == 'confirmed'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="group_id" readonly="state == 'confirmed'"/>
+                            <field name="parent_company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state == 'confirmed'"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state == 'confirmed'">
+                        <list editable="bottom">
+                            <field name="account_id" domain="[('company_ids', 'parent_of', parent.parent_company_id)]"
+                                   options="{'no_create': True}"/>
+                            <field name="name"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="debit" sum="Debit"/>
+                            <field name="credit" sum="Credit"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Why this adjustment (worksheet only, never posted)"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_consolidation_adjustment_search" model="ir.ui.view">
+        <field name="name">athera.consolidation.adjustment.search</field>
+        <field name="model">athera.consolidation.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="group_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="this_month" string="This Month" date="date" default_period="month"/>
+                <filter name="this_year" string="This Year" date="date" default_period="year"/>
+                <group>
+                    <filter name="by_group" string="Group" context="{'group_by': 'group_id'}"/>
+                    <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_athera_consolidation_adjustment" model="ir.actions.act_window">
+        <field name="name">Consolidation Adjustments</field>
+        <field name="res_model">athera.consolidation.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No consolidation adjustment yet</p>
+            <p>Worksheet entries for what elimination does not cover: unrealised profit, goodwill, dividends.</p>
+        </field>
+    </record>
+</odoo>

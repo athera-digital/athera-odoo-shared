@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_consolidation_group_list" model="ir.ui.view">
+        <field name="name">athera.consolidation.group.list</field>
+        <field name="model">athera.consolidation.group</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="member_company_ids" widget="many2many_tags"/>
+                <field name="adjustment_draft_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_consolidation_group_form" model="ir.ui.view">
+        <field name="name">athera.consolidation.group.form</field>
+        <field name="model">athera.consolidation.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_report" type="object" class="oe_stat_button" icon="fa-bar-chart"
+                                invisible="not id">
+                            <span class="o_stat_text">Reports</span>
+                        </button>
+                        <button name="action_open_adjustments" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="not id">
+                            <field name="adjustment_draft_count" widget="statinfo" string="Draft Adjustments"/>
+                        </button>
+                        <button name="action_open_intercompany" type="object" class="oe_stat_button" icon="fa-exchange"
+                                invisible="not id">
+                            <field name="mismatch_total" widget="statinfo" string="Inter-company Differences"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Grup Demo Athera"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="ownership"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Members" name="members">
+                            <field name="member_ids">
+                                <list editable="bottom">
+                                    <field name="company_id"/>
+                                    <field name="is_parent"/>
+                                    <field name="parent_company_id" column_invisible="1"/>
+                                    <field name="investment_account_id" readonly="is_parent"
+                                           domain="[('company_ids', 'parent_of', parent_company_id)]"
+                                           options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">
+                                Members share the parent's chart of accounts codes (l10n_id). Wholly owned subsidiaries
+                                only, same currency. Branches are included with their main company. The investment
+                                account is eliminated against the subsidiary's paid-in capital (accounts of type Equity).
+                                Items whose partner is another member's company are eliminated on receivable, payable,
+                                income and expense accounts and on accounts tagged Inter-company.
+                            </p>
+                        </page>
+                        <page string="This Year" name="figures" invisible="not id">
+                            <group>
+                                <field name="revenue_year"/>
+                                <field name="net_profit_year"/>
+                                <field name="total_assets"/>
+                                <field name="mismatch_total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_consolidation_group_kanban" model="ir.ui.view">
+        <field name="name">athera.consolidation.group.kanban</field>
+        <field name="model">athera.consolidation.group</field>
+        <field name="arch" type="xml">
+            <kanban create="false" action="action_open_report" type="object">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="member_company_ids" widget="many2many_tags"/>
+                        <div class="row mt-2">
+                            <div class="col-6">Revenue this year<br/><field name="revenue_year" widget="monetary"/></div>
+                            <div class="col-6">Net profit this year<br/><field name="net_profit_year" widget="monetary"/></div>
+                            <div class="col-6">Total assets<br/><field name="total_assets" widget="monetary"/></div>
+                            <div class="col-6">Inter-company differences<br/><field name="mismatch_total" widget="monetary"/></div>
+                        </div>
+                        <div class="mt-2">
+                            <a name="action_open_adjustments" type="object">
+                                <field name="adjustment_draft_count"/> draft adjustments
+                            </a>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_consolidation_group_search" model="ir.ui.view">
+        <field name="name">athera.consolidation.group.search</field>
+        <field name="model">athera.consolidation.group</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_athera_consolidation_overview" model="ir.actions.act_window">
+        <field name="name">Consolidation Overview</field>
+        <field name="res_model">athera.consolidation.group</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_consolidation_group_kanban"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No consolidation group yet</p>
+            <p>A manager creates a group of a parent company and its subsidiaries in Configuration.</p>
+        </field>
+    </record>
+
+    <record id="action_athera_consolidation_group" model="ir.actions.act_window">
+        <field name="name">Consolidation Groups</field>
+        <field name="res_model">athera.consolidation.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

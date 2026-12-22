@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_consolidation_report_wizard_form" model="ir.ui.view">
+        <field name="name">athera.consolidation.report.wizard.form</field>
+        <field name="model">athera.consolidation.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consolidation Report">
+                <group>
+                    <field name="group_id" options="{'no_create': True}"/>
+                    <field name="report" widget="radio"/>
+                    <field name="date_from" invisible="report == 'balance_sheet'" required="report != 'balance_sheet'"/>
+                    <field name="date_to"/>
+                </group>
+                <p class="text-muted">Posted entries only. Worksheet: nothing is posted to any company. Columns: each
+                    member, Elimination, Adjustments (confirmed), Consolidated.</p>
+                <footer>
+                    <button name="action_show" type="object" string="Show" class="btn-primary"/>
+                    <button name="action_pdf" type="object" string="PDF" class="btn-secondary"/>
+                    <button name="action_xlsx" type="object" string="XLSX" class="btn-secondary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_athera_consolidation_report_wizard" model="ir.actions.act_window">
+        <field name="name">Consolidation Reports</field>
+        <field name="res_model">athera.consolidation.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

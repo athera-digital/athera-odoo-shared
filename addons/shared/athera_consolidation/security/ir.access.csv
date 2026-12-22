@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_group_user,athera.consolidation.group user,athera.consolidation.group,group_user,r,
+access_group_manager,athera.consolidation.group manager,athera.consolidation.group,group_manager,crud,
+access_member_user,athera.consolidation.member user,athera.consolidation.member,group_user,r,
+access_member_manager,athera.consolidation.member manager,athera.consolidation.member,group_manager,crud,
+access_adjustment_user,athera.consolidation.adjustment user,athera.consolidation.adjustment,group_user,r,
+access_adjustment_manager,athera.consolidation.adjustment manager,athera.consolidation.adjustment,group_manager,crud,
+access_adjustment_line_user,athera.consolidation.adjustment.line user,athera.consolidation.adjustment.line,group_user,r,
+access_adjustment_line_manager,athera.consolidation.adjustment.line manager,athera.consolidation.adjustment.line,group_manager,crud,
+access_report_wizard_user,athera.consolidation.report.wizard user,athera.consolidation.report.wizard,group_user,crud,
+rule_group_members_allowed,athera.consolidation.group all member companies allowed,athera.consolidation.group,,crud,"[('member_ids', 'not any', [('company_id', 'not in', user.company_ids.ids)])]"
+rule_member_members_allowed,athera.consolidation.member all member companies allowed,athera.consolidation.member,,crud,"[('group_id.member_ids', 'not any', [('company_id', 'not in', user.company_ids.ids)])]"
+rule_adjustment_members_allowed,athera.consolidation.adjustment all member companies allowed,athera.consolidation.adjustment,,crud,"[('group_id.member_ids', 'not any', [('company_id', 'not in', user.company_ids.ids)])]"
+rule_adjustment_line_members_allowed,athera.consolidation.adjustment.line all member companies allowed,athera.consolidation.adjustment.line,,crud,"[('adjustment_id.group_id.member_ids', 'not any', [('company_id', 'not in', user.company_ids.ids)])]"
