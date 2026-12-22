@@ -47,6 +47,17 @@ class TestNonPkp(AccountTestInvoicingCommon):
         self.assertEqual(self._taxes_of(self.pkp), self.pkp_ppn)
         self.assertTrue(self.pkp_ppn.active)
 
+    def test_other_sales_taxes_stay_active(self):
+        # PBJT (regional tax) is a sales tax too: a non-PKP restaurant or hotel still collects it.
+        pbjt = self.env["account.tax"].create(
+            {"name": "PBJT 10% Uji", "amount": 10, "type_tax_use": "sale", "company_id": self.non_pkp.id}
+        )
+        self._set_non_pkp()
+        self.assertTrue(pbjt.active)
+        self.assertFalse(self.non_pkp_ppn.active)
+        self.non_pkp.vat_disabled = False
+        self.assertTrue(pbjt.active)
+
     def test_non_pkp_invoice_has_no_tax(self):
         self._set_non_pkp()
         invoice = self.env["account.move"].create(

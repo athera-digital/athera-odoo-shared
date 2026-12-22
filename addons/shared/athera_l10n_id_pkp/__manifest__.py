@@ -5,7 +5,7 @@
     "Indonesian companies, which Odoo offers only in the EU and Switzerland. For a company that is not a PKP "
     "(Pengusaha Kena Pajak): its PPN sales taxes are deactivated, so products shared between companies carry no "
     "PPN for it, and its invoices take no sales tax. Per company in a multi-company database.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Localizations",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
