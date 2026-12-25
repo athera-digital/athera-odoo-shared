@@ -226,6 +226,9 @@ class TestPayroll(PayrollCase):
     def test_access(self):
         run = self._run()
         run.action_compute()
+        for rec in (run, run.slip_ids[:1]):  # security audit 2026-12-26: confirming is the manager's action
+            with self.assertRaises(AccessError):
+                rec.with_user(self.officer).write({"stage": "confirmed"})
         Slip = self.env["athera.payslip"].with_user(self.staff_user)
         self.assertFalse(Slip.search([]))  # computed, not confirmed yet
         run.action_confirm()

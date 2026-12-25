@@ -10,7 +10,7 @@
     " advances deducted from their bills, optional PPh 22 for collectors, immature plantation (TBM) cost "
     "capitalised and turned into a bearer-plant asset when the block matures, and production, "
     "productivity and cost reports.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Inventory/Plantation",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",

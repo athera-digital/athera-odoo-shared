@@ -105,6 +105,21 @@ class AtheraPayrollRun(models.Model):
         return counterparts.move_id.origin_payment_id
 
     # ----------------------------------------------------------------- workflow
+    # Security audit 2026-12-26: `stage` moves only through the actions, which write it with sudo.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("stage", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_stage", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "stage" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
+
     def _athera_check_manager(self):
         if not self.env.su and not self.env.user.has_group("athera_payroll.group_manager"):
             raise AccessError(self.env._("Only payroll managers can do this."))
@@ -137,15 +152,15 @@ class AtheraPayrollRun(models.Model):
             if not rec.slip_ids:
                 rec.action_generate()
             rec.slip_ids.filtered(lambda s: s.stage != "cancel").action_compute()
-            rec.stage = "computed"
+            rec.sudo().stage = "computed"
         return True
 
     def action_draft(self):
         for rec in self:
             if rec.stage != "computed":
                 raise UserError(self.env._("Only a computed run goes back to draft."))
-            rec.slip_ids.filtered(lambda s: s.stage == "computed").write({"stage": "draft"})
-            rec.stage = "draft"
+            rec.slip_ids.filtered(lambda s: s.stage == "computed").sudo().write({"stage": "draft"})
+            rec.sudo().stage = "draft"
         return True
 
     def action_confirm(self):
@@ -160,8 +175,8 @@ class AtheraPayrollRun(models.Model):
             move = rec._athera_create_move(slips)
             for slip in slips:
                 slip.number = self.env["ir.sequence"].with_company(rec.company_id).next_by_code("athera.payslip")
-            slips.write({"stage": "confirmed"})
-            rec.write({"stage": "confirmed", "move_id": move.id})
+            slips.sudo().write({"stage": "confirmed"})
+            rec.sudo().write({"stage": "confirmed", "move_id": move.id})
         return True
 
     def action_cancel(self):
@@ -174,8 +189,8 @@ class AtheraPayrollRun(models.Model):
                     [{"date": fields.Date.context_today(self), "ref": self.env._("Reversal of %s", rec.name)}],
                     cancel=True,
                 )
-            rec.slip_ids.write({"stage": "cancel"})
-            rec.stage = "cancel"
+            rec.slip_ids.sudo().write({"stage": "cancel"})
+            rec.sudo().stage = "cancel"
         return True
 
     # ------------------------------------------------------------- accounting

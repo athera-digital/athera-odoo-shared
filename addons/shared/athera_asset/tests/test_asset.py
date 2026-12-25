@@ -2,7 +2,7 @@ from datetime import date
 from unittest.mock import patch
 
 from odoo import fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -298,6 +298,8 @@ class TestAtheraAsset(AccountTestInvoicingCommon):
         asset = self._asset("2026-12-01")
         with self.assertRaises(UserError):
             asset.with_user(self.user).action_set_draft()
+        with self.assertRaises(AccessError):  # security audit 2026-12-26: not by RPC write either
+            asset.with_user(self.user).write({"state": "draft"})
         asset.with_user(self.manager).action_set_draft()
         self.assertEqual(asset.state, "draft")
         self.assertFalse(asset.line_ids)

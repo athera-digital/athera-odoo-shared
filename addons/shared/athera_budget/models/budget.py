@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 STATES = [
     ("draft", "Draft"),
@@ -63,6 +63,21 @@ class AtheraBudget(models.Model):
         if self.filtered(lambda r: r.state not in ("draft", "cancelled")):
             raise UserError(self.env._("Only draft or cancelled budgets can be deleted."))
 
+    # Security audit 2026-12-26: `state` moves only through the actions, which write it with sudo.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
+
     def _check_group(self, group="athera_budget.group_manager"):
         if not self.env.su and not self.env.user.has_group(group):
             raise UserError(self.env._("Only a budget manager can do this."))
@@ -77,24 +92,24 @@ class AtheraBudget(models.Model):
         self._check_state("draft")
         if self.filtered(lambda r: not r.line_ids):
             raise UserError(self.env._("Add at least one budget line before approving."))
-        self.state = "open"
+        self.sudo().state = "open"
         self._refresh_actual()
 
     def action_done(self):
         self._check_group()
         self._check_state("open")
         self._refresh_actual()
-        self.state = "done"
+        self.sudo().state = "done"
 
     def action_cancel(self):
         self._check_group()
         self._check_state("draft", "open")
-        self.state = "cancelled"
+        self.sudo().state = "cancelled"
 
     def action_draft(self):
         self._check_group()
         self._check_state("open", "cancelled")
-        self.state = "draft"
+        self.sudo().state = "draft"
 
     def action_revise(self):
         self._check_group()
@@ -106,7 +121,7 @@ class AtheraBudget(models.Model):
         revision = self.copy(
             {"name": self.env._("%(name)s Rev %(number)s", name=root.name, number=depth + 1), "origin_id": self.id}
         )
-        self.state = "revised"
+        self.sudo().state = "revised"
         return {
             "type": "ir.actions.act_window",
             "res_model": self._name,

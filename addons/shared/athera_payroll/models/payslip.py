@@ -3,7 +3,7 @@ from datetime import datetime, time
 import pytz
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_round
 
 from .component import KINDS
@@ -203,6 +203,21 @@ class AtheraPayslip(models.Model):
                 result.append(vals)
         return result
 
+    # Security audit 2026-12-26: `stage` moves only through the actions, which write it with sudo.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("stage", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_stage", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "stage" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
+
     def action_compute(self):
         for rec in self:
             if rec.stage not in ("draft", "computed"):
@@ -224,7 +239,7 @@ class AtheraPayslip(models.Model):
             rec.worked_ids = [fields.Command.create(vals) for vals in rec._athera_prepare_worked(versions)]
             rec.line_ids.unlink()
             self.env["athera.payslip.line"].create(rec._athera_compute_lines())
-            rec.stage = "computed"
+            rec.sudo().stage = "computed"
         return True
 
     def _athera_structure_for(self, version):
@@ -245,12 +260,12 @@ class AtheraPayslip(models.Model):
         self.run_id._athera_check_manager()
         for rec in self:
             if rec.stage != "confirmed":
-                rec.stage = "cancel"
+                rec.sudo().stage = "cancel"
                 continue
             if rec.is_paid:
                 raise UserError(self.env._("Unreconcile the payment of %(name)s first.", name=rec.name))
             rec.run_id._athera_reverse_slip(rec)
-            rec.stage = "cancel"
+            rec.sudo().stage = "cancel"
         return True
 
     def unlink(self):

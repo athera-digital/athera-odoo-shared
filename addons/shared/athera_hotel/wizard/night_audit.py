@@ -81,7 +81,7 @@ class AtheraHotelAuditWizard(models.TransientModel):
                 )
             else:
                 line.write({"product_uom_qty": 0, "name": self.env._("%s — no-show, waived", line.name)})
-        no_shows.write({"state": "no_show"})
+        no_shows.sudo().write({"state": "no_show"})
         rooms = self.env["athera.hotel.room"].search([("company_id", "=", company.id)])
         available = len(rooms.filtered(lambda r: not r.block_ids.filtered(lambda b: b.date_from <= date < b.date_to)))
         audit = self.env["athera.hotel.audit"].create(

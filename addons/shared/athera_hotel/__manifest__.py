@@ -7,7 +7,7 @@
     "registration, night audit posting each night once (no-show fee), check-out with final invoice and payment or city "
     "ledger, housekeeping board, occupancy / ADR / RevPAR, the foreign-guest list for the Imigrasi APOA report and "
     "PBJT jasa perhotelan through the Athera FnB PBJT tax and recap.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Sales/Hotel",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",

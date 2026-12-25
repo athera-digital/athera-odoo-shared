@@ -2,7 +2,7 @@ from datetime import date
 from unittest.mock import patch
 
 from odoo import Command, fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -268,8 +268,14 @@ class TestAtheraBudget(AccountTestInvoicingCommon):
         )
         with self.assertRaises(UserError):
             budget.action_approve()
+        with self.assertRaises(AccessError):  # security audit 2026-12-26: no approval by RPC write
+            budget.write({"state": "open"})
+        with self.assertRaises(AccessError):
+            budget.with_context(default_state="open").create({"name": "Pre-approved"})
         budget.with_user(self.manager).action_approve()
         self.assertEqual(budget.state, "open")
+        with self.assertRaises(AccessError):  # nor back to draft to edit the lines of an approved budget
+            budget.write({"state": "draft"})
 
     def test_refresh_cron_and_menu(self):
         budget = self._budget(

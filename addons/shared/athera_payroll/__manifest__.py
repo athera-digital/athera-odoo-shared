@@ -8,7 +8,7 @@
     "payable, "
     "payment through the standard payment wizard, a transfer file, payslip PDF and e-mail, own payslips for "
     "employees, payroll register reports and an overview. Country rules come from a localisation module.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Human Resources/Payroll",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",
