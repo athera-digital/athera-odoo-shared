@@ -182,6 +182,8 @@ class AtheraApprovalRequest(models.Model):
         present = {a.user_id.id: a for a in self.approver_ids}
         create = []
         for vals in self.category_id._approver_vals(self):
+            if vals["user_id"] == self.request_owner_id.id:  # never the requester's own approval
+                continue
             line = present.get(vals["user_id"])
             if line:
                 line.sudo().write(
@@ -274,6 +276,8 @@ class AtheraApprovalRequest(models.Model):
         for rec in self:
             if rec.state != "pending":
                 raise UserError(self.env._("Only waiting requests can be approved."))
+            if rec.request_owner_id == self.env.user:
+                raise UserError(self.env._("The requester cannot approve their own request."))
             line = rec._my_approver(("pending",))
             line.sudo().write({"status": "approved", "date_decided": fields.Datetime.now()})
             rec.message_post(body=self.env._("Approved by %(user)s.", user=self.env.user.name))
@@ -352,7 +356,10 @@ class AtheraApprovalRequest(models.Model):
     def write(self, vals):
         if not self.env.su and DECISION_FIELDS & set(vals):
             raise AccessError(self.env._("The state of an approval request is set by its actions only."))
-        return super().write(vals)
+        res = super().write(vals)
+        if "request_owner_id" in vals and not self.env.su:
+            self.approver_ids._check_not_requester()
+        return res
 
     def action_force_approve(self):
         if not self.env.user.has_group("athera_approvals.group_manager"):

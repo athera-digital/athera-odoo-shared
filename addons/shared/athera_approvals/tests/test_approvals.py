@@ -234,6 +234,22 @@ class TestAtheraApprovals(TransactionCase):
         req = self._request(product_line_ids=[Command.create({"product_id": product.id, "quantity": 5})])
         self.assertEqual(req.product_line_ids.uom_id, product.uom_id)
 
+    def test_requester_is_never_an_approver(self):
+        """Security audit 2026-12-26: no self-approval by listing oneself as approver."""
+        self.category.approver_ids.filtered(lambda a: a.user_id == self.lead).user_id = self.requester
+        req = self._request()
+        with self.assertRaises(UserError):
+            req.write({"approver_ids": [Command.create({"user_id": self.requester.id, "level": 1})]})
+        req.action_submit()  # the type's line for the requester is skipped, not an error
+        self.assertNotIn("apr_requester", self._status(req))
+        lead_req = self._request(user=self.lead, approver_ids=[Command.create({"user_id": self.finance.id})])
+        with self.assertRaises(UserError):
+            lead_req.approver_ids.with_user(self.manager).write({"user_id": self.lead.id})
+        other = self._request(user=self.outsider)
+        other.action_submit()
+        with self.assertRaises(UserError):
+            other.with_user(self.manager).write({"request_owner_id": self.finance.id})
+
     def test_decision_fields_only_through_actions(self):
         """RPC-style writes cannot skip the approval rules (security audit 2026-12-26)."""
         req = self._request()
