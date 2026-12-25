@@ -18,6 +18,8 @@ CHECKED_FIELDS = {
     "has_product": "product_line_ids",
 }
 TODO = "mail.mail_activity_data_todo"
+# Set only by the request's own actions (with sudo); a direct write over RPC would skip the approval rules.
+DECISION_FIELDS = {"state", "date_submitted", "date_decided", "refuse_reason"}
 
 
 class AtheraApprovalRequest(models.Model):
@@ -170,7 +172,7 @@ class AtheraApprovalRequest(models.Model):
             if rec.name == "/":
                 rec.name = rec.category_id.sudo().sequence_id.next_by_id()
             rec.approver_ids.sudo().write({"status": "new", "date_decided": False})
-            rec.write({"state": "pending", "date_submitted": fields.Datetime.now(), "date_decided": False})
+            rec.sudo().write({"state": "pending", "date_submitted": fields.Datetime.now(), "date_decided": False})
             rec._update_state()
         return True
 
@@ -180,6 +182,8 @@ class AtheraApprovalRequest(models.Model):
         present = {a.user_id.id: a for a in self.approver_ids}
         create = []
         for vals in self.category_id._approver_vals(self):
+            if vals["user_id"] == self.request_owner_id.id:  # never the requester's own approval
+                continue
             line = present.get(vals["user_id"])
             if line:
                 line.sudo().write(
@@ -248,7 +252,7 @@ class AtheraApprovalRequest(models.Model):
 
     def _set_approved(self, forced=False):
         self.ensure_one()
-        self.write({"state": "approved", "date_decided": fields.Datetime.now()})
+        self.sudo().write({"state": "approved", "date_decided": fields.Datetime.now()})
         self.approver_ids.sudo().filtered(lambda a: a.status in ("new", "pending")).status = "cancel"
         self._sync_activities()
         if forced:
@@ -272,6 +276,8 @@ class AtheraApprovalRequest(models.Model):
         for rec in self:
             if rec.state != "pending":
                 raise UserError(self.env._("Only waiting requests can be approved."))
+            if rec.request_owner_id == self.env.user:
+                raise UserError(self.env._("The requester cannot approve their own request."))
             line = rec._my_approver(("pending",))
             line.sudo().write({"status": "approved", "date_decided": fields.Datetime.now()})
             rec.message_post(body=self.env._("Approved by %(user)s.", user=self.env.user.name))
@@ -298,7 +304,7 @@ class AtheraApprovalRequest(models.Model):
             raise UserError(self.env._("Please give a reason for the refusal."))
         line = self._my_approver(("pending",))
         line.sudo().write({"status": "refused", "date_decided": fields.Datetime.now()})
-        self.write({"state": "refused", "refuse_reason": reason, "date_decided": fields.Datetime.now()})
+        self.sudo().write({"state": "refused", "refuse_reason": reason, "date_decided": fields.Datetime.now()})
         self._sync_activities()
         self.message_post(body=self.env._("Refused by %(user)s: %(reason)s", user=self.env.user.name, reason=reason))
         self._on_refused()
@@ -325,7 +331,7 @@ class AtheraApprovalRequest(models.Model):
         for rec in self:
             if rec.state not in ("new", "pending"):
                 raise UserError(self.env._("Only draft or waiting requests can be cancelled."))
-            rec.write({"state": "cancel"})
+            rec.sudo().write({"state": "cancel"})
             rec._sync_activities()
         return True
 
@@ -335,8 +341,25 @@ class AtheraApprovalRequest(models.Model):
             if rec.state not in ("refused", "cancel"):
                 raise UserError(self.env._("Only refused or cancelled requests go back to draft."))
             rec.approver_ids.sudo().write({"status": "new", "date_decided": False})
-            rec.write({"state": "new", "refuse_reason": False, "date_submitted": False, "date_decided": False})
+            rec.sudo().write({"state": "new", "refuse_reason": False, "date_submitted": False, "date_decided": False})
         return True
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and any(DECISION_FIELDS & set(vals) for vals in vals_list):
+            raise AccessError(self.env._("The state of an approval request is set by its actions only."))
+        records = super().create(vals_list)
+        if not self.env.su and records.filtered(lambda r: r.state != "new"):  # e.g. a default_state in the context
+            raise AccessError(self.env._("A new approval request starts as a draft."))
+        return records
+
+    def write(self, vals):
+        if not self.env.su and DECISION_FIELDS & set(vals):
+            raise AccessError(self.env._("The state of an approval request is set by its actions only."))
+        res = super().write(vals)
+        if "request_owner_id" in vals and not self.env.su:
+            self.approver_ids._check_not_requester()
+        return res
 
     def action_force_approve(self):
         if not self.env.user.has_group("athera_approvals.group_manager"):

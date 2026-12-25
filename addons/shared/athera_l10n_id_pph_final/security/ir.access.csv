@@ -3,3 +3,4 @@ access_athera_pph_final_wizard_readonly,athera.pph.final.wizard,athera.pph.final
 access_athera_pph_final_wizard_manager,athera.pph.final.wizard,athera.pph.final.wizard,account.group_account_manager,crud,
 access_athera_pph_final_year_readonly,athera.pph.final.year,athera.pph.final.year,account.group_account_readonly,r,
 access_athera_pph_final_year_manager,athera.pph.final.year,athera.pph.final.year,account.group_account_manager,crud,
+athera_pph_final_year_comp_rule,PPh Final year multi-company,athera.pph.final.year,,crud,"[('company_id', 'in', company_ids)]"

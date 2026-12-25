@@ -6,7 +6,7 @@
     "approvers and minimum approvals, level-by-level or free-order approval, activities for each approver, refuse "
     "with a reason, withdraw, force approval by managers, and an overview. Purchase-order, payment and "
     "employee-manager rules come with small add-on modules.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.2",
     "category": "Productivity/Approvals",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",

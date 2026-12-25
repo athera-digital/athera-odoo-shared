@@ -127,6 +127,21 @@ class TestPphFinal(AccountTestInvoicingCommon, HttpCase):
         with self.assertRaises(AccessError):
             self.pph.with_user(user).monthly(2026)
 
+    def test_year_rows_per_company(self):
+        other = self.setup_other_company()["company"]
+        Year = self.env["athera.pph.final.year"]
+        mine = Year.create({"year": 2026, "outside_turnover": 1 * M})
+        theirs = Year.create({"year": 2026, "outside_turnover": 2 * M, "company_id": other.id})
+        user = new_test_user(
+            self.env,
+            "pph_one_company",
+            groups="account.group_account_manager",
+            company_id=self.company.id,
+            company_ids=[self.company.id],
+        )
+        self.assertEqual(Year.with_user(user).search([("id", "in", (mine | theirs).ids)]), mine)
+        self.assertEqual(self.pph.with_user(user)._outside_turnover(self.company, 2026), 1 * M)
+
     def test_wizard_xlsx_screen_and_entry(self):
         wizard = self.env["athera.pph.final.wizard"].create({"year": 2026, "month": "3"})
         wizard.action_xlsx()
