@@ -89,7 +89,7 @@ class AtheraHotelCheckoutWizard(models.TransientModel):
             order.invalidate_recordset()
             if not self.city_ledger and order.currency_id.compare_amounts(order.athera_balance, 0) > 0:
                 raise UserError(self.env._("The folio still has a balance: it cannot be checked out."))
-        self.stay_ids.write({"state": "checked_out", "checkout_date": fields.Datetime.now()})
+        self.stay_ids.sudo().write({"state": "checked_out", "checkout_date": fields.Datetime.now()})
         rooms = self.stay_ids.room_id.sudo()
         rooms.write({"hk_status": "dirty"})
         for room in rooms:

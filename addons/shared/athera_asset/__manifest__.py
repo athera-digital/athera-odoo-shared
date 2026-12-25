@@ -6,7 +6,7 @@
     "a fiscal depreciation schedule with the fiscal correction per year, "
     "assets created from vendor-bill lines, sale and scrapping, "
     "capitalised additions, revaluation and impairment.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",

@@ -233,7 +233,7 @@ class TestHelpdesk(HelpdeskCase):
     def test_auto_close(self):
         self.team.write({"auto_close": True, "auto_close_days": 7})
         ticket = self._ticket()
-        recent = self._ticket()
+        recent = self._ticket(at=datetime.now())  # not FRIDAY_3PM: that date ages past auto_close_days
         self.env.cr.execute(
             "UPDATE athera_helpdesk_ticket SET date_last_activity = %s WHERE id = %s",
             (datetime.now() - timedelta(days=8), ticket.id),

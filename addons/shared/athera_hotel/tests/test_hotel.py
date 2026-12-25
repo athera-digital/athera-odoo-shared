@@ -164,6 +164,17 @@ class TestRoomsAndAvailability(HotelCase):
 
 
 class TestFrontOffice(HotelCase):
+    def test_stay_status_only_through_actions(self):
+        """Security audit 2026-12-26: no check-in without registration, no check-out with an open folio."""
+        order = self._reservation([(self.deluxe, self.d101)])
+        order.action_confirm()
+        stay = order.athera_stay_ids.with_user(self.receptionist)
+        for state in ("checked_in", "checked_out", "cancel"):
+            with self.assertRaises(AccessError):
+                stay.write({"state": state})
+        self._checkin(order.athera_stay_ids, user=self.receptionist)
+        self.assertEqual(stay.state, "checked_in")
+
     def test_checkin_rules(self):
         order = self._reservation([(self.deluxe, False)])
         order.action_confirm()

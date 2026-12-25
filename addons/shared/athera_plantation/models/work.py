@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .piece_rate import WORK_TYPES
 
@@ -50,6 +50,21 @@ class AtheraPlantationWork(models.Model):
             rec.total_hk = sum(rec.worker_ids.mapped("hk"))
             rec.labour_cost = rec.total_hk * rec.company_id.athera_plt_daily_rate
 
+    # Security audit 2026-12-26: `state` moves only through the actions, which write it with sudo.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
+
     def action_done(self):
         for rec in self.filtered(lambda r: r.state == "draft"):
             if not rec.worker_ids and not rec.material_ids:
@@ -60,7 +75,7 @@ class AtheraPlantationWork(models.Model):
                     rec.company_id, {}, False, rec.name, rec.date, materials=materials
                 )
             rec._make_wages()
-            rec.state = "done"
+            rec.sudo().state = "done"
         return True
 
     def _make_wages(self):
@@ -101,11 +116,11 @@ class AtheraPlantationWork(models.Model):
         for rec in self:
             if rec.state == "done":
                 raise UserError(self.env._("A finished work order cannot be cancelled; return the material by hand."))
-        self.state = "cancel"
+        self.sudo().state = "cancel"
         return True
 
     def action_draft(self):
-        self.filtered(lambda r: r.state == "cancel").state = "draft"
+        self.filtered(lambda r: r.state == "cancel").sudo().state = "draft"
         return True
 
     def unlink(self):

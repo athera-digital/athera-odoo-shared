@@ -125,10 +125,9 @@ class AtheraHotelCheckinWizard(models.TransientModel):
                 "birth_date": self.birth_date,
                 "id_document": self.id_document,
                 "id_document_name": self.id_document_name,
-                "state": "checked_in",
-                "checkin_date": fields.Datetime.now(),
             }
         )
+        stay.sudo().write({"state": "checked_in", "checkin_date": fields.Datetime.now()})
         if self.deposit_amount:
             self._create_deposit()
         return stay.action_registration_card()

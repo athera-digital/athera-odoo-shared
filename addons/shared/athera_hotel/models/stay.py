@@ -1,7 +1,7 @@
 import io
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import format_date
 
 STAY_STATES = [
@@ -126,6 +126,11 @@ class AtheraHotelStay(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
         for vals in vals_list:
             order = self.env["sale.order"].browse(vals.get("order_id"))
             vals.setdefault("arrival", order.athera_arrival)
@@ -137,6 +142,8 @@ class AtheraHotelStay(models.Model):
         return stays
 
     def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
         result = super().write(vals)
         if {"room_type_id", "room_id", "arrival", "departure", "extra_bed"} & set(vals):
             self._athera_sync_line()

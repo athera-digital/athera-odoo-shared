@@ -1,5 +1,5 @@
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 STATES = [("draft", "Draft"), ("done", "Confirmed"), ("cancel", "Cancelled")]
 
@@ -174,6 +174,11 @@ class AtheraPlantationTicket(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
         for vals in vals_list:
             if vals.get("name", "/") == "/":
                 company = self.env["res.company"].browse(vals.get("company_id")) or self.env.company
@@ -183,6 +188,8 @@ class AtheraPlantationTicket(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
         locked = {"gross", "tare", "sortasi_pct", "partner_id", "crop_id", "direction", "sale_id"}
         if locked & set(vals) and any(rec.state == "done" for rec in self):
             raise UserError(self.env._("A confirmed ticket cannot change its weights or partner."))
@@ -201,7 +208,7 @@ class AtheraPlantationTicket(models.Model):
                 rec._confirm_in()
             else:
                 rec._confirm_out()
-            rec.write({"state": "done", "date_out": rec.date_out or fields.Datetime.now()})
+            rec.sudo().write({"state": "done", "date_out": rec.date_out or fields.Datetime.now()})
         return True
 
     def _confirm_in(self):
@@ -285,11 +292,11 @@ class AtheraPlantationTicket(models.Model):
                 raise UserError(
                     self.env._("A confirmed ticket cannot be cancelled; return the goods on its purchase or sale.")
                 )
-        self.state = "cancel"
+        self.sudo().state = "cancel"
         return True
 
     def action_draft(self):
-        self.filtered(lambda r: r.state == "cancel").state = "draft"
+        self.filtered(lambda r: r.state == "cancel").sudo().state = "draft"
         return True
 
     def unlink(self):

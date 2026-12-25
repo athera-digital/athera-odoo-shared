@@ -4,7 +4,7 @@
     "description": "A separate Budget app: budgets for a period with lines per GL account and/or analytic account, "
     "a monthly split wizard, actuals from posted journal items and analytic lines, theoretical amount, "
     "variance and overspent lines, revisions, pivot and graph analysis and an overview per company.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "PT Athera Digital Solution",
     "website": "https://athera-digital.com",

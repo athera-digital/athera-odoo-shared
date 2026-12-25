@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 STATES = [("draft", "Draft"), ("done", "Confirmed"), ("cancel", "Cancelled")]
 
@@ -52,6 +52,21 @@ class AtheraPlantationHarvest(models.Model):
         for rec in self:
             rec.total_pay = sum(rec.wage_ids.mapped("total"))
 
+    # Security audit 2026-12-26: `state` moves only through the actions, which write it with sudo.
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
+
     def _check_manager(self):
         if not self.env.user.has_group("athera_plantation.group_manager"):
             raise UserError(self.env._("Only a plantation manager can confirm or cancel a harvest sheet."))
@@ -75,7 +90,7 @@ class AtheraPlantationHarvest(models.Model):
                 rec.company_id, per_block, incoming=True, origin=rec.name, date=rec.date
             )
             rec._make_wages()
-            rec.state = "done"
+            rec.sudo().state = "done"
         return True
 
     def _make_wages(self):
@@ -128,8 +143,8 @@ class AtheraPlantationHarvest(models.Model):
                 rec.company_id, per_block, incoming=False, origin=rec.name, date=fields.Date.context_today(rec)
             )
             rec.wage_ids.sudo().unlink()
-            rec.state = "cancel"
-        self.filtered(lambda r: r.state == "draft").state = "cancel"
+            rec.sudo().state = "cancel"
+        self.filtered(lambda r: r.state == "draft").sudo().state = "cancel"
         return True
 
     def _check_payroll_open(self):
@@ -137,7 +152,7 @@ class AtheraPlantationHarvest(models.Model):
         return True
 
     def action_draft(self):
-        self.filtered(lambda r: r.state == "cancel").write(
+        self.filtered(lambda r: r.state == "cancel").sudo().write(
             {"state": "draft", "picking_id": False, "return_picking_id": False}
         )
         return True

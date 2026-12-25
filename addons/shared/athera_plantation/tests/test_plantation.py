@@ -188,6 +188,16 @@ class TestHarvest(PlantationCase):
 
     def test_only_mature_blocks_and_manager_confirms(self):
         sheet = self._sheet([{"employee_id": self.w1.id, "block_id": self.b01.id, "kg": 300}])
+        with self.assertRaises(AccessError):  # security audit 2026-12-26: status only through the actions
+            sheet.with_user(self.manager).write({"state": "done"})
+        ticket = self._ticket(self.farmer, 5200, 2200)
+        with self.assertRaises(AccessError):
+            ticket.with_user(self.krani).write({"state": "done"})
+        work = self.env["athera.plantation.work"].create(
+            {"block_id": self.b01.id, "date": D1, "work_type": "fertilise"}
+        )
+        with self.assertRaises(AccessError):
+            work.with_user(self.manager).write({"state": "done"})
         with self.assertRaises(UserError):
             sheet.with_user(self.manager).action_confirm()
         sheet = self._sheet([{"employee_id": self.w1.id, "block_id": self.a01.id, "kg": 300}], mandor=self.mandor2)

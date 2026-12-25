@@ -179,17 +179,17 @@ class SaleOrder(models.Model):
                 )
         result = super().action_confirm()
         # The double-booking constraint runs here, also for managers.
-        hotel.athera_stay_ids.filtered(lambda s: s.state == "draft").write({"state": "confirmed"})
+        hotel.athera_stay_ids.filtered(lambda s: s.state == "draft").sudo().write({"state": "confirmed"})
         return result
 
     def _action_cancel(self):
         result = super()._action_cancel()
-        self.athera_stay_ids.filtered(lambda s: s.state in ("draft", "confirmed")).write({"state": "cancel"})
+        self.athera_stay_ids.filtered(lambda s: s.state in ("draft", "confirmed")).sudo().write({"state": "cancel"})
         return result
 
     def action_draft(self):
         result = super().action_draft()
-        self.athera_stay_ids.filtered(lambda s: s.state == "cancel").write({"state": "draft"})
+        self.athera_stay_ids.filtered(lambda s: s.state == "cancel").sudo().write({"state": "draft"})
         return result
 
     # ------------------------------------------------------------------ front office

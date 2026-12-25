@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .depreciation import (
     BUILDINGS,
@@ -162,10 +162,20 @@ class AtheraAsset(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su and (
+            any(vals.get("state", "draft") != "draft" for vals in vals_list)
+            or self.env.context.get("default_state", "draft") != "draft"
+        ):
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
         for vals in vals_list:
             if vals.get("code", "/") == "/":
                 vals["code"] = self.env["ir.sequence"].next_by_code("athera.asset") or "/"
         return super().create(vals_list)
+
+    def write(self, vals):
+        if "state" in vals and not self.env.su:
+            raise AccessError(self.env._("The status is changed by the action buttons only."))
+        return super().write(vals)
 
     @api.depends("code", "name")
     def _compute_display_name(self):
@@ -196,7 +206,7 @@ class AtheraAsset(models.Model):
                         missing=", ".join(missing),
                     )
                 )
-            rec.state = "running"
+            rec.sudo().state = "running"
             rec._rebuild()
         return True
 
@@ -207,7 +217,7 @@ class AtheraAsset(models.Model):
                 raise UserError(self.env._("Only a running asset without posted entries can go back to draft."))
             rec.line_ids.unlink()
             rec.fiscal_line_ids.unlink()
-            rec.state = "draft"
+            rec.sudo().state = "draft"
         return True
 
     def action_post_due(self):
@@ -229,7 +239,7 @@ class AtheraAsset(models.Model):
     def _close_if_done(self):
         for rec in self.filtered(lambda r: r.state == "running"):
             if not rec.line_ids.filtered(lambda line: not line.move_id):
-                rec.state = "closed"
+                rec.sudo().state = "closed"
 
     def _post_before(self, month):
         """Post every unposted line of a month before ``month``; drop the rest."""

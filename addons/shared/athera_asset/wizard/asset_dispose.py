@@ -52,7 +52,7 @@ class AtheraAssetDispose(models.TransientModel):
                 (category.account_asset_id, -asset.value, label),
             ],
         )
-        asset.write({"disposal_date": self.date, "state": "disposed"})
+        asset.sudo().write({"disposal_date": self.date, "state": "disposed"})
         asset._rebuild_fiscal()
         asset.message_post(body=self.env._("Disposed on %(date)s (%(mode)s).", date=self.date, mode=self.mode))
         if self.mode == "sale" and self.create_invoice:
