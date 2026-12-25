@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 APPROVER_STATUS = [
     ("new", "Waiting for turn"),
@@ -8,6 +8,9 @@ APPROVER_STATUS = [
     ("refused", "Refused"),
     ("cancel", "Not needed"),
 ]
+
+# Set only by the request's actions (with sudo): approve, refuse, withdraw and the level/turn logic.
+DECISION_FIELDS = {"status", "date_decided"}
 
 
 class AtheraApprovalApprover(models.Model):
@@ -33,11 +36,17 @@ class AtheraApprovalApprover(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su and any(DECISION_FIELDS & set(vals) for vals in vals_list):
+            raise AccessError(self.env._("An approver's decision is set by the approve and refuse actions only."))
         lines = super().create(vals_list)
+        if not self.env.su and lines.filtered(lambda a: a.status != "new"):  # e.g. a default_status in the context
+            raise AccessError(self.env._("A new approver starts without a decision."))
         lines.request_id.filtered(lambda r: r.state == "pending")._update_state()
         return lines
 
     def write(self, vals):
+        if not self.env.su and DECISION_FIELDS & set(vals):
+            raise AccessError(self.env._("An approver's decision is set by the approve and refuse actions only."))
         if {"user_id", "level", "required"} & set(vals) and not self.env.su:
             if self.filtered(lambda a: a.status in ("approved", "refused")):
                 raise UserError(self.env._("An approver who has decided cannot be changed."))

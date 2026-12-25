@@ -66,8 +66,10 @@ class AtheraPphFinal(models.AbstractModel):
         return {month.month: -balance for month, balance in groups}
 
     def _outside_turnover(self, company, year):
-        record = self.env["athera.pph.final.year"].search(
-            [("company_id", "=", company.id), ("year", "=", year)], limit=1
+        record = (
+            self.env["athera.pph.final.year"]
+            .with_company(company)
+            .search([("company_id", "=", company.id), ("year", "=", year)], limit=1)
         )
         return record.outside_turnover
 
